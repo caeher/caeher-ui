@@ -50,6 +50,26 @@ export default function App() {
 - `DataTable` (TanStack Table v8), `DatePicker`, tipografía.
 - IA (capa visual, sin SDK): `AiMessage`, `AiConversation`, `AiPromptInput`, `AiReasoning`, `AiTool`, `AiSources`, `AiCitation`, `AiCodeBlock`, `AiPlan`, `AiConfirmation`, `AiSuggestions`, `AiActions`, `AiBranch`, `AiAttachment`, `AiModelSelector`, `AiContext`, `AiLoader`. Hooks: `useStreamText`, `useControllableState`.
 
+## Campos de formulario
+
+Cada campo une etiqueta, control, hint y error. **Cada parte solo se renderiza si recibe un valor válido** (cadenas en blanco, `null`, `false` y arreglos vacíos se ignoran). Si hay error, el hint se oculta; `error={true}` marca el campo inválido sin mensaje. Incluye `aria-invalid`, `aria-describedby`, `aria-required` y ids automáticos.
+
+```tsx
+<TextField label="Correo" hint="Lo usaremos para avisarte" error={errors.email} required type="email" />
+<SelectField orientation="row" label="País" options={[{ value: "sv", label: "El Salvador" }]} />
+```
+
+Props comunes: `label`, `hint`, `error`, `required`, `disabled`, `orientation` (`"col"` | `"row"`), `labelWidth` (solo `row`), `id`, `fieldClassName` (contenedor; `className` va al control).
+
+Campos: `TextField`, `EmailField`, `UrlField`, `PhoneField`, `TimeField`, `DateTimeField`, `SearchField`, `PasswordField`, `NumberField`, `TextareaField`, `SelectField`, `ComboboxField`, `MultiSelectField`, `CheckboxField`, `CheckboxGroupField`, `RadioGroupField`, `SwitchField`, `ToggleGroupField`, `SliderField`, `RatingField`, `DateField`, `DateRangeField`, `OTPField`, `FileField`, `ColorField`, `TagsField`.
+
+Para tus propios controles usa `FieldFrame` + `useFieldControl`:
+
+```tsx
+const f = useFieldControl(props)
+<FieldFrame {...f.frame} labelFor={f.id}><MiControl {...f.control} /></FieldFrame>
+```
+
 ## Desarrollo
 
 ```bash
@@ -60,58 +80,24 @@ npm test
 npm run build      # dist/ con ES modules, d.ts, styles.css y theme.css
 ```
 
-## Commits convencionales
+## Publicación y versiones
 
-Cada mensaje sigue [Conventional Commits](https://www.conventionalcommits.org/):
+El paquete se publica en npm como **@caeher/ui** (scope público). La carpeta `dist/` no se versiona en git: se genera en `prepack` al hacer `npm publish`.
 
-```
-tipo(alcance opcional): descripción en imperativo, minúsculas, sin punto final
-```
+### Primera vez (por máquina y cuenta)
 
-| Tipo | Cuándo usarlo |
-|------|----------------|
-| `feat` | Funcionalidad nueva (componente, export, variante) |
-| `fix` | Corrección de comportamiento o regresión |
-| `docs` | Solo README, changelog o comentarios de documentación |
-| `style` | Formato (prettier, espacios) sin cambio de lógica |
-| `refactor` | Reestructura sin cambiar comportamiento |
-| `test` | Añadir o ajustar pruebas |
-| `chore` | Tooling, deps, scripts, mantenimiento |
-| `perf` | Mejora de rendimiento |
-| `build` / `ci` | Pipeline, empaquetado, CI |
+1. Cuenta en [npmjs.com](https://www.npmjs.com/) y `npm login`.
+2. Crear la organización **@caeher** en npm (o confirmar permiso de publish en ese scope).
+3. Revisar el tarball sin publicar: `npm run pack:check`.
+4. Publicar: `npm run publish:npm` (o `npm publish`).
 
-**Alcances** habituales en este repo: `ui`, `caeher`, `ai`, `styles`, `playground`.
+### Cada release
 
-Ejemplos:
+1. Commits en formato [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, etc.; ver [.gitmessage](.gitmessage)).
+2. Subir versión y actualizar `CHANGELOG.md`:
+   - `npm run release:patch` | `release:minor` | `release:major`
+   - o `npm run release` (bump según commits desde el último tag).
+3. Push con tags: `git push --follow-tags origin main` (ajusta la rama si usas otra).
+4. `npm run publish:npm` — ejecuta `prepack` (build, tests, typecheck) y luego sube al registry.
 
-- `feat(ai): add AiReasoning collapsible`
-- `fix(ui): prevent dialog focus trap on nested sheet`
-- `chore: bump vite dev dependency`
-
-Cambios incompatibles: `feat!:` / `fix!:` o pie de commit con `BREAKING CHANGE: ...`.
-
-Plantilla opcional al escribir mensajes (en tu máquina):
-
-```bash
-git config commit.template .gitmessage
-```
-
-## Versionado
-
-Seguimos [Semantic Versioning](https://semver.org/lang/es/) (`MAJOR.MINOR.PATCH`). Los tipos de commit de arriba alimentan el bump vía `npm run release`.
-
-| Tipo de commit | Bump de versión |
-|----------------|-----------------|
-| `feat`         | minor (0.x.**1**) |
-| `fix`          | patch (0.0.**1**) |
-| `feat!` / `fix!` / `BREAKING CHANGE:` | major (**1**.0.0) |
-
-Los commits que ya están en `main` no se reescriben. Para publicar una versión:
-
-```bash
-npm test && npm run build
-npm run release          # calcula la versión desde los commits desde el último tag
-# o: npm run release:patch | release:minor | release:major
-```
-
-Eso actualiza `package.json`, genera entradas en `CHANGELOG.md`, crea el commit `chore(release): vX.Y.Z` y el tag `vX.Y.Z`.
+Si la versión `0.2.0` ya tiene tag en git y no quieres republicarla, haz un `release:patch` antes del primer publish para publicar `0.2.1`.
