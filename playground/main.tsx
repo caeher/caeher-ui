@@ -1,0 +1,161 @@
+import * as React from "react"
+import { createRoot } from "react-dom/client"
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+import { toast } from "sonner"
+
+import {
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger, AiActions, AiConversation, AiMessage, AiModelSelector, AiPromptInput,
+  AiReasoning, AiSources, AiSuggestions, AiTool, Alert, AlertDescription, AlertTitle, Badge, Button, Card, CardContent, CardDescription,
+  CardHeader, CardTitle, ChartContainer, ChartTooltip, ChartTooltipContent, Checkbox, CodeWindow, DataTable, DatePicker, Dialog,
+  DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Eyebrow, Field, FieldDescription,
+  FieldLabel, Input, Logo, Marquee, NavBar, Progress, ProjectCard, SectionHeading, Switch, Tabs, TabsContent, TabsList, TabsTrigger,
+  Toaster, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, type ChartConfig, type ColumnDef,
+} from "../src"
+
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="grid gap-4 border-b border-border py-8">
+      <Eyebrow>{title}</Eyebrow>
+      {children}
+    </section>
+  )
+}
+
+type Person = { nombre: string; rol: string; años: number }
+const people: Person[] = [
+  { nombre: "Ana", rol: "Frontend", años: 4 },
+  { nombre: "Luis", rol: "Backend", años: 6 },
+  { nombre: "Marta", rol: "Datos", años: 3 },
+]
+const columns: ColumnDef<Person>[] = [
+  { accessorKey: "nombre", header: "Nombre" },
+  { accessorKey: "rol", header: "Rol" },
+  { accessorKey: "años", header: "Años" },
+]
+const chartData = [
+  { mes: "Ene", web: 40, oss: 24 }, { mes: "Feb", web: 55, oss: 30 }, { mes: "Mar", web: 48, oss: 42 }, { mes: "Abr", web: 70, oss: 51 },
+]
+const chartConfig = {
+  web: { label: "Web", color: "var(--chart-1)" },
+  oss: { label: "Open source", color: "var(--chart-2)" },
+} satisfies ChartConfig
+
+function Chat() {
+  const [busy, setBusy] = React.useState(false)
+  const [msgs, setMsgs] = React.useState<string[]>([])
+  return (
+    <div className="h-[520px] overflow-hidden rounded-lg border border-border-card">
+      <AiConversation
+        input={
+          <AiPromptInput
+            status={busy ? "streaming" : "idle"}
+            onStop={() => setBusy(false)}
+            onSubmit={(t) => { setMsgs((m) => [...m, t]); setBusy(true); setTimeout(() => setBusy(false), 1500) }}
+            model={<AiModelSelector models={[{ id: "a", name: "Modelo A", badge: "Rápido" }, { id: "b", name: "Modelo B" }]} />}
+          />
+        }
+      >
+        <AiSuggestions items={["Resume el proyecto", "¿Qué stack usas?"]} onSelect={(p) => setMsgs((m) => [...m, p])} />
+        {msgs.map((m, i) => <AiMessage key={i} role="user">{m}</AiMessage>)}
+        <AiMessage
+          footer={<><AiSources sources={[{ title: "caeher.com", url: "https://caeher.com" }]} /><AiActions text="Hola" /></>}
+        >
+          <AiReasoning duration={3}>Reviso los proyectos del portafolio.</AiReasoning>
+          <AiTool name="listar_proyectos" input={{ limite: 5 }} output={["React Tiptap Editor"]} />
+          <p>Construyo aplicaciones web y herramientas open source.</p>
+        </AiMessage>
+      </AiConversation>
+    </div>
+  )
+}
+
+function App() {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <TooltipProvider>
+      <main className="mx-auto min-h-screen max-w-[1000px] px-6 pb-20">
+        <NavBar className="-mx-6" links={[{ label: "Proyectos", href: "#" }, { label: "Contacto", href: "#" }]} cta={{ label: "Hablemos", href: "#" }} />
+        <div className="py-8"><Logo variant="lockup" size={28} animated /></div>
+
+        <Block title="Button">
+          <div className="flex flex-wrap items-center gap-3">
+            {(["default", "secondary", "outline", "ghost", "destructive", "link"] as const).map((v) => <Button key={v} variant={v}>{v}</Button>)}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="sm">sm</Button><Button size="lg">lg</Button><Button shape="rounded">rounded</Button>
+            <Tooltip><TooltipTrigger asChild><Button size="icon" variant="outline" aria-label="Info">i</Button></TooltipTrigger><TooltipContent>Ayuda</TooltipContent></Tooltip>
+          </div>
+        </Block>
+
+        <Block title="Badge · Alert">
+          <div className="flex flex-wrap gap-2">
+            {(["default", "outline", "solid", "gold", "pill", "mono"] as const).map((v) => <Badge key={v} variant={v}>{v}</Badge>)}
+          </div>
+          <Alert variant="success"><AlertTitle>Guardado</AlertTitle><AlertDescription>Los cambios se aplicaron.</AlertDescription></Alert>
+          <Alert variant="destructive"><AlertTitle>Error</AlertTitle><AlertDescription>No se pudo enviar.</AlertDescription></Alert>
+        </Block>
+
+        <Block title="Formularios">
+          <div className="grid max-w-sm gap-4">
+            <Field><FieldLabel htmlFor="n">Nombre</FieldLabel><Input id="n" placeholder="Cristian" /><FieldDescription>Como aparecerá en tu perfil</FieldDescription></Field>
+            <div className="flex items-center gap-2"><Checkbox id="c" defaultChecked /><label htmlFor="c" className="text-sm">Acepto novedades</label></div>
+            <div className="flex items-center gap-2"><Switch id="s" /><label htmlFor="s" className="text-sm">Modo compacto</label></div>
+            <DatePicker />
+          </div>
+        </Block>
+
+        <Block title="Contenido">
+          <Tabs defaultValue="all">
+            <TabsList><TabsTrigger value="all">Todos</TabsTrigger><TabsTrigger value="web">Web</TabsTrigger></TabsList>
+            <TabsContent value="all"><Card><CardHeader><CardTitle>Todos</CardTitle><CardDescription>Todos los proyectos</CardDescription></CardHeader><CardContent>Contenido</CardContent></Card></TabsContent>
+            <TabsContent value="web">Apps web</TabsContent>
+          </Tabs>
+          <Accordion type="single" collapsible>
+            <AccordionItem value="1"><AccordionTrigger>¿Qué es Caeher?</AccordionTrigger><AccordionContent>El design system del portafolio.</AccordionContent></AccordionItem>
+          </Accordion>
+          <Progress value={65} />
+          <Marquee items={["React", "TypeScript", "Laravel", "Tailwind"]} />
+        </Block>
+
+        <Block title="Superposiciones">
+          <div className="flex gap-3">
+            <Dialog open={open} onOpenChange={setOpen}>
+              <DialogTrigger asChild><Button variant="outline">Abrir diálogo</Button></DialogTrigger>
+              <DialogContent>
+                <DialogHeader><DialogTitle>¿Continuar?</DialogTitle><DialogDescription>Esta acción se puede deshacer.</DialogDescription></DialogHeader>
+                <DialogFooter><Button onClick={() => setOpen(false)}>Confirmar</Button></DialogFooter>
+              </DialogContent>
+            </Dialog>
+            <Button variant="secondary" onClick={() => toast.success("Guardado", { description: "Cambios aplicados" })}>Toast</Button>
+          </div>
+        </Block>
+
+        <Block title="Datos y gráficas">
+          <DataTable data={people} columns={columns} searchable selectable columnToggle pageSize={2} />
+          <ChartContainer config={chartConfig} className="h-[260px] w-full">
+            <BarChart data={chartData}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="mes" tickLine={false} axisLine={false} />
+              <ChartTooltip content={<ChartTooltipContent />} />
+              <Bar dataKey="web" fill="var(--color-web)" radius={3} />
+              <Bar dataKey="oss" fill="var(--color-oss)" radius={3} />
+            </BarChart>
+          </ChartContainer>
+        </Block>
+
+        <Block title="Portafolio">
+          <SectionHeading eyebrow="01 / Proyectos seleccionados" title="De lo que pienso a lo que construyo." aside="Herramientas y aplicaciones." />
+          <div className="grid gap-4 md:grid-cols-2">
+            <ProjectCard href="#" num="01" kind="OPEN SOURCE" title="React Tiptap Editor" description="Editor de texto enriquecido." tags={["React", "TypeScript"]} />
+            <CodeWindow files={["hero.tsx", "about.ts"]} lines={['// Cristian Escalante', 'export const developer = {', '  name: "Cristian",', '}']} caret />
+          </div>
+        </Block>
+
+        <Block title="IA"><Chat /></Block>
+      </main>
+      <Toaster />
+    </TooltipProvider>
+  )
+}
+
+createRoot(document.getElementById("root")!).render(<App />)
