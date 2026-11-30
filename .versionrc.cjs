@@ -20,4 +20,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y 
   ],
   releaseCommitMessageFormat: "chore(release): {{currentTag}}",
   skip: { commit: false, tag: false },
+  bumpFiles: [
+    { filename: "package.json", type: "json" },
+    { filename: "package-lock.json", type: "json" },
+  ],
+  packageLockUpdate: true,
 };
