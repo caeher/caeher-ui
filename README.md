@@ -2,6 +2,8 @@
 
 Librería de componentes React del design system **Caeher**, construida sobre **shadcn/ui** (Radix + Tailwind v4 + cva), con tema oscuro y variantes propias.
 
+**Documentación (catálogo vivo):** [https://caeher.github.io/caeher-ui/](https://caeher.github.io/caeher-ui/)
+
 ## Instalación
 
 ```bash
@@ -74,7 +76,10 @@ const f = useFieldControl(props)
 
 ```bash
 npm install
-npm run dev        # playground
+npm run dev        # playground (desarrollo de la librería)
+npm run dev:docs   # app de documentación (docs-app/)
+npm run build:docs # sitio estático para GitHub Pages
+npm run preview:docs
 npm run typecheck
 npm test
 npm run build      # dist/ con ES modules, d.ts, styles.css y theme.css
@@ -86,10 +91,17 @@ El paquete se publica en npm como **@caeher/ui** (scope público). La carpeta `d
 
 ### Primera vez (por máquina y cuenta)
 
-1. Cuenta en [npmjs.com](https://www.npmjs.com/) y `npm login`.
-2. Crear la organización **@caeher** en npm (o confirmar permiso de publish en ese scope).
-3. Revisar el tarball sin publicar: `npm run pack:check`.
-4. Publicar: `npm run publish:npm` (o `npm publish`).
+1. Cuenta en [npmjs.com](https://www.npmjs.com/) con **2FA** en modo *Authorization and publishing* (`npm profile get` debe mostrar `two-factor auth: auth-and-writes`).
+2. Iniciar sesión en la CLI: `npm login` o `npm login --auth-type=web` (evita tokens antiguos en `~/.npmrc` que provocan **403** al publicar).
+3. Crear la organización **@caeher** en npm (o confirmar permiso de publish en ese scope).
+4. Revisar el tarball sin publicar: `npm run pack:check`.
+5. Publicar con OTP de tu app 2FA: `npm run publish:npm -- --otp=123456` (sustituye el código; obligatorio con 2FA *auth-and-writes*).
+
+### CI (GitHub Actions)
+
+1. En npm: **Access Tokens** → **Granular Access Token** con permiso **Read and write** sobre el paquete u org `@caeher`, tipo apto para publicación en CI (Automation).
+2. En el repo: secret `NPM_TOKEN` con ese token.
+3. Disparar el workflow [.github/workflows/npm-publish.yml](.github/workflows/npm-publish.yml) manualmente o al publicar un GitHub Release.
 
 ### Cada release
 
@@ -98,6 +110,6 @@ El paquete se publica en npm como **@caeher/ui** (scope público). La carpeta `d
    - `npm run release:patch` | `release:minor` | `release:major`
    - o `npm run release` (bump según commits desde el último tag).
 3. Push con tags: `git push --follow-tags origin main` (ajusta la rama si usas otra).
-4. `npm run publish:npm` — ejecuta `prepack` (build, tests, typecheck) y luego sube al registry.
+4. `npm run publish:npm -- --otp=<código-2fa>` — ejecuta `prepack` (build, tests, typecheck) y luego sube al registry.
 
 Si la versión `0.2.0` ya tiene tag en git y no quieres republicarla, haz un `release:patch` antes del primer publish para publicar `0.2.1`.
