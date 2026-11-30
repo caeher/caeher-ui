@@ -60,9 +60,45 @@ npm test
 npm run build      # dist/ con ES modules, d.ts, styles.css y theme.css
 ```
 
+## Commits convencionales
+
+Cada mensaje sigue [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+tipo(alcance opcional): descripción en imperativo, minúsculas, sin punto final
+```
+
+| Tipo | Cuándo usarlo |
+|------|----------------|
+| `feat` | Funcionalidad nueva (componente, export, variante) |
+| `fix` | Corrección de comportamiento o regresión |
+| `docs` | Solo README, changelog o comentarios de documentación |
+| `style` | Formato (prettier, espacios) sin cambio de lógica |
+| `refactor` | Reestructura sin cambiar comportamiento |
+| `test` | Añadir o ajustar pruebas |
+| `chore` | Tooling, deps, scripts, mantenimiento |
+| `perf` | Mejora de rendimiento |
+| `build` / `ci` | Pipeline, empaquetado, CI |
+
+**Alcances** habituales en este repo: `ui`, `caeher`, `ai`, `styles`, `playground`.
+
+Ejemplos:
+
+- `feat(ai): add AiReasoning collapsible`
+- `fix(ui): prevent dialog focus trap on nested sheet`
+- `chore: bump vite dev dependency`
+
+Cambios incompatibles: `feat!:` / `fix!:` o pie de commit con `BREAKING CHANGE: ...`.
+
+Plantilla opcional al escribir mensajes (en tu máquina):
+
+```bash
+git config commit.template .gitmessage
+```
+
 ## Versionado
 
-Seguimos [Semantic Versioning](https://semver.org/lang/es/) (`MAJOR.MINOR.PATCH`) y [Conventional Commits](https://www.conventionalcommits.org/) para el historial.
+Seguimos [Semantic Versioning](https://semver.org/lang/es/) (`MAJOR.MINOR.PATCH`). Los tipos de commit de arriba alimentan el bump vía `npm run release`.
 
 | Tipo de commit | Bump de versión |
 |----------------|-----------------|

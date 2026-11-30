@@ -1,0 +1,12 @@
+# <tipo>(<alcance opcional>): <descripción breve>
+#
+# Tipos: feat | fix | docs | style | refactor | test | chore | perf | build | ci
+# Alcance sugerido: ui | caeher | ai | styles | playground | release
+#
+# Cuerpo opcional: qué y por qué (no el cómo línea a línea).
+# Pie opcional: BREAKING CHANGE: descripción del cambio incompatible
+#
+# Ejemplos:
+#   feat(ui): add destructive outline to Button
+#   fix(caeher): align DataTable header on mobile
+#   docs: clarify theme.css import for Tailwind v4
