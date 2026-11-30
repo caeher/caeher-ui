@@ -63,6 +63,9 @@ export * from "./components/caeher/typography"
 export * from "./components/caeher/data-table"
 export * from "./components/caeher/date-picker"
 
+// Campos de formulario reutilizables (label + control + hint + error)
+export * from "./components/fields"
+
 // Componentes de IA (capa visual y comportamiento de interfaz)
 export * from "./components/ai/message"
 export * from "./components/ai/blocks"

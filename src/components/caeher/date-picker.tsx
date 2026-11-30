@@ -8,17 +8,15 @@ import { Button } from "../ui/button"
 import { Calendar } from "../ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
 
-type DatePickerProps = {
+type DatePickerProps = Omit<React.ComponentProps<typeof Button>, "value" | "defaultValue" | "onChange"> & {
   value?: Date
   defaultValue?: Date
   onChange?: (date: Date | undefined) => void
   placeholder?: string
-  disabled?: boolean
-  className?: string
 }
 
 /** Selector de fecha: botón + calendario en un popover. */
-function DatePicker({ value, defaultValue, onChange, placeholder = "Elige una fecha", disabled, className }: DatePickerProps) {
+function DatePicker({ value, defaultValue, onChange, placeholder = "Elige una fecha", disabled, className, ...rest }: DatePickerProps) {
   const [inner, setInner] = React.useState<Date | undefined>(defaultValue)
   const [open, setOpen] = React.useState(false)
   const date = value ?? inner
@@ -28,6 +26,7 @@ function DatePicker({ value, defaultValue, onChange, placeholder = "Elige una fe
       <PopoverTrigger asChild>
         <Button
           variant="outline"
+          {...rest}
           disabled={disabled}
           data-empty={!date}
           className={cn("w-[240px] justify-start font-normal data-[empty=true]:text-text-dim", className)}

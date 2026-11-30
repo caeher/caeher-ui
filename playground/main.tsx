@@ -9,6 +9,8 @@ import {
   CardHeader, CardTitle, ChartContainer, ChartTooltip, ChartTooltipContent, Checkbox, CodeWindow, DataTable, DatePicker, Dialog,
   DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Eyebrow, Field, FieldDescription,
   FieldLabel, Input, Logo, Marquee, NavBar, Progress, ProjectCard, SectionHeading, Switch, Tabs, TabsContent, TabsList, TabsTrigger,
+  CheckboxGroupField, ComboboxField, DateField, DateRangeField, FileField, MultiSelectField, NumberField, OTPField, PasswordField,
+  RadioGroupField, RatingField, SelectField, SliderField, SwitchField, TagsField, TextField, TextareaField, ToggleGroupField,
   Toaster, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, type ChartConfig, type ColumnDef,
 } from "../src"
 
@@ -101,6 +103,38 @@ function App() {
             <div className="flex items-center gap-2"><Checkbox id="c" defaultChecked /><label htmlFor="c" className="text-sm">Acepto novedades</label></div>
             <div className="flex items-center gap-2"><Switch id="s" /><label htmlFor="s" className="text-sm">Modo compacto</label></div>
             <DatePicker />
+          </div>
+        </Block>
+
+        <Block title="Campos (col)">
+          <div className="grid max-w-md gap-5">
+            <TextField label="Nombre" hint="Como aparecerá en tu perfil" placeholder="Cristian" required />
+            <TextField label="Correo" type="email" error="Correo no válido" defaultValue="cristian@" />
+            <PasswordField label="Contraseña" hint="Mínimo 8 caracteres" />
+            <NumberField label="Cantidad" defaultValue={2} min={0} max={10} />
+            <TextareaField label="Bio" maxLength={120} showCount />
+            <SelectField label="País" placeholder="Elige un país" options={[{ value: "sv", label: "El Salvador" }, { value: "mx", label: "México" }]} />
+            <ComboboxField label="Ciudad" options={[{ value: "ss", label: "San Salvador" }, { value: "sa", label: "Santa Ana" }]} />
+            <MultiSelectField label="Lenguajes" options={[{ value: "ts", label: "TypeScript" }, { value: "php", label: "PHP" }, { value: "py", label: "Python" }]} />
+            <TagsField label="Etiquetas" hint="Enter o coma para añadir" />
+            <DateField label="Nacimiento" />
+            <DateRangeField label="Vacaciones" />
+            <RadioGroupField label="Plan" defaultValue="a" options={[{ value: "a", label: "Básico", description: "Gratis" }, { value: "b", label: "Pro", description: "Para equipos" }]} />
+            <CheckboxGroupField label="Intereses" optionsLayout="row" options={[{ value: "w", label: "Web" }, { value: "o", label: "Open source" }]} />
+            <ToggleGroupField label="Vista" defaultValue="l" options={[{ value: "l", label: "Lista" }, { value: "g", label: "Cuadrícula" }]} />
+            <SliderField label="Volumen" defaultValue={[40]} showValue />
+            <RatingField label="Valoración" defaultValue={3} />
+            <OTPField label="Código" groups={[3, 3]} hint="Te lo enviamos por correo" />
+            <FileField label="Adjuntos" dropzone multiple />
+          </div>
+        </Block>
+
+        <Block title="Campos (row)">
+          <div className="grid max-w-2xl gap-5">
+            <TextField orientation="row" label="Nombre" hint="Visible en tu perfil" />
+            <SelectField orientation="row" label="Idioma" options={[{ value: "es", label: "Español" }, { value: "en", label: "English" }]} />
+            <SwitchField orientation="row" label="Notificaciones" hint="Avisos por correo" />
+            <SliderField orientation="row" label="Brillo" defaultValue={[60]} showValue error="Demasiado alto" />
           </div>
         </Block>
 
