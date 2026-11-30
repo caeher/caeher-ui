@@ -59,3 +59,23 @@ npm run typecheck
 npm test
 npm run build      # dist/ con ES modules, d.ts, styles.css y theme.css
 ```
+
+## Versionado
+
+Seguimos [Semantic Versioning](https://semver.org/lang/es/) (`MAJOR.MINOR.PATCH`) y [Conventional Commits](https://www.conventionalcommits.org/) para el historial.
+
+| Tipo de commit | Bump de versión |
+|----------------|-----------------|
+| `feat`         | minor (0.x.**1**) |
+| `fix`          | patch (0.0.**1**) |
+| `feat!` / `fix!` / `BREAKING CHANGE:` | major (**1**.0.0) |
+
+Los commits que ya están en `main` no se reescriben. Para publicar una versión:
+
+```bash
+npm test && npm run build
+npm run release          # calcula la versión desde los commits desde el último tag
+# o: npm run release:patch | release:minor | release:major
+```
+
+Eso actualiza `package.json`, genera entradas en `CHANGELOG.md`, crea el commit `chore(release): vX.Y.Z` y el tag `vX.Y.Z`.
