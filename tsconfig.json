@@ -12,7 +12,8 @@
     "noEmit": true,
     "isolatedModules": true,
     "esModuleInterop": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "resolveJsonModule": true
   },
-  "include": ["src", "playground", "test", "vite.config.ts"]
+  "include": ["src", "playground", "docs-app", "test", "vite.config.ts", "vite.config.docs.ts"]
 }

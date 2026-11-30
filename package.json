@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/caeher/caeher-ui/issues"
   },
-  "homepage": "https://github.com/caeher/caeher-ui#readme",
+  "homepage": "https://caeher.github.io/caeher-ui/",
   "keywords": [
     "react",
     "ui",
@@ -52,7 +52,10 @@
     "release:major": "standard-version --release-as major",
     "prepack": "npm run build && npm run test && npm run typecheck",
     "pack:check": "npm pack --dry-run",
-    "publish:npm": "npm publish"
+    "publish:npm": "npm publish",
+    "dev:docs": "vite --config vite.config.docs.ts",
+    "build:docs": "vite build --config vite.config.docs.ts",
+    "preview:docs": "vite preview --config vite.config.docs.ts"
   },
   "peerDependencies": {
     "react": "^19.0.0",
