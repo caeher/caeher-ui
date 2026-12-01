@@ -8,22 +8,41 @@ import { sectionId } from "../lib/sections"
 
 export function ComponentsIndexPage() {
   const [query, setQuery] = React.useState("")
+  const [category, setCategory] = React.useState("Todas")
   const visible = React.useMemo(() => {
     const matches = new Set(searchPages(query).map((r) => r.path))
-    return COMPONENT_PAGES.filter((p) => matches.has(componentPath(p.slug)))
-  }, [query])
+    return COMPONENT_PAGES.filter(
+      (p) => matches.has(componentPath(p.slug)) && (category === "Todas" || p.category === category)
+    )
+  }, [category, query])
 
   return (
     <div>
       <PageHeader eyebrow="Catálogo" title="Componentes" description="Todos los componentes de @caeher/ui con ejemplos en vivo.">
-        <Input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Filtrar componentes…"
-          aria-label="Filtrar componentes"
-          className="mt-2 max-w-sm"
-        />
+        <div className="mt-2 flex flex-wrap gap-2">
+          <Input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Buscar componentes…"
+            aria-label="Buscar componentes"
+            className="max-w-sm"
+          />
+          <label className="sr-only" htmlFor="component-category">Filtrar por categoría</label>
+          <select
+            id="component-category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-label="Filtrar por categoría"
+            className="h-9 rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
+            <option value="Todas">Todas las categorías</option>
+            {COMPONENT_CATEGORIES.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+        </div>
+        <p className="text-xs text-muted-foreground" aria-live="polite">
+          {visible.length} {visible.length === 1 ? "componente" : "componentes"}
+        </p>
       </PageHeader>
       {visible.length === 0 && <p className="py-8 text-sm text-muted-foreground">Sin resultados.</p>}
       {COMPONENT_CATEGORIES.map((category) => {

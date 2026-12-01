@@ -32,6 +32,8 @@ const DOC_HEADINGS: Record<string, string[]> = {
   changelog: [],
 }
 
+const BLOCK_HEADINGS = ["Login", "Dashboard", "Ajustes", "Pricing", "Hero", "Chat IA"]
+
 function uniqueMarkdownHeadings(source: string) {
   const usedIds = new Map<string, number>()
   return [...source.matchAll(/^#{1,4}\s+(.*)$/gm)].map((match) => {
@@ -81,7 +83,7 @@ function createPageItems(): CommandSearchItem[] {
       id: "page:/blocks",
       path: "/blocks",
       title: "Bloques",
-      description: "Composiciones listas para copiar: formularios, paneles, portafolio y chats de IA.",
+      description: "Composiciones listas para copiar: acceso, paneles, ajustes, precios, páginas de presentación y chat de IA.",
       category: "Catálogo",
       status: "beta",
       group: "Bloques",
@@ -127,16 +129,19 @@ function createHeadingItems(pages: CommandSearchItem[]): CommandSearchItem[] {
   }
 
   const blocks = pageByPath.get("/blocks")!
-  items.push({
-    id: "heading:/blocks#proximamente",
-    path: "/blocks#proximamente",
-    title: "Próximamente",
-    description: blocks.title,
-    category: blocks.category,
-    group: blocks.group,
-    kind: "heading",
-    pageTitle: blocks.title,
-  })
+  items.push(...BLOCK_HEADINGS.map((title) => {
+    const id = sectionId(title)
+    return {
+      id: `heading:/blocks#${id}`,
+      path: `/blocks#${id}`,
+      title,
+      description: blocks.title,
+      category: blocks.category,
+      group: blocks.group,
+      kind: "heading" as const,
+      pageTitle: blocks.title,
+    }
+  }))
 
   return items
 }
