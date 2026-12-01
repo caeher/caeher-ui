@@ -1,33 +1,29 @@
-import { Logo, NavBar, Toaster, TooltipProvider } from "../../src"
-import { CatalogNav } from "./components/CatalogNav"
-import { ComponentCatalog } from "./content/ComponentCatalog"
-import { GettingStarted } from "./content/GettingStarted"
-import { NAV_LINKS, SITE_LINKS } from "./lib/site-links"
+import { BrowserRouter, Navigate, Route, Routes } from "react-router"
+import { Toaster, TooltipProvider } from "../../src"
+import { Layout } from "./components/Layout"
+import { BASENAME } from "./lib/site-links"
+import { ComponentPage } from "./pages/ComponentPage"
+import { ComponentsIndexPage } from "./pages/ComponentsIndexPage"
+import { DocPage } from "./pages/DocPage"
+import { LandingPage } from "./pages/LandingPage"
+import { NotFoundPage } from "./pages/NotFoundPage"
 
 export function App() {
   return (
-    <TooltipProvider>
-      <main className="mx-auto min-h-screen max-w-[1100px] px-6 pb-20">
-        <NavBar
-          className="-mx-6"
-          homeHref="#inicio"
-          links={[...NAV_LINKS]}
-          cta={{ label: "Issues", href: SITE_LINKS.issues }}
-        />
-        <div className="py-8">
-          <Logo variant="lockup" size={28} animated />
-        </div>
-
-        <GettingStarted />
-
-        <div className="flex items-start gap-10">
-          <CatalogNav className="hidden w-44 shrink-0 md:grid" />
-          <div className="min-w-0 flex-1" id="componentes">
-            <ComponentCatalog />
-          </div>
-        </div>
-      </main>
-      <Toaster />
-    </TooltipProvider>
+    <BrowserRouter basename={BASENAME || "/"}>
+      <TooltipProvider>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<LandingPage />} />
+            <Route path="docs" element={<Navigate to="/docs/introduction" replace />} />
+            <Route path="docs/:slug" element={<DocPage />} />
+            <Route path="components" element={<ComponentsIndexPage />} />
+            <Route path="components/:slug" element={<ComponentPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+        <Toaster />
+      </TooltipProvider>
+    </BrowserRouter>
   )
 }

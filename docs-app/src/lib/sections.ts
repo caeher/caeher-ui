@@ -1,4 +1,4 @@
-/** Identificador estable para anclas y navegación lateral. */
+/** Identificador estable para anclas internas. */
 export function sectionId(title: string): string {
   return title
     .toLowerCase()
@@ -8,16 +8,3 @@ export function sectionId(title: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
 }
-
-export const CATALOG_SECTIONS = [
-  "Button",
-  "Badge · Alert",
-  "Formularios",
-  "Campos (col)",
-  "Campos (row)",
-  "Contenido",
-  "Superposiciones",
-  "Datos y gráficas",
-  "Portafolio",
-  "IA",
-] as const
