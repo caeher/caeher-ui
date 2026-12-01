@@ -1,14 +1,10 @@
 import * as React from "react"
 import { useNavigate } from "react-router"
-import {
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "../../../src"
-import { NAV_GROUPS, searchPages } from "../lib/registry"
+import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "../../../src"
+import type { CommandGroup as CommandGroupName } from "../lib/command-search"
+import { usePackageManager, toPackageManager } from "../lib/package-manager"
+import { SITE_LINKS } from "../lib/site-links"
+import { useTheme } from "../lib/theme"
 import { StatusBadge } from "./StatusBadge"
 
 type SearchDialogProps = {
@@ -25,14 +21,14 @@ export function isApplePlatform() {
 export function useSearchShortcut(setOpen: React.Dispatch<React.SetStateAction<boolean>>) {
   React.useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
+      if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey) && !event.altKey) {
         event.preventDefault()
         setOpen((open) => !open)
         return
       }
       if (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey) {
-        const target = event.target as HTMLElement | null
-        const editable = target?.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']")
+        const target = event.target as Element | null
+        const editable = target?.closest("input, textarea, select, [contenteditable]:not([contenteditable='false']), [role='textbox']")
         if (editable) return
         event.preventDefault()
         setOpen(true)
@@ -43,20 +39,75 @@ export function useSearchShortcut(setOpen: React.Dispatch<React.SetStateAction<b
   }, [setOpen])
 }
 
+const GROUP_ORDER: CommandGroupName[] = ["Primeros pasos", "Componentes", "Bloques"]
+
+function normalize(text: string) {
+  return text.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "")
+}
+
 export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const navigate = useNavigate()
   const [query, setQuery] = React.useState("")
-  // Filtramos por subcadena (sin acentos) con el mismo buscador del registro;
-  // cmdk solo ordena: su búsqueda difusa sola da coincidencias poco relevantes.
-  const groups = React.useMemo(() => {
-    const matches = new Set(searchPages(query).map((r) => r.path))
-    return NAV_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => matches.has(i.path)) })).filter(
-      (g) => g.items.length > 0
-    )
-  }, [query])
+  const [announcement, setAnnouncement] = React.useState("")
+  const [searchIndex, setSearchIndex] = React.useState<typeof import("../lib/command-search") | null>(null)
+  const { theme, toggle: toggleTheme } = useTheme()
+  const [packageManager] = usePackageManager()
+  const results = React.useMemo(() => searchIndex?.searchCommandItems(query) ?? [], [searchIndex, query])
+  const groupedResults = React.useMemo(
+    () => GROUP_ORDER.map((title) => ({ title, items: results.filter((item) => item.group === title) })).filter((group) => group.items.length),
+    [results]
+  )
+  const themeAction = theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
+  const quickActions = [
+    {
+      id: "theme",
+      title: themeAction,
+      keywords: "tema claro oscuro apariencia",
+      onSelect: () => {
+        toggleTheme()
+        setAnnouncement(theme === "dark" ? "Tema claro activado" : "Tema oscuro activado")
+      },
+    },
+    {
+      id: "install",
+      title: "Copiar comando de instalación",
+      keywords: "instalar instalación npm pnpm yarn bun @caeher/ui",
+      onSelect: () => {
+        const writeText = navigator.clipboard?.writeText
+        if (!writeText) {
+          setAnnouncement("No se pudo copiar el comando de instalación")
+          return
+        }
+        void writeText.call(navigator.clipboard, toPackageManager("npm i @caeher/ui", packageManager)).then(
+          () => setAnnouncement("Comando de instalación copiado al portapapeles"),
+          () => setAnnouncement("No se pudo copiar el comando de instalación")
+        )
+      },
+    },
+    {
+      id: "github",
+      title: "Abrir GitHub",
+      keywords: "repositorio código fuente",
+      onSelect: () => window.open(SITE_LINKS.repo, "_blank", "noopener,noreferrer"),
+    },
+  ].filter((action) => !query.trim() || normalize(`${action.title} ${action.keywords}`).includes(normalize(query.trim())))
 
   React.useEffect(() => {
-    if (!open) setQuery("")
+    if (!open || searchIndex) return
+    let cancelled = false
+    void import("../lib/command-search").then((module) => {
+      if (!cancelled) setSearchIndex(module)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [open, searchIndex])
+
+  React.useEffect(() => {
+    if (!open) {
+      setQuery("")
+      setAnnouncement("")
+    }
   }, [open])
 
   return (
@@ -64,18 +115,23 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
       open={open}
       onOpenChange={onOpenChange}
       title="Buscar en la documentación"
-      description="Busca páginas y componentes por nombre, descripción o categoría."
+      description="Busca páginas, componentes, secciones y acciones rápidas."
+      className="max-h-[min(80vh,36rem)]"
     >
-      <CommandInput value={query} onValueChange={setQuery} placeholder="Buscar páginas y componentes…" />
+      <CommandInput
+        value={query}
+        onValueChange={setQuery}
+        placeholder="Buscar páginas, secciones y acciones…"
+      />
       <CommandList>
-        <CommandEmpty>Sin resultados.</CommandEmpty>
-        {groups.map((group) => (
+        <CommandEmpty>{searchIndex ? "Sin resultados." : "Cargando documentación…"}</CommandEmpty>
+        {groupedResults.map((group) => (
           <CommandGroup key={group.title} heading={group.title}>
             {group.items.map((item) => (
               <CommandItem
-                key={item.path}
-                value={item.path}
-                keywords={[item.title, item.description, item.category, item.slug]}
+                key={item.id}
+                value={`${item.title} ${item.pageTitle ?? ""} ${item.description} ${item.category} ${item.path}`}
+                keywords={[item.title, item.description, item.category, item.pageTitle ?? ""]}
                 onSelect={() => {
                   onOpenChange(false)
                   navigate(item.path)
@@ -85,13 +141,36 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                   <span className="flex items-center gap-2 text-foreground">
                     {item.title} <StatusBadge status={item.status} />
                   </span>
-                  <span className="truncate text-xs text-muted-foreground">{item.description}</span>
+                  <span className="truncate text-xs text-muted-foreground">
+                    {item.kind === "heading" ? `En ${item.pageTitle}` : item.description}
+                  </span>
                 </span>
               </CommandItem>
             ))}
           </CommandGroup>
         ))}
+        {quickActions.length > 0 && (
+          <CommandGroup heading="Acciones rápidas">
+            {quickActions.map((action) => (
+              <CommandItem
+                key={action.id}
+                value={`${action.title} ${action.keywords}`}
+                onSelect={action.onSelect}
+              >
+                {action.title}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        )}
       </CommandList>
+      {!searchIndex && (
+        <p className="border-t px-3 py-2 text-xs text-muted-foreground" role="status">
+          Cargando el índice…
+        </p>
+      )}
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {announcement}
+      </p>
     </CommandDialog>
   )
 }

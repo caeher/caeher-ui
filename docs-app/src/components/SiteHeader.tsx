@@ -59,7 +59,7 @@ export function SiteHeader({ onOpenMenu, onOpenSearch }: SiteHeaderProps) {
             size="sm"
             onClick={onOpenSearch}
             aria-label="Buscar en la documentación"
-            aria-keyshortcuts="Meta+K Control+K"
+            aria-keyshortcuts="Meta+K Control+K /"
             className="hidden w-52 justify-between font-normal text-muted-foreground lg:inline-flex"
           >
             <span className="inline-flex items-center gap-2">
@@ -75,6 +75,7 @@ export function SiteHeader({ onOpenMenu, onOpenSearch }: SiteHeaderProps) {
             size="icon-sm"
             onClick={onOpenSearch}
             aria-label="Buscar en la documentación"
+            aria-keyshortcuts="Meta+K Control+K /"
             className="lg:hidden"
           >
             <Search />

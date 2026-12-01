@@ -84,7 +84,12 @@ export function Markdown({ source }: { source: string }) {
         )
       else
         blocks.push(
-          <h3 key={blocks.length} className="mt-2 font-mono text-xs uppercase tracking-wider text-text-dim">
+          <h3
+            key={blocks.length}
+            id={uniqueId(heading[2])}
+            data-toc
+            className="mt-2 scroll-mt-20 font-mono text-xs uppercase tracking-wider text-text-dim"
+          >
             {text}
           </h3>
         )
