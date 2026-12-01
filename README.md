@@ -54,23 +54,7 @@ export default function App() {
 
 ## Campos de formulario
 
-Cada campo une etiqueta, control, hint y error. **Cada parte solo se renderiza si recibe un valor válido** (cadenas en blanco, `null`, `false` y arreglos vacíos se ignoran). Si hay error, el hint se oculta; `error={true}` marca el campo inválido sin mensaje. Incluye `aria-invalid`, `aria-describedby`, `aria-required` y ids automáticos.
-
-```tsx
-<TextField label="Correo" hint="Lo usaremos para avisarte" error={errors.email} required type="email" />
-<SelectField orientation="row" label="País" options={[{ value: "sv", label: "El Salvador" }]} />
-```
-
-Props comunes: `label`, `hint`, `error`, `required`, `disabled`, `orientation` (`"col"` | `"row"`), `labelWidth` (solo `row`), `id`, `fieldClassName` (contenedor; `className` va al control).
-
-Campos: `TextField`, `EmailField`, `UrlField`, `PhoneField`, `TimeField`, `DateTimeField`, `SearchField`, `PasswordField`, `NumberField`, `TextareaField`, `SelectField`, `ComboboxField`, `MultiSelectField`, `CheckboxField`, `CheckboxGroupField`, `RadioGroupField`, `SwitchField`, `ToggleGroupField`, `SliderField`, `RatingField`, `DateField`, `DateRangeField`, `OTPField`, `FileField`, `ColorField`, `TagsField`.
-
-Para tus propios controles usa `FieldFrame` + `useFieldControl`:
-
-```tsx
-const f = useFieldControl(props)
-<FieldFrame {...f.frame} labelFor={f.id}><MiControl {...f.control} /></FieldFrame>
-```
+Consulta la [guía de formularios](https://caeher.github.io/caeher-ui/docs/forms) para ver los campos, sus props comunes, el comportamiento accesible y cómo integrar controles personalizados.
 
 ## Desarrollo
 

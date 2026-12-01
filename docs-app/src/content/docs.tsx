@@ -11,7 +11,7 @@ import { PackageManagerCommand } from "../components/PackageManagerCommand"
 import { CopyButton } from "../components/CopyButton"
 import { SITE_LINKS } from "../lib/site-links"
 
-const installSnippet = `npm i @caeher/ui react react-dom`
+const installSnippet = `npm i @caeher/ui`
 
 const quickSnippet = `import "@caeher/ui/styles.css"
 import { Button, Badge, Card, CardHeader, CardTitle } from "@caeher/ui"
@@ -27,8 +27,58 @@ export default function App() {
 }`
 
 const tailwindSnippet = `@import "tailwindcss";
+@import "tw-animate-css";
 @import "@caeher/ui/theme.css";
 @source "../node_modules/@caeher/ui/dist";`
+
+const viteSnippet = `import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+import "@caeher/ui/styles.css"
+import App from "./App"
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode><App /></StrictMode>,
+)`
+
+const nextLayoutSnippet = `import type { ReactNode } from "react"
+import "@caeher/ui/styles.css"
+
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  return (
+    <html lang="es">
+      <body>{children}</body>
+    </html>
+  )
+}`
+
+const nextPageSnippet = `import { Button } from "@caeher/ui"
+
+export default function Page() {
+  return <Button>Continuar</Button>
+}`
+
+const formsSnippet = `import { Button, SelectField, TextField } from "@caeher/ui"
+
+export function ProfileForm() {
+  return (
+    <form className="grid max-w-sm gap-4">
+      <TextField label="Correo" type="email" hint="Te enviaremos la confirmación" required />
+      <SelectField
+        label="País"
+        options={[{ value: "sv", label: "El Salvador" }]}
+      />
+      <Button type="submit">Guardar</Button>
+    </form>
+  )
+}`
+
+const customFieldSnippet = `const field = useFieldControl(props)
+
+return (
+  <FieldFrame {...field.frame} labelFor={field.id}>
+    <MiControl {...field.control} />
+  </FieldFrame>
+)`
 
 const overrideSnippet = `/* Después de importar el tema */
 :root {
@@ -49,9 +99,9 @@ function Introduction() {
     <>
       <DocSection title="Qué es">
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Caeher UI es la librería de componentes del design system Caeher: React 19, Tailwind v4 y tema oscuro, construida
-          sobre shadcn/ui y Radix. Incluye primitivas, campos de formulario completos, componentes de datos, de portafolio y
-          de interfaces conversacionales de IA.
+          <code className="font-mono">@caeher/ui</code> es la librería de componentes React del design system Caeher. Reúne
+          controles accesibles, campos de formulario completos, componentes de datos, piezas para portafolios e interfaces
+          conversacionales de IA bajo un tema visual común.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <Badge variant="mono">v{pkg.version}</Badge>
@@ -59,10 +109,28 @@ function Introduction() {
           <Badge variant="outline">Tailwind v4</Badge>
         </div>
       </DocSection>
+      <DocSection title="Principios">
+        <ul className="grid max-w-2xl list-disc gap-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+          <li>Parte de los patrones componibles de shadcn/ui y los adapta al design system Caeher.</li>
+          <li>Se apoya en primitivas accesibles de Radix; algunos componentes usan Base UI cuando se indica en su guía.</li>
+          <li>Usa Tailwind CSS v4 y tokens CSS semánticos para mantener estilos y tema consistentes.</li>
+          <li>Expone componentes React que puedes combinar, tematizar y ampliar según la interfaz.</li>
+        </ul>
+      </DocSection>
+      <DocSection title="Cuándo usarla">
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          Úsala cuando tu aplicación React necesite componentes listos para producción con una apariencia Caeher coherente,
+          campos de formulario con accesibilidad integrada o patrones de interfaz que quieras reutilizar y componer. Consulta
+          el catálogo para revisar cada componente y su API antes de incorporarlo.
+        </p>
+      </DocSection>
       <DocSection title="Siguientes pasos">
         <div className="flex flex-wrap gap-3">
           <Button asChild size="sm">
             <Link to="/docs/installation">Instalación</Link>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/docs/forms">Formularios</Link>
           </Button>
           <Button asChild variant="outline" size="sm">
             <Link to="/components">Ver componentes</Link>
@@ -81,8 +149,19 @@ function Introduction() {
 function Installation() {
   return (
     <>
-      <DocSection title="Paquete">
+      <DocSection title="Requisitos">
+        <ul className="grid max-w-2xl list-disc gap-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+          <li>React 19 y react-dom 19 son requisitos del paquete.</li>
+          <li>Tailwind CSS v4 se necesita si integras el tema con <code className="font-mono">theme.css</code>.</li>
+          <li>Si prefieres usar la hoja precompilada <code className="font-mono">styles.css</code>, tu app no necesita Tailwind.</li>
+        </ul>
+      </DocSection>
+      <DocSection title="Instalar el paquete">
         <PackageManagerCommand command={installSnippet} />
+        <p className="max-w-2xl text-sm text-muted-foreground">
+          En una app React existente, confirma que <code className="font-mono">react</code> y <code className="font-mono">react-dom</code>
+          estén en la versión 19.
+        </p>
       </DocSection>
       <DocSection title="Uso rápido (sin Tailwind)">
         <p className="max-w-2xl text-sm text-muted-foreground">
@@ -92,9 +171,81 @@ function Installation() {
       </DocSection>
       <DocSection title="Con Tailwind v4">
         <p className="max-w-2xl text-sm text-muted-foreground">
-          Si tu app ya usa Tailwind v4, importa solo los tokens y deja que Tailwind escanee los componentes.
+          Si tu app ya usa Tailwind v4, importa sus estilos y el tema de Caeher en tu hoja global. La regla
+          <code className="font-mono"> @source</code> incluye las clases de los componentes al escanear el paquete.
         </p>
         <CodeBlock lang="css">{tailwindSnippet}</CodeBlock>
+      </DocSection>
+      <DocSection title="Guía para Vite">
+        <p className="max-w-2xl text-sm text-muted-foreground">
+          Entra por el archivo principal de React e importa <code className="font-mono">styles.css</code> una sola vez. Luego
+          importa los componentes que uses desde <code className="font-mono">@caeher/ui</code>.
+        </p>
+        <CodeBlock label="src/main.tsx">{viteSnippet}</CodeBlock>
+      </DocSection>
+      <DocSection title="Guía para Next.js">
+        <p className="max-w-2xl text-sm text-muted-foreground">
+          En App Router, carga <code className="font-mono">styles.css</code> desde el layout raíz. Los componentes se importan
+          desde <code className="font-mono">@caeher/ui</code> en tus páginas o componentes.
+        </p>
+        <CodeBlock label="app/layout.tsx">{nextLayoutSnippet}</CodeBlock>
+        <p className="max-w-2xl text-sm text-muted-foreground">
+          Después puedes importar componentes en tus páginas del App Router.
+        </p>
+        <CodeBlock label="app/page.tsx">{nextPageSnippet}</CodeBlock>
+      </DocSection>
+    </>
+  )
+}
+
+function Forms() {
+  return (
+    <>
+      <DocSection title="Campos listos para usar">
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          Los componentes <code className="font-mono">*Field</code> reúnen etiqueta, control, ayuda y error. Cada parte se
+          muestra cuando recibe contenido válido: cadenas vacías o en blanco, <code className="font-mono">null</code>,
+          <code className="font-mono"> false</code> y arreglos vacíos se omiten. Si hay un error, la ayuda se oculta.
+        </p>
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          Un error con mensaje marca el control como inválido y se asocia con él mediante atributos ARIA. Usa
+          <code className="font-mono">{'error={true}'}</code> para marcarlo como inválido sin mostrar un mensaje.
+        </p>
+        <CodeBlock>{formsSnippet}</CodeBlock>
+      </DocSection>
+      <DocSection title="Props compartidas">
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          La mayoría de los campos acepta <code className="font-mono">label</code>, <code className="font-mono">hint</code>,
+          <code className="font-mono"> error</code>, <code className="font-mono">required</code>,
+          <code className="font-mono"> disabled</code>, <code className="font-mono">id</code> y
+          <code className="font-mono">orientation</code> (<code className="font-mono">"col"</code> o
+          <code className="font-mono"> "row"</code>). <code className="font-mono">labelWidth</code> se aplica a la orientación
+          <code className="font-mono"> row</code>; <code className="font-mono">fieldClassName</code> apunta al contenedor y
+          <code className="font-mono"> className</code> al control.
+        </p>
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          La librería configura <code className="font-mono">aria-invalid</code>, <code className="font-mono">aria-describedby</code>,
+          <code className="font-mono"> aria-required</code> e ids automáticos para relacionar etiquetas, ayuda, errores y control.
+        </p>
+      </DocSection>
+      <DocSection title="Catálogo de campos">
+        <ul className="grid max-w-2xl list-disc gap-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+          <li>Texto: TextField, EmailField, UrlField, PhoneField, TimeField, DateTimeField, SearchField, PasswordField y TextareaField.</li>
+          <li>Números y selección: NumberField, SelectField, ComboboxField, MultiSelectField, CheckboxField, CheckboxGroupField, RadioGroupField, SwitchField y ToggleGroupField.</li>
+          <li>Otros controles: SliderField, RatingField, DateField, DateRangeField, OTPField, FileField, ColorField y TagsField.</li>
+        </ul>
+        <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <Link className="text-ring underline-offset-2 hover:underline" to="/components/text-field">TextField</Link>
+          <Link className="text-ring underline-offset-2 hover:underline" to="/components/select-field">SelectField</Link>
+          <Link className="text-ring underline-offset-2 hover:underline" to="/components/field">Field</Link>
+        </div>
+      </DocSection>
+      <DocSection title="Controles personalizados">
+        <p className="max-w-2xl text-sm text-muted-foreground">
+          Para conservar el mismo comportamiento de accesibilidad con un control propio, combínalo con
+          <code className="font-mono"> FieldFrame</code> y <code className="font-mono">useFieldControl</code>.
+        </p>
+        <CodeBlock>{customFieldSnippet}</CodeBlock>
       </DocSection>
     </>
   )
@@ -253,6 +404,7 @@ function Changelog() {
 export const DOC_CONTENT: Record<string, React.ComponentType> = {
   introduction: Introduction,
   installation: Installation,
+  forms: Forms,
   theming: Theming,
   colors: Colors,
   typography: Typography,

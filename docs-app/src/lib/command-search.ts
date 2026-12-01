@@ -23,8 +23,9 @@ const componentDocs = import.meta.glob<ComponentDoc>("../content/components/*/in
 })
 
 const DOC_HEADINGS: Record<string, string[]> = {
-  introduction: ["Qué es", "Siguientes pasos"],
-  installation: ["Paquete", "Uso rápido (sin Tailwind)", "Con Tailwind v4"],
+  introduction: ["Qué es", "Principios", "Cuándo usarla", "Siguientes pasos"],
+  installation: ["Requisitos", "Instalar el paquete", "Uso rápido (sin Tailwind)", "Con Tailwind v4", "Guía para Vite", "Guía para Next.js"],
+  forms: ["Campos listos para usar", "Props compartidas", "Catálogo de campos", "Controles personalizados"],
   theming: ["Instalar el tema", "Variables CSS", "Sobrescribir"],
   colors: ["Paleta"],
   typography: ["Escala", "Familias tipográficas"],

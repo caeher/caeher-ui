@@ -44,6 +44,12 @@ export const DOC_PAGES: RegistryEntry<DocCategory>[] = [
     category: "Primeros pasos",
   },
   {
+    slug: "forms",
+    title: "Formularios",
+    description: "Guía de los campos Field, props comunes y accesibilidad integrada.",
+    category: "Primeros pasos",
+  },
+  {
     slug: "theming",
     title: "Tematización",
     description: "Carga @caeher/ui/theme.css y adapta sus variables CSS.",
