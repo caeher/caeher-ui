@@ -14,6 +14,10 @@ const manualDocs = import.meta.glob<ComponentDoc>("../docs-app/src/content/compo
   eager: true,
   import: "default",
 })
+const exampleSources = import.meta.glob<string>("../docs-app/src/content/components/*/examples/*.tsx", {
+  query: "?raw",
+  import: "default",
+})
 
 describe("API Reference generada desde los tipos", () => {
   const data = generatedApi as GeneratedApi
@@ -61,6 +65,10 @@ describe("contenido de la documentación de componentes", () => {
 
     for (const example of doc.examples) {
       expect(example.code).toContain('from "@caeher/ui"')
+      const sourcePath = `../docs-app/src/content/components/${slug}/examples/${example.id}.tsx`
+      const loadSource = exampleSources[sourcePath]
+      expect(loadSource, sourcePath).toBeDefined()
+      expect(example.code).toBe((await loadSource!()).replace(/\r\n/g, "\n").trimEnd())
       const { Component } = example
       const { unmount } = render(
         <TooltipProvider>
