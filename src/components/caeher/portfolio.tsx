@@ -152,10 +152,16 @@ type NavBarProps = React.ComponentProps<"header"> & {
   links?: { label: string; href: string }[]
   cta?: { label: string; href: string }
   homeHref?: string
+  /** Sustituye al `Wordmark` por defecto (logo, versión, botón de menú…). */
+  brand?: React.ReactNode
+  /** Contenido extra a la derecha, antes del `cta` (búsqueda, tema, iconos…). */
+  actions?: React.ReactNode
+  /** Clases para el `<nav>` de enlaces (p. ej. `hidden md:flex`). */
+  linksClassName?: string
 }
 
 /** Cabecera de 75px con Wordmark, enlaces centrados y una píldora de acción. */
-function NavBar({ links = [], cta, homeHref, className, ...props }: NavBarProps) {
+function NavBar({ links = [], cta, homeHref, brand, actions, linksClassName, className, ...props }: NavBarProps) {
   return (
     <header
       data-slot="nav-bar"
@@ -165,18 +171,23 @@ function NavBar({ links = [], cta, homeHref, className, ...props }: NavBarProps)
       )}
       {...props}
     >
-      <Wordmark href={homeHref} />
-      <nav aria-label="Principal" className="flex gap-8 text-sm">
+      {brand ?? <Wordmark href={homeHref} />}
+      <nav aria-label="Principal" className={cn("flex gap-8 text-sm", linksClassName)}>
         {links.map((l) => (
           <a key={l.label} href={l.href} className="text-[#bdbdb3] no-underline transition-colors duration-150 hover:text-foreground">
             {l.label}
           </a>
         ))}
       </nav>
-      {cta && (
-        <Button asChild size="sm">
-          <a href={cta.href}>{cta.label}</a>
-        </Button>
+      {(actions || cta) && (
+        <div data-slot="nav-bar-actions" className="flex items-center gap-1">
+          {actions}
+          {cta && (
+            <Button asChild size="sm">
+              <a href={cta.href}>{cta.label}</a>
+            </Button>
+          )}
+        </div>
       )}
     </header>
   )

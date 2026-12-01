@@ -16,9 +16,26 @@ export const SITE_LINKS = {
   issues: pkg.bugs.url,
 } as const
 
+/** Enlaces del header (los iconos de GitHub y npm van aparte). */
 export const NAV_LINKS = [
   { label: "Docs", href: withBase("/docs/introduction") },
   { label: "Componentes", href: withBase("/components") },
-  { label: "npm", href: SITE_LINKS.npm },
-  { label: "GitHub", href: SITE_LINKS.repo },
+  { label: "Bloques", href: withBase("/blocks") },
+  { label: "Changelog", href: withBase("/docs/changelog") },
 ]
+
+/** URL para editar un archivo del repo en GitHub. */
+export function editUrl(filePath: string): string {
+  return `${repoUrl}/edit/main/${filePath}`
+}
+
+/** URL para abrir un issue con el título prellenado. */
+export function newIssueUrl(title: string): string {
+  const base = SITE_LINKS.issues.replace(/\/$/, "")
+  return `${base}/new?title=${encodeURIComponent(title)}`
+}
+
+/** URL para ver un archivo del repo en GitHub. */
+export function sourceUrl(filePath: string): string {
+  return `${repoUrl}/blob/main/${filePath}`
+}

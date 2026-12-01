@@ -1,5 +1,4 @@
 import * as React from "react"
-import { Eyebrow } from "../../../src"
 import { sectionId } from "../lib/sections"
 
 type DocSectionProps = {
@@ -11,8 +10,14 @@ type DocSectionProps = {
 export function DocSection({ title, id, children }: DocSectionProps) {
   const anchor = id ?? sectionId(title)
   return (
-    <section id={anchor} className="scroll-mt-24 grid gap-4 border-b border-border py-8">
-      <Eyebrow>{title}</Eyebrow>
+    <section aria-labelledby={anchor} className="grid gap-4 border-b border-border py-8">
+      <h2
+        id={anchor}
+        data-toc
+        className="scroll-mt-20 font-mono text-xs/[18px] tracking-[0.7px] text-text-soft uppercase"
+      >
+        {title}
+      </h2>
       {children}
     </section>
   )

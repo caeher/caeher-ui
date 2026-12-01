@@ -1,2 +1,60 @@
 @import "../../src/styles/index.css";
 @source "./";
+
+/*
+ * Tema claro, solo para la documentación (el design system es oscuro).
+ * Se activa con `html.light`; ver `lib/theme.ts` y el script de `index.html`.
+ */
+html.light {
+  color-scheme: light;
+  --background: #faf9f5;
+  --foreground: #1b1b19;
+  --card: #ffffff;
+  --card-foreground: #1b1b19;
+  --popover: #ffffff;
+  --popover-foreground: #1b1b19;
+  --primary: #1b1b19;
+  --primary-foreground: #faf9f5;
+  --secondary: #efeee8;
+  --secondary-foreground: #262622;
+  --muted: #f0efe9;
+  --muted-foreground: #5c5c54;
+  --accent: #e8e7e0;
+  --accent-foreground: #1b1b19;
+  --border: #dddbd1;
+  --input: #cfcdc2;
+  --ring: #946c38;
+
+  --sidebar: #faf9f5;
+  --sidebar-foreground: #1b1b19;
+  --sidebar-primary: #1b1b19;
+  --sidebar-primary-foreground: #faf9f5;
+  --sidebar-accent: #ecebe4;
+  --sidebar-accent-foreground: #1b1b19;
+  --sidebar-border: #dddbd1;
+  --sidebar-ring: #946c38;
+
+  --border-card: #dddbd1;
+  --text-soft: #5c5c54;
+  --text-dim: #6e6e63;
+  --tag: #ecebe4;
+  --tag-foreground: #4a4a43;
+}
+
+/* Resaltado de código (`lib/highlight.tsx`). */
+.tok-comment { color: #767866; }
+.tok-string { color: #9fc2a5; }
+.tok-number { color: #d9a0ff; }
+.tok-keyword { color: var(--ring); }
+.tok-fn { color: #e8b77a; }
+.tok-component { color: #b7c8e6; }
+.tok-tag { color: #e69a8d; }
+.tok-attr { color: #d7c58f; }
+
+html.light .tok-comment { color: #85857a; }
+html.light .tok-string { color: #3f7a4b; }
+html.light .tok-number { color: #8a3fb8; }
+html.light .tok-fn { color: #9a5b12; }
+html.light .tok-component { color: #2f5d9a; }
+html.light .tok-tag { color: #a8432f; }
+html.light .tok-attr { color: #7a6420; }

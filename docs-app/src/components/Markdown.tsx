@@ -1,4 +1,5 @@
 import * as React from "react"
+import { sectionId } from "../lib/sections"
 
 /** Inline: enlaces `[texto](url)`, `**negrita**` y `código`. */
 function renderInline(text: string): React.ReactNode[] {
@@ -37,6 +38,13 @@ function renderInline(text: string): React.ReactNode[] {
 /** Renderizador mínimo de Markdown (títulos, listas y párrafos) para el CHANGELOG. */
 export function Markdown({ source }: { source: string }) {
   const blocks: React.ReactNode[] = []
+  const usedIds = new Map<string, number>()
+  const uniqueId = (text: string) => {
+    const base = sectionId(text) || "seccion"
+    const n = usedIds.get(base) ?? 0
+    usedIds.set(base, n + 1)
+    return n ? `${base}-${n}` : base
+  }
   let list: string[] = []
   const flush = () => {
     if (!list.length) return
@@ -65,7 +73,12 @@ export function Markdown({ source }: { source: string }) {
       const text = renderInline(heading[2])
       if (level <= 2)
         blocks.push(
-          <h2 key={blocks.length} className="mt-6 border-b border-border pb-2 text-xl tracking-tight text-foreground">
+          <h2
+            key={blocks.length}
+            id={uniqueId(heading[2])}
+            data-toc
+            className="mt-6 scroll-mt-20 border-b border-border pb-2 text-xl tracking-tight text-foreground"
+          >
             {text}
           </h2>
         )
@@ -85,4 +98,9 @@ export function Markdown({ source }: { source: string }) {
   }
   flush()
   return <div className="grid gap-3">{blocks}</div>
+}
+
+/** Texto en línea con enlaces, **negrita** y `código` (descripciones de props, notas…). */
+export function InlineMarkdown({ text }: { text: string }) {
+  return <>{renderInline(text)}</>
 }

@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Input } from "../../../src"
 import { ComponentCard } from "../components/ComponentCard"
+import { PageFooter } from "../components/PageFooter"
 import { PageHeader } from "../components/PageHeader"
 import { COMPONENT_CATEGORIES, COMPONENT_PAGES, componentPath, searchPages } from "../lib/registry"
 import { sectionId } from "../lib/sections"
@@ -29,8 +30,10 @@ export function ComponentsIndexPage() {
         const items = visible.filter((p) => p.category === category)
         if (!items.length) return null
         return (
-          <section key={category} id={sectionId(category)} className="grid scroll-mt-24 gap-4 border-b border-border py-8">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-text-dim">{category}</h2>
+          <section key={category} aria-labelledby={sectionId(category)} className="grid gap-4 border-b border-border py-8">
+            <h2 id={sectionId(category)} data-toc className="scroll-mt-20 font-mono text-xs uppercase tracking-wider text-text-dim">
+              {category}
+            </h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((p) => (
                 <ComponentCard key={p.slug} page={p} />
@@ -39,6 +42,7 @@ export function ComponentsIndexPage() {
           </section>
         )
       })}
+      <PageFooter title="Componentes" sourcePath="docs-app/src/pages/ComponentsIndexPage.tsx" />
     </div>
   )
 }
