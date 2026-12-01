@@ -13,7 +13,8 @@
     "isolatedModules": true,
     "esModuleInterop": true,
     "types": ["vite/client"],
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "paths": { "@caeher/ui": ["./src/index.ts"] }
   },
   "include": ["src", "playground", "docs-app", "test", "vite.config.ts", "vite.config.docs.ts"]
 }

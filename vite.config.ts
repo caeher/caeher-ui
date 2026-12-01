@@ -10,6 +10,8 @@ export default defineConfig({
     css: false,
     include: ["test/**/*.test.tsx"],
     setupFiles: ["test/setup.ts"],
+    // Los ejemplos de la documentación importan `@caeher/ui` como lo haría un proyecto real.
+    alias: { "@caeher/ui": resolve(import.meta.dirname, "src/index.ts") },
   },
   build: {
     lib: { entry: resolve(import.meta.dirname, "src/index.ts"), formats: ["es"] },

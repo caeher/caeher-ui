@@ -35,6 +35,10 @@ export default defineConfig({
   root,
   plugins: [react(), tailwindcss(), spaFallback()],
   base: pagesBase(),
+  resolve: {
+    // Los ejemplos importan desde `@caeher/ui`, igual que un proyecto real; aquí apunta al código fuente.
+    alias: { "@caeher/ui": resolve(import.meta.dirname, "src/index.ts") },
+  },
   build: {
     outDir,
     emptyOutDir: true,
