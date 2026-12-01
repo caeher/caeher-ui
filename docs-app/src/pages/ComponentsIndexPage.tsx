@@ -19,7 +19,7 @@ export function ComponentsIndexPage() {
   return (
     <div>
       <PageHeader eyebrow="Catálogo" title="Componentes" description="Todos los componentes de @caeher/ui con ejemplos en vivo.">
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2 flex flex-wrap gap-2" data-copy-page-ignore>
           <Input
             type="search"
             value={query}
@@ -40,7 +40,7 @@ export function ComponentsIndexPage() {
             {COMPONENT_CATEGORIES.map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
         </div>
-        <p className="text-xs text-muted-foreground" aria-live="polite">
+        <p className="text-xs text-muted-foreground" aria-live="polite" data-copy-page-ignore>
           {visible.length} {visible.length === 1 ? "componente" : "componentes"}
         </p>
       </PageHeader>

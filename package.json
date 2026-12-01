@@ -54,7 +54,7 @@
     "pack:check": "npm pack --dry-run",
     "publish:npm": "npm publish",
     "dev:docs": "vite --config vite.config.docs.ts",
-    "build:docs": "vite build --config vite.config.docs.ts",
+    "build:docs": "vite build --config vite.config.docs.ts && node scripts/generate-llms.mjs",
     "preview:docs": "vite preview --config vite.config.docs.ts",
     "docs:api": "npm run build && node scripts/generate-api.mjs"
   },

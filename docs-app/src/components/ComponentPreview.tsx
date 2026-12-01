@@ -48,7 +48,8 @@ export function ComponentPreview({
   const [demoKey, setDemoKey] = React.useState(0)
 
   return (
-    <Tabs value={tab} onValueChange={setTab} className="min-w-0 gap-3">
+    <div className="min-w-0" data-copy-page-code={code}>
+      <Tabs value={tab} onValueChange={setTab} className="min-w-0 gap-3">
       <div className="flex items-center justify-between gap-2">
         <TabsList variant="line" aria-label="Vista del ejemplo">
           <TabsTrigger value="preview">Preview</TabsTrigger>
@@ -86,6 +87,7 @@ export function ComponentPreview({
       <TabsContent value="code" className="min-w-0">
         <CodeBlock preClassName="max-h-[480px]">{code}</CodeBlock>
       </TabsContent>
-    </Tabs>
+      </Tabs>
+    </div>
   )
 }

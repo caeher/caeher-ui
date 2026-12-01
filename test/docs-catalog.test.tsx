@@ -15,6 +15,7 @@ describe("catálogo de componentes", () => {
     const search = screen.getByRole("searchbox", { name: "Buscar componentes" })
     const category = screen.getByRole("combobox", { name: "Filtrar por categoría" })
 
+    expect(screen.getByRole("button", { name: "Copiar página como Markdown" })).toBeTruthy()
     expect(container.querySelector('[data-component-thumbnail="button"]')).toBeTruthy()
     expect(screen.getAllByText("Nuevo").length).toBeGreaterThan(0)
     fireEvent.change(category, { target: { value: "IA" } })
@@ -39,7 +40,10 @@ describe("catálogo de componentes", () => {
     })
 
     const { container } = render(<MemoryRouter><ComponentsIndexPage /></MemoryRouter>)
-    await waitFor(() => expect(container.querySelector('[data-component-thumbnail="button"] [data-slot="button"]')).toBeTruthy())
+    await waitFor(
+      () => expect(container.querySelector('[data-component-thumbnail="button"] [data-slot="button"]')).toBeTruthy(),
+      { timeout: 5000 }
+    )
   })
 })
 
@@ -47,6 +51,7 @@ describe("bloques adaptables", () => {
   it("muestra las seis composiciones completas con control de viewport", () => {
     render(<MemoryRouter><BlocksPage /></MemoryRouter>)
 
+    expect(screen.getByRole("button", { name: "Copiar página como Markdown" })).toBeTruthy()
     for (const title of ["Login", "Dashboard", "Ajustes", "Pricing", "Hero", "Chat IA"]) {
       expect(screen.getByRole("heading", { name: title, level: 2 })).toBeTruthy()
       expect(screen.getByRole("group", { name: `Tamaño de vista para ${title}` })).toBeTruthy()

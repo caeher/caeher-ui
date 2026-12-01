@@ -4,6 +4,7 @@ import { ArrowRightIcon } from "lucide-react"
 import { Button, Reveal, Skeleton } from "../../../src"
 import pkg from "../../../package.json"
 import { GitHubIcon } from "../components/BrandIcons"
+import { CopyPageButton } from "../components/CopyPageButton"
 import { InstallCommand } from "../components/landing/InstallCommand"
 import { SITE_LINKS } from "../lib/site-links"
 import { usePrefersReducedMotion } from "../lib/use-reduced-motion"
@@ -55,6 +56,7 @@ function Hero() {
             Ver en GitHub
           </a>
         </Button>
+        <CopyPageButton />
       </div>
       <InstallCommand command={`npm i ${pkg.name}`} />
     </section>
