@@ -7,12 +7,15 @@ import { SearchDialog, useSearchShortcut } from "../docs-app/src/components/Sear
 import { SiteHeader } from "../docs-app/src/components/SiteHeader"
 import { searchCommandItems } from "../docs-app/src/lib/command-search"
 import { SITE_LINKS } from "../docs-app/src/lib/site-links"
+import { THEME_STORAGE_KEY } from "../docs-app/src/lib/theme"
 
 let clipboardBefore: PropertyDescriptor | undefined
 
 afterEach(() => {
   cleanup()
   document.documentElement.classList.remove("light", "dark")
+  delete document.documentElement.dataset.theme
+  localStorage.removeItem(THEME_STORAGE_KEY)
   if (clipboardBefore) Object.defineProperty(navigator, "clipboard", clipboardBefore)
   else Reflect.deleteProperty(navigator, "clipboard")
   clipboardBefore = undefined
@@ -54,6 +57,12 @@ describe("búsqueda de la documentación", () => {
     )
     expect(searchCommandItems("bloques")).toContainEqual(
       expect.objectContaining({ path: "/blocks", group: "Bloques" })
+    )
+    expect(searchCommandItems("colores")).toContainEqual(
+      expect.objectContaining({ path: "/docs/colors", title: "Colores" })
+    )
+    expect(searchCommandItems("tipografía")).toContainEqual(
+      expect.objectContaining({ path: "/docs/typography", title: "Tipografía" })
     )
   })
 

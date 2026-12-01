@@ -1,5 +1,5 @@
 import type * as React from "react"
-import { Menu, Moon, Search, Sun } from "lucide-react"
+import { Menu, Monitor, Moon, Search, Sun } from "lucide-react"
 import { Link } from "react-router"
 import { Badge, Button, Kbd, KbdGroup, Logo, NavBar, Tooltip, TooltipContent, TooltipTrigger } from "../../../src"
 import pkg from "../../../package.json"
@@ -30,9 +30,10 @@ function IconLink({ href, label, children }: { href: string; label: string; chil
 
 /** Header fijo de la docs, construido sobre el `NavBar` de `@caeher/ui`. */
 export function SiteHeader({ onOpenMenu, onOpenSearch }: SiteHeaderProps) {
-  const { theme, toggle } = useTheme()
+  const { preference, toggle } = useTheme()
   const mod = isApplePlatform() ? "⌘" : "Ctrl"
-  const themeLabel = theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
+  const nextTheme = preference === "dark" ? "claro" : preference === "light" ? "del sistema" : "oscuro"
+  const themeLabel = `Tema ${preference === "system" ? "del sistema" : preference === "dark" ? "oscuro" : "claro"}. Cambiar a tema ${nextTheme}`
 
   return (
     <NavBar
@@ -83,7 +84,7 @@ export function SiteHeader({ onOpenMenu, onOpenSearch }: SiteHeaderProps) {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon-sm" onClick={toggle} aria-label={themeLabel}>
-                {theme === "dark" ? <Sun /> : <Moon />}
+                {preference === "dark" ? <Sun /> : preference === "light" ? <Monitor /> : <Moon />}
               </Button>
             </TooltipTrigger>
             <TooltipContent>{themeLabel}</TooltipContent>

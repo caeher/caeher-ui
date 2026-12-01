@@ -1,15 +1,24 @@
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es" class="dark" data-theme="system">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      // Aplica el tema guardado antes de pintar para evitar el parpadeo.
+      // Resuelve la preferencia antes de pintar para evitar el parpadeo.
       try {
-        if (localStorage.getItem("caeher-docs-theme") === "light") {
-          document.documentElement.classList.replace("dark", "light")
-        }
-      } catch {}
+        const root = document.documentElement
+        const saved = localStorage.getItem("caeher-docs-theme")
+        const preference = ["light", "dark", "system"].includes(saved) ? saved : "system"
+        const dark = preference === "dark" || (preference === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
+        root.dataset.theme = preference
+        root.classList.toggle("dark", dark)
+        root.classList.toggle("light", !dark)
+      } catch {
+        const dark = matchMedia("(prefers-color-scheme: dark)").matches
+        document.documentElement.dataset.theme = "system"
+        document.documentElement.classList.toggle("dark", dark)
+        document.documentElement.classList.toggle("light", !dark)
+      }
     </script>
     <title>Caeher UI · Documentación</title>
     <meta

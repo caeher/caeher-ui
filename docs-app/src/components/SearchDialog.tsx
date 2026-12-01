@@ -50,22 +50,23 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const [query, setQuery] = React.useState("")
   const [announcement, setAnnouncement] = React.useState("")
   const [searchIndex, setSearchIndex] = React.useState<typeof import("../lib/command-search") | null>(null)
-  const { theme, toggle: toggleTheme } = useTheme()
+  const { preference, toggle: toggleTheme } = useTheme()
   const [packageManager] = usePackageManager()
   const results = React.useMemo(() => searchIndex?.searchCommandItems(query) ?? [], [searchIndex, query])
   const groupedResults = React.useMemo(
     () => GROUP_ORDER.map((title) => ({ title, items: results.filter((item) => item.group === title) })).filter((group) => group.items.length),
     [results]
   )
-  const themeAction = theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
+  const nextTheme = preference === "dark" ? "claro" : preference === "light" ? "del sistema" : "oscuro"
+  const themeAction = `Cambiar a tema ${nextTheme}`
   const quickActions = [
     {
       id: "theme",
       title: themeAction,
-      keywords: "tema claro oscuro apariencia",
+      keywords: "tema claro oscuro sistema apariencia",
       onSelect: () => {
         toggleTheme()
-        setAnnouncement(theme === "dark" ? "Tema claro activado" : "Tema oscuro activado")
+        setAnnouncement(nextTheme === "del sistema" ? "Preferencia del sistema activada" : `Tema ${nextTheme} activado`)
       },
     },
     {

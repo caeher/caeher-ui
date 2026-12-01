@@ -46,7 +46,19 @@ export const DOC_PAGES: RegistryEntry<DocCategory>[] = [
   {
     slug: "theming",
     title: "Tematización",
-    description: "Tokens de color, radios y cómo sobrescribirlos.",
+    description: "Carga @caeher/ui/theme.css y adapta sus variables CSS.",
+    category: "Primeros pasos",
+  },
+  {
+    slug: "colors",
+    title: "Colores",
+    description: "Paleta oscura, tokens semánticos y sus valores CSS.",
+    category: "Primeros pasos",
+  },
+  {
+    slug: "typography",
+    title: "Tipografía",
+    description: "Escala tipográfica y componentes de caeher/typography.",
     category: "Primeros pasos",
   },
   {

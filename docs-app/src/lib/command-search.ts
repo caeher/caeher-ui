@@ -25,7 +25,9 @@ const componentDocs = import.meta.glob<ComponentDoc>("../content/components/*/in
 const DOC_HEADINGS: Record<string, string[]> = {
   introduction: ["Qué es", "Siguientes pasos"],
   installation: ["Paquete", "Uso rápido (sin Tailwind)", "Con Tailwind v4"],
-  theming: ["Tokens", "Sobrescribir"],
+  theming: ["Instalar el tema", "Variables CSS", "Sobrescribir"],
+  colors: ["Paleta"],
+  typography: ["Escala", "Familias tipográficas"],
   changelog: [],
 }
 
