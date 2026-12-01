@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router"
 import { Toaster, TooltipProvider } from "../../src"
 import { Layout } from "./components/Layout"
 import { BASENAME } from "./lib/site-links"
+import { PageMeta } from "./components/PageMeta"
 import { LandingPage } from "./pages/LandingPage"
 import { NotFoundPage } from "./pages/NotFoundPage"
 
@@ -22,6 +23,7 @@ export function App() {
   return (
     <BrowserRouter basename={BASENAME || "/"}>
       <TooltipProvider>
+        <PageMeta />
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<LandingPage />} />

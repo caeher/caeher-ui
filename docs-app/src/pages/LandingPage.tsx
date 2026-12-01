@@ -65,7 +65,7 @@ function Hero() {
 
 function ShowcaseFallback() {
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-busy="true" aria-label="Cargando ejemplos">
+    <div role="status" className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-busy="true" aria-label="Cargando ejemplos">
       {[320, 420, 360].map((h, i) => (
         <Skeleton key={i} className="w-full rounded-xl" style={{ height: h }} />
       ))}

@@ -34,6 +34,23 @@ jobs:
       - name: Build documentation
         run: npm run build:docs
 
+      - name: Verify Pages artifacts
+        run: |
+          test -s docs-dist/index.html
+          test -s docs-dist/404.html
+          test -s docs-dist/sitemap.xml
+          test -s docs-dist/favicon.svg
+          test -s docs-dist/og-image.png
+          test -s docs-dist/llms.txt
+          test -s docs-dist/docs/introduction/index.html
+          test -s docs-dist/components/button/index.html
+          grep -q 'name="robots" content="noindex, follow"' docs-dist/404.html
+          grep -q 'assets/index-' docs-dist/404.html
+          grep -q '/docs/introduction' docs-dist/sitemap.xml
+          grep -q '/components/button' docs-dist/sitemap.xml
+          grep -q 'Introducción | Documentación de Caeher UI' docs-dist/docs/introduction/index.html
+          grep -q 'Button | Componentes de Caeher UI' docs-dist/components/button/index.html
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
