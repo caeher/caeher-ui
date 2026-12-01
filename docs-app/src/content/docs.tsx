@@ -7,6 +7,7 @@ import pkg from "../../../package.json"
 import { CodeBlock } from "../components/CodeBlock"
 import { DocSection } from "../components/DocSection"
 import { Markdown } from "../components/Markdown"
+import { PackageManagerCommand } from "../components/PackageManagerCommand"
 import { SITE_LINKS } from "../lib/site-links"
 
 const installSnippet = `npm i @caeher/ui react react-dom`
@@ -72,7 +73,7 @@ function Installation() {
   return (
     <>
       <DocSection title="Paquete">
-        <CodeBlock>{installSnippet}</CodeBlock>
+        <PackageManagerCommand command={installSnippet} />
       </DocSection>
       <DocSection title="Uso rápido (sin Tailwind)">
         <p className="max-w-2xl text-sm text-muted-foreground">
@@ -84,7 +85,7 @@ function Installation() {
         <p className="max-w-2xl text-sm text-muted-foreground">
           Si tu app ya usa Tailwind v4, importa solo los tokens y deja que Tailwind escanee los componentes.
         </p>
-        <CodeBlock>{tailwindSnippet}</CodeBlock>
+        <CodeBlock lang="css">{tailwindSnippet}</CodeBlock>
       </DocSection>
     </>
   )
@@ -121,7 +122,7 @@ function Theming() {
       </DocSection>
       <DocSection title="Sobrescribir">
         <p className="max-w-2xl text-sm text-muted-foreground">Redefine cualquier variable después de importar el tema.</p>
-        <CodeBlock>{overrideSnippet}</CodeBlock>
+        <CodeBlock lang="css">{overrideSnippet}</CodeBlock>
       </DocSection>
     </>
   )

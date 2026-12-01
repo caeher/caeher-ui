@@ -41,7 +41,29 @@ html.light {
   --tag-foreground: #4a4a43;
 }
 
-/* Resaltado de código (`lib/highlight.tsx`). */
+/* Resaltado con Shiki (`lib/shiki.ts`): cada token trae sus colores para ambos temas. */
+.shiki-token {
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+}
+html.light .shiki-token {
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+}
+
+/* Fondos con patrón para la zona de preview (`ComponentPreview`). */
+.preview-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 14%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.preview-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Resaltado ligero de respaldo mientras carga Shiki (`lib/highlight.tsx`). */
 .tok-comment { color: #767866; }
 .tok-string { color: #9fc2a5; }
 .tok-number { color: #d9a0ff; }

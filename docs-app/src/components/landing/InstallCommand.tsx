@@ -1,14 +1,18 @@
 import * as React from "react"
 import { CheckIcon, CopyIcon } from "lucide-react"
 import { Button, cn } from "../../../../src"
+import { toPackageManager, usePackageManager } from "../../lib/package-manager"
 
 type InstallCommandProps = {
   command: string
   className?: string
 }
 
-/** Comando de instalación con botón para copiarlo al portapapeles. */
-export function InstallCommand({ command, className }: InstallCommandProps) {
+/** Comando de instalación (escrito con npm) con botón para copiarlo al portapapeles. */
+export function InstallCommand({ command: npmCommand, className }: InstallCommandProps) {
+  // Muestra el comando con el gestor de paquetes elegido en la documentación.
+  const [manager] = usePackageManager()
+  const command = toPackageManager(npmCommand, manager)
   const [copied, setCopied] = React.useState(false)
   const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   React.useEffect(() => () => clearTimeout(timer.current), [])

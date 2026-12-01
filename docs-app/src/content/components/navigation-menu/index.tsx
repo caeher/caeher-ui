@@ -26,7 +26,7 @@ export default defineDoc({
     </NavigationMenuItem>
   </NavigationMenuList>
 </NavigationMenu>`,
-  examples: [{ id: "basic", title: "Navegación del sitio", previewClassName: "min-h-80 items-start" }],
+  examples: [{ id: "basic", title: "Navegación del sitio", minHeight: 320, previewClassName: "items-start" }],
   api: [
     {
       name: "NavigationMenu",

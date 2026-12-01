@@ -80,6 +80,7 @@ npm run dev        # playground (desarrollo de la librería)
 npm run dev:docs   # app de documentación (docs-app/)
 npm run build:docs # sitio estático para GitHub Pages
 npm run preview:docs
+npm run docs:api   # regenera las tablas de props (API Reference) desde dist/index.d.ts
 npm run typecheck
 npm test
 npm run build      # dist/ con ES modules, d.ts, styles.css y theme.css

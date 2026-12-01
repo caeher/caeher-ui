@@ -22,13 +22,24 @@ export type PropDoc = {
   default?: string
   required?: boolean
   description?: string
+  /** Librería de la que se hereda la prop (p. ej. «Radix UI»). Lo rellena el generador. */
+  inheritedFrom?: string
 }
 
+/**
+ * API de un componente o hook.
+ *
+ * Si el nombre coincide con un componente de `api.generated.json` (ver
+ * `npm run docs:api`), los tipos y la lista de props salen de ahí; las props
+ * escritas aquí solo aportan la descripción y el valor por defecto (en español).
+ * Un nombre como `"value / defaultValue"` documenta varias props a la vez.
+ * Sin datos generados (hooks, utilidades) se usa esta API tal cual.
+ */
 export type ApiDoc = {
   /** Nombre del componente o hook exportado. */
   name: string
   description?: string
-  /** Props que hereda (p. ej. `React.ComponentProps<"button">`). */
+  /** Props que hereda (p. ej. `React.ComponentProps<"button">`). Solo si no hay datos generados. */
   extends?: string
   props?: PropDoc[]
 }
@@ -38,7 +49,15 @@ export type ExampleDoc = {
   id: string
   title: string
   description?: string
-  /** Clases extra para la zona de preview (alto mínimo, alineación…). */
+  /** Alineación horizontal de la demo en la zona de preview (por defecto `center`). */
+  align?: "center" | "start" | "end"
+  /** Alto mínimo de la zona de preview, en px o longitud CSS. */
+  minHeight?: number | string
+  /** Fondo de la zona de preview (por defecto `dots`). */
+  background?: "plain" | "dots" | "grid"
+  /** Muestra «Reiniciar demo» (por defecto sí). */
+  resettable?: boolean
+  /** Clases extra para la zona de preview (p. ej. `items-start` para pegarla arriba). */
   previewClassName?: string
 }
 

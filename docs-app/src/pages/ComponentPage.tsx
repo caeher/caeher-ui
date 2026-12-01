@@ -8,6 +8,7 @@ import { ComponentPreview } from "../components/ComponentPreview"
 import { DocSection } from "../components/DocSection"
 import { InlineMarkdown } from "../components/Markdown"
 import { PageFooter } from "../components/PageFooter"
+import { PackageManagerCommand } from "../components/PackageManagerCommand"
 import { PageHeader } from "../components/PageHeader"
 import { PropsTable } from "../components/PropsTable"
 import { loadComponentDoc, type LoadedComponentDoc } from "../content/components/load"
@@ -32,15 +33,18 @@ function Installation({ imports }: { imports: string[] }) {
   return (
     <ol className="grid gap-5 [counter-reset:step]">
       {[
-        { label: "Instala el paquete", code: "npm i @caeher/ui", lang: "bash" as const },
-        { label: "Importa los estilos una vez, en la raíz de tu app", code: 'import "@caeher/ui/styles.css"' },
-        { label: "Importa el componente", code: importSnippet(imports) },
+        { label: "Instala el paquete", content: <PackageManagerCommand command="npm i @caeher/ui" /> },
+        {
+          label: "Importa los estilos una vez, en la raíz de tu app",
+          content: <CodeBlock>{'import "@caeher/ui/styles.css"'}</CodeBlock>,
+        },
+        { label: "Importa el componente", content: <CodeBlock>{importSnippet(imports)}</CodeBlock> },
       ].map((step) => (
         <li key={step.label} className="grid gap-2 [counter-increment:step]">
           <p className="flex items-center gap-2 text-sm text-foreground before:flex before:size-5 before:items-center before:justify-center before:rounded-full before:border before:border-border-card before:font-mono before:text-[10px] before:text-text-dim before:content-[counter(step)]">
             {step.label}
           </p>
-          <CodeBlock lang={step.lang}>{step.code}</CodeBlock>
+          {step.content}
         </li>
       ))}
     </ol>
@@ -94,7 +98,7 @@ function ComponentDocBody({ page, doc }: { page: ComponentEntry; doc: LoadedComp
 
       <DocSection title="Ejemplos">
         <div className="grid gap-10">
-          {doc.examples.map(({ id, title, description, previewClassName, Component, code }) => {
+          {doc.examples.map(({ id, title, description, previewClassName, align, minHeight, background, resettable, Component, code }) => {
             const anchor = `ejemplo-${sectionId(title)}`
             return (
               <section key={id} aria-labelledby={anchor} className="grid gap-3">
@@ -106,7 +110,14 @@ function ComponentDocBody({ page, doc }: { page: ComponentEntry; doc: LoadedComp
                     <InlineMarkdown text={description} />
                   </p>
                 )}
-                <ComponentPreview code={code} className={previewClassName}>
+                <ComponentPreview
+                  code={code}
+                  align={align}
+                  minHeight={minHeight}
+                  background={background}
+                  resettable={resettable}
+                  className={previewClassName}
+                >
                   <Component />
                 </ComponentPreview>
               </section>
@@ -136,18 +147,41 @@ function ComponentDocBody({ page, doc }: { page: ComponentEntry; doc: LoadedComp
                 <h3 id={anchor} data-toc className="scroll-mt-20 font-mono text-sm text-foreground">
                   {api.name}
                 </h3>
-                {(api.description || api.extends) && (
+                {(api.description || api.extends || api.inherits.length > 0) && (
                   <p className="max-w-2xl text-sm text-muted-foreground">
                     {api.description && <InlineMarkdown text={api.description} />}
-                    {api.extends && (
+                    {api.inherits.length > 0 ? (
                       <>
-                        {api.description ? " " : ""}Acepta además las props de{" "}
-                        <code className="rounded bg-muted px-1 font-mono text-xs">{api.extends}</code>.
+                        {api.description ? " " : ""}Hereda props de{" "}
+                        {api.inherits.map((link, index) => (
+                          <React.Fragment key={link.href}>
+                            {index > 0 && (index === api.inherits.length - 1 ? " y " : ", ")}
+                            <a href={link.href} target="_blank" rel="noreferrer" className="text-ring underline-offset-2 hover:underline">
+                              {/Element$/.test(link.label) ? (
+                                <>
+                                  los atributos HTML de <code className="font-mono text-xs">{link.label}</code>
+                                </>
+                              ) : (
+                                link.label
+                              )}
+                            </a>
+                          </React.Fragment>
+                        ))}
+                        .
                       </>
+                    ) : (
+                      api.extends && (
+                        <>
+                          {api.description ? " " : ""}Acepta además las props de{" "}
+                          <code className="rounded bg-muted px-1 font-mono text-xs">{api.extends}</code>.
+                        </>
+                      )
                     )}
                   </p>
                 )}
-                {api.props && api.props.length > 0 && <PropsTable props={api.props} />}
+                {(api.props.length > 0 || api.inheritedProps.length > 0) && (
+                  <PropsTable props={api.props} inherited={api.inheritedProps} />
+                )}
               </section>
             )
           })}

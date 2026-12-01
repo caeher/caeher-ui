@@ -1,4 +1,5 @@
 import type * as React from "react"
+import { resolveApi, type GeneratedApi, type ResolvedApi } from "./api"
 import type { ComponentDoc } from "./types"
 
 /*
@@ -14,7 +15,15 @@ export type LoadedExample = ComponentDoc["examples"][number] & {
   code: string
 }
 
-export type LoadedComponentDoc = Omit<ComponentDoc, "examples"> & { examples: LoadedExample[] }
+export type LoadedComponentDoc = Omit<ComponentDoc, "examples" | "api"> & { examples: LoadedExample[]; api: ResolvedApi[] }
+
+let apiData: Promise<GeneratedApi> | undefined
+
+/** Tipos generados desde `dist/index.d.ts` (un solo chunk, compartido por todas las páginas). */
+export function loadGeneratedApi() {
+  apiData ??= import("./api.generated.json").then((mod) => mod.default as GeneratedApi)
+  return apiData
+}
 
 /** Slugs con carpeta de contenido (lo usa la prueba de cobertura del registro). */
 export const CONTENT_SLUGS = Object.keys(docModules).map((path) => path.split("/")[1])
@@ -27,7 +36,7 @@ function cleanSource(code: string) {
 async function loadDoc(slug: string): Promise<LoadedComponentDoc | null> {
   const loadIndex = docModules[`./${slug}/index.tsx`]
   if (!loadIndex) return null
-  const { default: doc } = await loadIndex()
+  const [{ default: doc }, generated] = await Promise.all([loadIndex(), loadGeneratedApi()])
   const examples = await Promise.all(
     doc.examples.map(async (example) => {
       const path = `./${slug}/examples/${example.id}.tsx`
@@ -38,7 +47,8 @@ async function loadDoc(slug: string): Promise<LoadedComponentDoc | null> {
       return { ...example, Component: mod.default, code: cleanSource(code) }
     })
   )
-  return { ...doc, examples }
+  const api = doc.api.map((entry) => resolveApi(entry, generated, doc.links))
+  return { ...doc, examples, api }
 }
 
 const cache = new Map<string, Promise<LoadedComponentDoc | null>>()
