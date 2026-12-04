@@ -2,6 +2,7 @@ import * as React from "react"
 import { Link } from "react-router"
 import { Badge, Button, Blockquote, H1, H2, H3, H4, InlineCode, Lead, List, Muted, P, Small } from "../../../src"
 import changelog from "../../../CHANGELOG.md?raw"
+import skillMd from "../../../skills/caeher-ui/SKILL.md?raw"
 import themeCss from "../../../src/styles/theme.css?raw"
 import pkg from "../../../package.json"
 import { CodeBlock } from "../components/CodeBlock"
@@ -391,6 +392,38 @@ function Typography() {
   )
 }
 
+function Skill() {
+  return (
+    <>
+      <DocSection title="Qué es">
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          La skill de Caeher UI es un paquete de instrucciones (<code className="font-mono">SKILL.md</code> y referencias) que
+          enseña a agentes de IA como Claude Code a instalar la librería, importar desde <code className="font-mono">@caeher/ui</code>,
+          elegir los componentes existentes y usar los campos <code className="font-mono">*Field</code> y los tokens del tema.
+        </p>
+      </DocSection>
+      <DocSection title="Instalar la skill">
+        <p className="max-w-2xl text-sm text-muted-foreground">
+          Ejecuta el comando en la raíz de tu repositorio. Copia la skill en <code className="font-mono">skills/caeher-ui</code>.
+        </p>
+        <PackageManagerCommand command="npx @caeher/ui skill" />
+        <p className="max-w-2xl text-sm text-muted-foreground">
+          Usa <code className="font-mono">--dir</code> para elegir otra carpeta (por ejemplo la que lee Claude Code) y
+          <code className="font-mono"> --force</code> para actualizarla tras subir de versión.
+        </p>
+        <CodeBlock lang="bash">{`npx @caeher/ui skill --dir .claude/skills/caeher-ui\nnpx @caeher/ui skill --force`}</CodeBlock>
+      </DocSection>
+      <DocSection title="Contenido">
+        <ul className="grid max-w-2xl list-disc gap-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+          <li><code className="font-mono">SKILL.md</code>: reglas de uso, instalación, variantes y patrones (formularios, tablas, IA, tema).</li>
+          <li><code className="font-mono">references/components.md</code>: catálogo de todos los componentes exportados.</li>
+        </ul>
+        <CodeBlock lang="bash" label="skills/caeher-ui/SKILL.md">{skillMd}</CodeBlock>
+      </DocSection>
+    </>
+  )
+}
+
 function Changelog() {
   const body = changelog.replace(/^#\s+Changelog\s*/i, "")
   return (
@@ -408,5 +441,6 @@ export const DOC_CONTENT: Record<string, React.ComponentType> = {
   theming: Theming,
   colors: Colors,
   typography: Typography,
+  skill: Skill,
   changelog: Changelog,
 }

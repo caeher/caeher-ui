@@ -68,6 +68,12 @@ export const DOC_PAGES: RegistryEntry<DocCategory>[] = [
     category: "Primeros pasos",
   },
   {
+    slug: "skill",
+    title: "Skill para agentes",
+    description: "Instala la skill de Caeher UI para que los agentes de IA usen la librería correctamente.",
+    category: "Primeros pasos",
+  },
+  {
     slug: "changelog",
     title: "Changelog",
     description: "Historial de versiones del paquete.",

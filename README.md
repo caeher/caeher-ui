@@ -52,6 +52,18 @@ export default function App() {
 - `DataTable` (TanStack Table v8), `DatePicker`, tipografía.
 - IA (capa visual, sin SDK): `AiMessage`, `AiConversation`, `AiPromptInput`, `AiReasoning`, `AiTool`, `AiSources`, `AiCitation`, `AiCodeBlock`, `AiPlan`, `AiConfirmation`, `AiSuggestions`, `AiActions`, `AiBranch`, `AiAttachment`, `AiModelSelector`, `AiContext`, `AiLoader`. Hooks: `useStreamText`, `useControllableState`.
 
+## Skill para agentes de IA
+
+Instala en tu repositorio una skill que enseña a agentes como Claude Code a usar la librería correctamente:
+
+```bash
+npx @caeher/ui skill                                   # copia en skills/caeher-ui
+npx @caeher/ui skill --dir .claude/skills/caeher-ui    # otra carpeta
+npx @caeher/ui skill --force                           # actualiza una existente
+```
+
+Ver la [guía de la skill](https://caeher.github.io/caeher-ui/docs/skill).
+
 ## Campos de formulario
 
 Consulta la [guía de formularios](https://caeher.github.io/caeher-ui/docs/forms) para ver los campos, sus props comunes, el comportamiento accesible y cómo integrar controles personalizados.
