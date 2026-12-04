@@ -30,6 +30,9 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "caeher-ui": "./bin/caeher-ui.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -39,7 +42,9 @@
     "./theme.css": "./dist/theme.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "bin",
+    "skills"
   ],
   "scripts": {
     "dev": "vite",
@@ -56,7 +61,8 @@
     "dev:docs": "vite --config vite.config.docs.ts",
     "build:docs": "vite build --config vite.config.docs.ts && node scripts/generate-llms.mjs",
     "preview:docs": "vite preview --config vite.config.docs.ts",
-    "docs:api": "npm run build && node scripts/generate-api.mjs"
+    "docs:api": "npm run build && node scripts/generate-api.mjs",
+    "skill:install": "node bin/caeher-ui.mjs skill"
   },
   "peerDependencies": {
     "react": "^19.0.0",
