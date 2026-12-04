@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y [Semantic Versioning](https://semver.org/lang/es/).
 
 
+### [0.3.1](https://github.com/caeher/caeher-ui/compare/v0.3.0...v0.3.1) (2026-12-04)
+
+
+### Tests
+
+* allow multiple Features headings in changelog test ([2ff0752](https://github.com/caeher/caeher-ui/commit/2ff07522ce53f997cb2b76ae1b65956225c110c8))
+
 ## [0.3.0](https://github.com/caeher/caeher-ui/compare/v0.2.0...v0.3.0) (2026-12-04)
 
 
