@@ -84,7 +84,7 @@ describe("páginas de diseño del sistema", () => {
     render(<Changelog />)
 
     expect(screen.getByRole("heading", { name: "0.2.0 (2026-11-30)" })).toBeTruthy()
-    expect(screen.getByText("Features")).toBeTruthy()
+    expect(screen.getAllByText("Features").length).toBeGreaterThan(0)
     expect(screen.getByText(/add conversational ui components/)).toBeTruthy()
   })
 
