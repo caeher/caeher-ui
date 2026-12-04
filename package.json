@@ -1,6 +1,6 @@
 {
   "name": "@caeher/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Librería de componentes React del design system Caeher, construida sobre shadcn/ui",
   "type": "module",
   "license": "MIT",

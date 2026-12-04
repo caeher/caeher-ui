@@ -3,6 +3,43 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y [Semantic Versioning](https://semver.org/lang/es/).
 
 
+## [0.3.0](https://github.com/caeher/caeher-ui/compare/v0.2.0...v0.3.0) (2026-12-04)
+
+
+### Features
+
+* **cli:** add installable Caeher UI agent skill ([32b909a](https://github.com/caeher/caeher-ui/commit/32b909af6fe40cfe16984439e3d6d75889572975))
+* **docs:** add copy page as Markdown and generate llms.txt ([#11](https://github.com/caeher/caeher-ui/issues/11)) ([6561e49](https://github.com/caeher/caeher-ui/commit/6561e49c43d55076eda540decfb5a264f79c0f9d))
+* **docs:** add docs-app for GitHub Pages ([787381f](https://github.com/caeher/caeher-ui/commit/787381fe0d677be8e372df0385c2caff8c64765c))
+* **docs:** add live component catalog and full-width blocks ([#10](https://github.com/caeher/caeher-ui/issues/10)) ([d0ba4b6](https://github.com/caeher/caeher-ui/commit/d0ba4b6a2a9cc09a18703fd00554c068bb1b9991))
+* **docs:** add package manager install commands ([e7fc8c0](https://github.com/caeher/caeher-ui/commit/e7fc8c0fc300d091f193dbf344ea85efc73e68bd))
+* **docs:** add remaining component examples ([3c5aeed](https://github.com/caeher/caeher-ui/commit/3c5aeed9729ec09fe212cf5a95698dd1066e8d2d))
+* **docs:** add SEO metadata, sitemap, favicon, and accessibility checks ([#12](https://github.com/caeher/caeher-ui/issues/12)) ([d9e6813](https://github.com/caeher/caeher-ui/commit/d9e6813e196b00245a13ae2b1ab77f376fbbb4dc))
+* **docs:** add system theme and colors and typography pages ([#8](https://github.com/caeher/caeher-ui/issues/8)) ([d1b05a1](https://github.com/caeher/caeher-ui/commit/d1b05a1edb9f2526beec5526700a7ae58c83e7e2))
+* **docs:** complete command palette with headings and quick actions ([#7](https://github.com/caeher/caeher-ui/issues/7)) ([875f3da](https://github.com/caeher/caeher-ui/commit/875f3dacec9e73849d405c7a520dfd396f0bae57))
+* **docs:** expand component documentation experience ([618796d](https://github.com/caeher/caeher-ui/commit/618796dd3880188d04a8f3f7cc9a5721889b32e9))
+* **docs:** rebuild documentation as routed site ([e9d6a5c](https://github.com/caeher/caeher-ui/commit/e9d6a5c6cb7223f9f958579503077295f40f6927))
+* **fields:** add reusable form field components ([afd65ee](https://github.com/caeher/caeher-ui/commit/afd65ee935e1c4ff1cbb6ac80d28b55e963ba85f))
+
+
+### Correcciones
+
+* add style ([e9d078b](https://github.com/caeher/caeher-ui/commit/e9d078bd6ded67c6a075d1c80f778c5c457881db))
+
+
+### Tests
+
+* **docs:** cover ComponentPreview, raw examples, and package manager ([#5](https://github.com/caeher/caeher-ui/issues/5)) ([41ed233](https://github.com/caeher/caeher-ui/commit/41ed2338872517b09090a78281824fe9a7dc6cc4))
+
+
+### Documentación
+
+* add conventional commits guide and git message template ([7f03c41](https://github.com/caeher/caeher-ui/commit/7f03c41429465edbda60a97f31822eabca307d74))
+* add form fields guide and npm publish workflow ([5915c05](https://github.com/caeher/caeher-ui/commit/5915c05418ab563585e112217c2f4c0126f3e56e))
+* document the Caeher UI agent skill ([4047bc7](https://github.com/caeher/caeher-ui/commit/4047bc7c8974aee460cf27ebbe5b41d98a2da956))
+* expand getting started with forms, Vite, and Next.js guides ([#9](https://github.com/caeher/caeher-ui/issues/9)) ([c29f86f](https://github.com/caeher/caeher-ui/commit/c29f86f372fc9691a4c66dc28a58e1a0f3ca5cc1))
+* link GitHub Pages, npm 2FA, and docs scripts ([3b50633](https://github.com/caeher/caeher-ui/commit/3b5063386dadc38531767424551dad828a13c69e))
+
 ## 0.2.0 (2026-11-30)
 
 
