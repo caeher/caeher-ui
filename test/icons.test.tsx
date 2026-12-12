@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest"
-import { act, cleanup, render, screen } from "@testing-library/react"
+import { cleanup, render, screen } from "@testing-library/react"
 import type { IconComponentProps } from "../src"
 import { Icon, IconProvider, useIconNames, ICON_NAMES } from "../src"
 

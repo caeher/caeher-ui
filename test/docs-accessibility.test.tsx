@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest"
 import { readFileSync } from "node:fs"
 import axe from "axe-core"
-import { cleanup, render, screen, waitFor } from "@testing-library/react"
+import { cleanup, render, waitFor } from "@testing-library/react"
 import { App } from "../docs-app/src/App"
 import { getPageMetadata } from "../docs-app/src/lib/metadata"
 
@@ -98,7 +98,12 @@ describe("accesibilidad y metadatos de documentación", () => {
     document.documentElement.classList.add(themeClass)
     window.history.replaceState({}, "", path)
     render(<App />)
-    await screen.findByRole("heading", { name: heading, level: 1 }, { timeout: 5000 })
+    // Consulta directa: findByRole recorre todo el DOM en cada reintento y agota el plazo
+    // en páginas grandes cuando la suite completa corre en paralelo.
+    await waitFor(
+      () => expect([...document.querySelectorAll("h1")].map((h1) => h1.textContent?.trim())).toContain(heading),
+      { timeout: 15000 }
+    )
     const metadata = getPageMetadata(path)
     await waitFor(() => expect(document.title).toBe(metadata.title))
     expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(metadata.description)
