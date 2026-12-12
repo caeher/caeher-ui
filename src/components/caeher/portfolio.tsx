@@ -81,7 +81,7 @@ function ProjectCard({
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
-        "group/project flex flex-col overflow-hidden rounded-lg border border-border-card bg-card text-foreground no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#4a4a42] hover:bg-[#1e1e1b] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+        "group/project flex flex-col overflow-hidden rounded-lg border border-border-card bg-card text-foreground no-underline transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-input hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
         className
       )}
       {...props}
