@@ -3,6 +3,27 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y [Semantic Versioning](https://semver.org/lang/es/).
 
 
+## [0.4.0](https://github.com/caeher/caeher-ui/compare/v0.3.1...v0.4.0) (2026-12-12)
+
+
+### Features
+
+* **ai:** add AiResponse for streaming Markdown replies ([f78652b](https://github.com/caeher/caeher-ui/commit/f78652b5350531612ef798f71594fcf2945df7e4))
+* **badge:** add status tone variants and compact size ([9b7894c](https://github.com/caeher/caeher-ui/commit/9b7894c82e9710d669ab1179686a048c95b51934))
+* **caeher:** add decorative effects and particle backgrounds ([9f7479c](https://github.com/caeher/caeher-ui/commit/9f7479cf195e1e0cf92e70bbefca486dff3a56e6))
+* **caeher:** add FileUpload zone with validation and progress ([27d46cd](https://github.com/caeher/caeher-ui/commit/27d46cdf7b10b458232299d0de47753e670f1aa3))
+* **caeher:** add institutional panel and expediente components ([415f727](https://github.com/caeher/caeher-ui/commit/415f727ba1b1ad8116781e75954a111d0c460284))
+* **caeher:** add Terminal, Tip, Typeset, and GooeyMenu patterns ([931fd1e](https://github.com/caeher/caeher-ui/commit/931fd1e7bb9e0f5147d2eb14c3c445eee7f1c844))
+* **docs:** catalog institutional components, effects, plugins, and AiResponse ([057249b](https://github.com/caeher/caeher-ui/commit/057249b183a24f546d0da2afa053cf7466b1ff55))
+* export institutional, effects, upload, and AI APIs from main entry ([92b35ac](https://github.com/caeher/caeher-ui/commit/92b35ac2037ca4da0815cfdeb778eed1098b2c19))
+* **plugins:** ship optional subpath entry points for editors and calendar ([928ce52](https://github.com/caeher/caeher-ui/commit/928ce521e5f9cb7379d02517a851e010832b6e74))
+* **theme:** extend tokens for institutional UI, effects, and typeset ([3e7bfe1](https://github.com/caeher/caeher-ui/commit/3e7bfe15e37ff03785f7cc9909c16a0533077ea8))
+
+
+### Documentación
+
+* **skill:** document institutional, effects, and plugin components ([85a2f4c](https://github.com/caeher/caeher-ui/commit/85a2f4ce5bb998b760835428dbb15eb14db1c301))
+
 ### [0.3.1](https://github.com/caeher/caeher-ui/compare/v0.3.0...v0.3.1) (2026-12-04)
 
 
