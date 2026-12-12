@@ -4,6 +4,9 @@ import { CheckIcon, CopyIcon } from "lucide-react"
 import { cn } from "../../lib/utils"
 import { Button } from "../ui/button"
 
+/** `streaming` del `AiMessage` que contiene la respuesta. */
+const AiStreamingContext = React.createContext(false)
+
 /** Copia texto al portapapeles y devuelve un estado «copiado» temporal. */
 function useCopied(): readonly [boolean, (text: string) => void] {
   const [copied, setCopied] = React.useState(false)
@@ -77,4 +80,4 @@ function highlight(code: string, lang = "ts"): React.ReactNode[] {
   return out
 }
 
-export { useCopied, IconButton, SHIMMER, CARET, AI_IN, highlight, CheckIcon, CopyIcon }
+export { AiStreamingContext, useCopied, IconButton, SHIMMER, CARET, AI_IN, highlight, CheckIcon, CopyIcon }

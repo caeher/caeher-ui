@@ -10,7 +10,7 @@ import { Presence } from "../caeher/motion"
 import { Logo } from "../caeher/logo"
 import { Button } from "../ui/button"
 import { Spinner } from "../ui/spinner"
-import { AI_IN, CARET, CheckIcon, CopyIcon, IconButton, SHIMMER, useCopied } from "./shared"
+import { AI_IN, AiStreamingContext, CARET, CheckIcon, CopyIcon, IconButton, SHIMMER, useCopied } from "./shared"
 
 type AiLoaderProps = React.ComponentProps<"span"> & {
   variant?: "shimmer" | "caret" | "dots" | "ring" | "skeleton"
@@ -80,7 +80,7 @@ function AiMessage({ role = "assistant", name, avatar, thinking, streaming, atta
 
   const error = role === "error"
   return (
-    <div data-slot="ai-message" data-role={role} className={cn("flex items-start gap-3", AI_IN, className)} {...props}>
+    <div data-slot="ai-message" data-role={role} aria-busy={!!(thinking || streaming) || undefined} className={cn("flex items-start gap-3", AI_IN, className)} {...props}>
       <span
         aria-hidden
         className={cn(
@@ -96,8 +96,9 @@ function AiMessage({ role = "assistant", name, avatar, thinking, streaming, atta
           <AiLoader variant="shimmer" label={typeof thinking === "string" ? thinking : "Pensando…"} />
         ) : (
           <div className={cn("text-[15px]/[25px] [overflow-wrap:anywhere] text-secondary-foreground [&_code]:rounded-sm [&_code]:bg-tag [&_code]:px-1.5 [&_code]:py-px [&_code]:font-mono [&_code]:text-[13px] [&_code]:text-tag-foreground [&_p]:mb-2.5 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-foreground", error && "text-[#ff8a80]")}>
-            {children}
-            {streaming && <span className={CARET} aria-hidden />}
+            <AiStreamingContext value={!!streaming}>{children}</AiStreamingContext>
+            {/* AiResponse dibuja su propio cursor al final del último bloque */}
+            {streaming && <span className={cn(CARET, "[[data-slot=ai-response]+&]:hidden")} aria-hidden />}
           </div>
         )}
         {error && onRetry && (
