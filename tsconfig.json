@@ -14,7 +14,12 @@
     "esModuleInterop": true,
     "types": ["vite/client"],
     "resolveJsonModule": true,
-    "paths": { "@caeher/ui": ["./src/index.ts"] }
+    "paths": {
+      "@caeher/ui": ["./src/index.ts"],
+      "@caeher/ui/event-calendar": ["./src/components/plugins/event-calendar.tsx"],
+      "@caeher/ui/rich-text-editor": ["./src/components/plugins/rich-text-editor.tsx"],
+      "@caeher/ui/quill-editor": ["./src/components/plugins/quill-editor.tsx"]
+    }
   },
   "include": ["src", "playground", "docs-app", "test", "vite.config.ts", "vite.config.docs.ts"]
 }

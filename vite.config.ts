@@ -11,10 +11,23 @@ export default defineConfig({
     include: ["test/**/*.test.tsx"],
     setupFiles: ["test/setup.ts"],
     // Los ejemplos de la documentación importan `@caeher/ui` como lo haría un proyecto real.
-    alias: { "@caeher/ui": resolve(import.meta.dirname, "src/index.ts") },
+    alias: [
+      { find: /^@caeher\/ui$/, replacement: resolve(import.meta.dirname, "src/index.ts") },
+      { find: /^@caeher\/ui\/(event-calendar|rich-text-editor|quill-editor)$/, replacement: resolve(import.meta.dirname, "src/components/plugins/$1.tsx") },
+    ],
   },
   build: {
-    lib: { entry: resolve(import.meta.dirname, "src/index.ts"), formats: ["es"] },
+    lib: {
+      entry: {
+        index: resolve(import.meta.dirname, "src/index.ts"),
+        // Complementos opcionales con peer dependencies propias:
+        // `@caeher/ui/event-calendar` (FullCalendar), `@caeher/ui/rich-text-editor` (Tiptap), `@caeher/ui/quill-editor` (Quill)
+        "event-calendar": resolve(import.meta.dirname, "src/components/plugins/event-calendar.tsx"),
+        "rich-text-editor": resolve(import.meta.dirname, "src/components/plugins/rich-text-editor.tsx"),
+        "quill-editor": resolve(import.meta.dirname, "src/components/plugins/quill-editor.tsx"),
+      },
+      formats: ["es"],
+    },
     cssCodeSplit: false,
     rollupOptions: {
       // Todo lo que no es código propio queda como dependencia

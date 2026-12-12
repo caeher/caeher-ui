@@ -111,7 +111,10 @@ export default defineConfig({
   base: pagesBase(),
   resolve: {
     // Los ejemplos importan desde `@caeher/ui`, igual que un proyecto real; aquí apunta al código fuente.
-    alias: { "@caeher/ui": resolve(import.meta.dirname, "src/index.ts") },
+    alias: [
+      { find: /^@caeher\/ui$/, replacement: resolve(import.meta.dirname, "src/index.ts") },
+      { find: /^@caeher\/ui\/(event-calendar|rich-text-editor|quill-editor)$/, replacement: resolve(import.meta.dirname, "src/components/plugins/$1.tsx") },
+    ],
   },
   build: {
     outDir,
