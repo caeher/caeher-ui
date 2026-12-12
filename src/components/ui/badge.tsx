@@ -20,10 +20,20 @@ const badgeVariants = cva(
         destructive: "bg-destructive text-white",
         ghost: "text-muted-foreground",
         link: "text-primary underline-offset-4",
+        /** Tonos de estado (aprobado, pendiente, en revisión, rechazado…). */
+        success: "bg-success-subtle text-success",
+        warning: "bg-warning-subtle text-warning",
+        info: "bg-info-subtle text-info",
+        brand: "bg-brand-subtle text-brand-foreground",
+      },
+      size: {
+        default: "",
+        sm: "px-1.5 py-px text-[11px] [&>svg]:size-2.5",
       },
     },
     defaultVariants: {
       variant: "default",
+      size: "default",
     },
   }
 )
@@ -31,6 +41,7 @@ const badgeVariants = cva(
 function Badge({
   className,
   variant = "default",
+  size = "default",
   asChild = false,
   ...props
 }: React.ComponentProps<"span"> &
@@ -41,7 +52,7 @@ function Badge({
     <Comp
       data-slot="badge"
       data-variant={variant}
-      className={cn(badgeVariants({ variant }), className)}
+      className={cn(badgeVariants({ variant, size }), className)}
       {...props}
     />
   )
