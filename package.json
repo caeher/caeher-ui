@@ -38,6 +38,18 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./event-calendar": {
+      "types": "./dist/components/plugins/event-calendar.d.ts",
+      "import": "./dist/event-calendar.js"
+    },
+    "./rich-text-editor": {
+      "types": "./dist/components/plugins/rich-text-editor.d.ts",
+      "import": "./dist/rich-text-editor.js"
+    },
+    "./quill-editor": {
+      "types": "./dist/components/plugins/quill-editor.d.ts",
+      "import": "./dist/quill-editor.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./theme.css": "./dist/theme.css"
   },
@@ -65,8 +77,58 @@
     "skill:install": "node bin/caeher-ui.mjs skill"
   },
   "peerDependencies": {
+    "@fullcalendar/core": "^6.1.22",
+    "@fullcalendar/daygrid": "^6.1.22",
+    "@fullcalendar/interaction": "^6.1.22",
+    "@fullcalendar/list": "^6.1.22",
+    "@fullcalendar/react": "^6.1.22",
+    "@fullcalendar/timegrid": "^6.1.22",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "quill": "2.0.2 || >2.0.3 <3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@fullcalendar/core": {
+      "optional": true
+    },
+    "@fullcalendar/daygrid": {
+      "optional": true
+    },
+    "@fullcalendar/interaction": {
+      "optional": true
+    },
+    "@fullcalendar/list": {
+      "optional": true
+    },
+    "@fullcalendar/react": {
+      "optional": true
+    },
+    "@fullcalendar/timegrid": {
+      "optional": true
+    },
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/extensions": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/react": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "quill": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -78,6 +140,7 @@
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.5.0",
     "lucide-react": "^1.84.0",
+    "marked": "^18.4.1",
     "radix-ui": "^1.8.1",
     "react-day-picker": "^10.0.2",
     "react-resizable-panels": "^4.27.0",
@@ -88,14 +151,26 @@
     "vaul": "^1.1.2"
   },
   "devDependencies": {
+    "@fullcalendar/core": "^6.1.22",
+    "@fullcalendar/daygrid": "^6.1.22",
+    "@fullcalendar/interaction": "^6.1.22",
+    "@fullcalendar/list": "^6.1.22",
+    "@fullcalendar/react": "^6.1.22",
+    "@fullcalendar/timegrid": "^6.1.22",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/react": "^16.3.3",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "axe-core": "^4.14.1",
     "jsdom": "^31.0.1",
+    "quill": "2.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.3",
