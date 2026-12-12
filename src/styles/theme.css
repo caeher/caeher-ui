@@ -57,6 +57,17 @@
   --success: #5fd0a0;
   --warning: #ffb900;
   --info: #7aa2d6;
+
+  /* Estados suaves, marca (dorado) y líneas */
+  --primary-hover: #ffffff;
+  --brand-foreground: #cba879;
+  --brand-subtle: #2a251d;
+  --brand-muted: #3a3226;
+  --success-subtle: #172a22;
+  --warning-subtle: #2e2614;
+  --info-subtle: #1b2431;
+  --subtle-foreground: #8d8d81;
+  --border-strong: #4a4a43;
 }
 
 @theme inline {
@@ -102,6 +113,15 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-info: var(--info);
+  --color-primary-hover: var(--primary-hover);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-brand-muted: var(--brand-muted);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info-subtle: var(--info-subtle);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border-strong: var(--border-strong);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -131,6 +151,154 @@
   }
 }
 
+/* Utilidades tipográficas */
+@utility text-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle-foreground);
+}
+@utility text-display {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.2;
+}
+@utility caeher-caret {
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-left: 2px;
+  border-radius: 1px;
+  vertical-align: -2px;
+  background: var(--ring);
+  animation: caeher-blink 1s steps(1) infinite;
+}
+@utility tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+}
+
+/*
+ * Efectos. CSS plano (no @utility) para que styles.css los incluya siempre.
+ *   fx-noise    grano sobre cualquier elemento, con ::after (no sirve en <input>, <img>…)
+ *   fx-surface  contenedor para NoiseOverlay y WaveBackground
+ * El grano mezcla motas claras y oscuras: se ve igual sobre fondos claros y oscuros.
+ */
+:root {
+  --noise-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='12 0 0 0 -6 12 0 0 0 -6 12 0 0 0 -6 0 5 0 0 -2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@layer base {
+  /* En base para que `fixed`, `absolute` o `sticky` del componente tengan prioridad */
+  :where(.fx-noise, .fx-surface) { position: relative; }
+}
+@layer components {
+  .fx-surface { isolation: isolate; }
+  .fx-noise-layer,
+  .fx-noise::after {
+    background-image: var(--noise-image);
+    background-size: var(--noise-size, 200px) var(--noise-size, 200px);
+    opacity: var(--noise-opacity, 0.12);
+  }
+  .fx-noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fx-noise-layer.fx-noise-animated,
+    .fx-noise.fx-noise-animated::after { animation: caeher-noise 0.8s step-end infinite; }
+  }
+}
+@keyframes caeher-noise {
+  0% { background-position: 0 0; }
+  12.5% { background-position: 47px 97px; }
+  25% { background-position: 83px 29px; }
+  37.5% { background-position: 141px 117px; }
+  50% { background-position: 23px 173px; }
+  62.5% { background-position: 167px 71px; }
+  75% { background-position: 59px 131px; }
+  87.5% { background-position: 109px 13px; }
+}
+
+/*
+ * Typeset: estilo para HTML sin clases (artículos, CMS, Markdown).
+ * Ajusta --typeset-size, --typeset-leading y --typeset-flow; usa `not-typeset` para excluir una zona.
+ */
+@layer components {
+  .typeset {
+    font-size: var(--typeset-size, inherit);
+    line-height: var(--typeset-leading, 1.7);
+    overflow-wrap: break-word;
+  }
+  .typeset :where(p, ul, ol, dl, blockquote, pre, table, figure, hr, h1, h2, h3, h4):not(:where(.not-typeset, .not-typeset *)) { margin-block: 0; }
+  .typeset :where(* + p, * + ul, * + ol, * + dl, * + blockquote, * + pre, * + table, * + figure):not(:where(.not-typeset, .not-typeset *)) { margin-top: var(--typeset-flow, 1.1em); }
+  .typeset :where(h1, h2, h3, h4):not(:where(.not-typeset, .not-typeset *)) { font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+  .typeset :where(h1):not(:where(.not-typeset, .not-typeset *)) { font-size: 2em; }
+  .typeset :where(h2):not(:where(.not-typeset, .not-typeset *)) { font-size: 1.5em; }
+  .typeset :where(h3):not(:where(.not-typeset, .not-typeset *)) { font-size: 1.2em; }
+  .typeset :where(h4):not(:where(.not-typeset, .not-typeset *)) { font-size: 1em; }
+  .typeset :where(* + h1, * + h2, * + h3, * + h4):not(:where(.not-typeset, .not-typeset *)) { margin-top: calc(var(--typeset-flow, 1.1em) * 1.5); }
+  .typeset :where(h1 + *, h2 + *, h3 + *, h4 + *):not(:where(.not-typeset, .not-typeset *)) { margin-top: calc(var(--typeset-flow, 1.1em) * 0.6); }
+  .typeset :where(ul, ol):not(:where(.not-typeset, .not-typeset *)) { padding-left: 1.5em; }
+  .typeset :where(ul):not(:where(.not-typeset, .not-typeset *)) { list-style: disc; }
+  .typeset :where(ol):not(:where(.not-typeset, .not-typeset *)) { list-style: decimal; }
+  .typeset :where(li + li, li > ul, li > ol):not(:where(.not-typeset, .not-typeset *)) { margin-top: 0.35em; }
+  .typeset :where(li > p):not(:where(.not-typeset, .not-typeset *)) { margin-top: 0; }
+  .typeset :where(li)::marker { color: var(--subtle-foreground); }
+  .typeset :where(a):not(:where(.not-typeset, .not-typeset *)) { color: var(--brand-foreground); text-decoration: underline; text-underline-offset: 3px; }
+  .typeset :where(strong):not(:where(.not-typeset, .not-typeset *)) { font-weight: 600; }
+  .typeset :where(blockquote):not(:where(.not-typeset, .not-typeset *)) { border-left: 2px solid var(--ring); padding-left: 1em; color: var(--muted-foreground); }
+  .typeset :where(code, kbd):not(:where(pre *, .not-typeset, .not-typeset *)) { border-radius: 4px; background: var(--muted); padding: 0.15em 0.35em; font-family: var(--font-mono); font-size: 0.875em; }
+  .typeset :where(pre):not(:where(.not-typeset, .not-typeset *)) { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); padding: 1em; font-family: var(--font-mono); font-size: 0.875em; line-height: 1.6; }
+  .typeset :where(hr):not(:where(.not-typeset, .not-typeset *)) { margin-block: calc(var(--typeset-flow, 1.1em) * 1.75); border: 0; border-top: 1px solid var(--border); }
+  .typeset :where(img, video):not(:where(.not-typeset, .not-typeset *)) { max-width: 100%; border-radius: var(--radius); }
+  .typeset :where(figcaption):not(:where(.not-typeset, .not-typeset *)) { margin-top: 0.6em; color: var(--muted-foreground); font-size: 0.875em; }
+  .typeset :where(table):not(:where(.not-typeset, .not-typeset *)) { width: 100%; border-collapse: collapse; font-size: 0.925em; }
+  .typeset :where(th, td):not(:where(.not-typeset, .not-typeset *)) { border-bottom: 1px solid var(--border); padding: 0.55em 0.75em; text-align: left; }
+  .typeset :where(th):not(:where(.not-typeset, .not-typeset *)) { font-weight: 600; }
+}
+
+/* QuillEditor. Sin capa: la hoja de Quill tampoco la tiene y ganaría siempre. */
+.caeher-quill .ql-toolbar.ql-snow { border: 1px solid var(--input); border-radius: var(--radius) var(--radius) 0 0; background: var(--card); font-family: inherit; }
+.caeher-quill .ql-container { font-family: inherit; font-size: 0.9375rem; }
+.caeher-quill .ql-container.ql-snow { border: 1px solid var(--input); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); background: var(--card); }
+.caeher-quill .ql-container.ql-bubble { border: 1px solid var(--input); border-radius: var(--radius); background: var(--card); }
+.caeher-quill .ql-container:focus-within { outline: 2px solid var(--ring); outline-offset: -1px; }
+.caeher-quill .ql-editor { min-height: 8rem; line-height: 1.7; }
+.caeher-quill .ql-editor.ql-blank::before { color: var(--muted-foreground); font-style: normal; }
+.caeher-quill .ql-snow .ql-stroke { stroke: var(--foreground); }
+.caeher-quill .ql-snow .ql-fill { fill: var(--foreground); }
+.caeher-quill .ql-snow .ql-picker { color: var(--foreground); }
+.caeher-quill .ql-snow .ql-picker-options { border-color: var(--border) !important; border-radius: var(--radius); background: var(--popover); }
+.caeher-quill .ql-snow.ql-toolbar button { border-radius: 6px; }
+.caeher-quill .ql-snow.ql-toolbar button:is(:hover, :focus-visible, .ql-active) { background: var(--accent); }
+.caeher-quill .ql-snow.ql-toolbar :is(button.ql-active, button:hover, .ql-picker-label:hover, .ql-picker-label.ql-active, .ql-picker-item:hover, .ql-picker-item.ql-selected) { color: var(--brand-foreground); }
+.caeher-quill .ql-snow.ql-toolbar :is(button.ql-active, button:hover, .ql-picker-label:hover) .ql-stroke { stroke: var(--brand-foreground); }
+.caeher-quill .ql-snow.ql-toolbar :is(button.ql-active, button:hover, .ql-picker-label:hover) .ql-fill { fill: var(--brand-foreground); }
+.caeher-quill .ql-snow .ql-tooltip { z-index: 10; border-color: var(--border); border-radius: var(--radius); background: var(--popover); box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); color: var(--popover-foreground); }
+.caeher-quill .ql-snow .ql-tooltip input[type="text"] { border-color: var(--input); border-radius: 6px; background: var(--background); color: inherit; }
+.caeher-quill .ql-snow :is(a, .ql-tooltip a) { color: var(--brand-foreground); }
+.caeher-quill .ql-snow .ql-tooltip::before { content: "Enlace:"; }
+.caeher-quill .ql-snow .ql-tooltip[data-mode="link"]::before { content: "Dirección:"; }
+.caeher-quill .ql-snow .ql-tooltip a.ql-action::after { content: "Editar"; border-color: var(--border); }
+.caeher-quill .ql-snow .ql-tooltip a.ql-remove::before { content: "Quitar"; }
+.caeher-quill .ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: "Guardar"; }
+.caeher-quill .ql-snow .ql-picker.ql-header :is(.ql-picker-label, .ql-picker-item)::before { content: "Normal"; }
+.caeher-quill .ql-snow .ql-picker.ql-header :is(.ql-picker-label, .ql-picker-item)[data-value="2"]::before { content: "Título"; }
+.caeher-quill .ql-snow .ql-picker.ql-header :is(.ql-picker-label, .ql-picker-item)[data-value="3"]::before { content: "Subtítulo"; }
+.caeher-quill .ql-snow .ql-picker.ql-header :is(.ql-picker-label, .ql-picker-item)[data-value="4"]::before { content: "Apartado"; }
+
+@keyframes caeher-beam { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes caeher-meteor { 0% { opacity: 1; transform: translateY(0); } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(640px); } }
+@keyframes caeher-grid { from { transform: translateY(0); } to { transform: translateY(var(--cell)); } }
+@keyframes caeher-neon { from { background-position: 0 0; } to { background-position: 0 200%; } }
+@keyframes caeher-ripple { from { transform: scale(0); } to { transform: scale(1); opacity: 0; } }
 @keyframes caeher-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes caeher-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes caeher-fade-in { from { opacity: 0; } to { opacity: 1; } }
