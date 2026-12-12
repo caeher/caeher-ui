@@ -424,7 +424,11 @@
       "props": [
         {
           "name": "variant",
-          "type": "\"default\" | \"destructive\" | \"ghost\" | \"gold\" | \"link\" | \"mono\" | \"outline\" | \"pill\" | \"secondary\" | \"solid\" | null"
+          "type": "\"brand\" | \"default\" | \"destructive\" | \"ghost\" | \"gold\" | \"info\" | \"link\" | \"mono\" | \"outline\" | \"pill\" | \"secondary\" | \"solid\" | \"success\" | \"warning\" | null"
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | null"
         },
         {
           "name": "asChild",
@@ -8437,6 +8441,809 @@
       ],
       "html": "HTMLButtonElement"
     },
+    "Icon": {
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Nombre en `ICON_NAMES` o registrado con `IconProvider`."
+        },
+        {
+          "name": "icon",
+          "type": "IconDefinition",
+          "description": "Definición directa; tiene prioridad sobre `name`."
+        },
+        {
+          "name": "size",
+          "type": "number"
+        },
+        {
+          "name": "stroke",
+          "type": "number"
+        }
+      ],
+      "html": "SVGSVGElement"
+    },
+    "IconProvider": {
+      "props": [
+        {
+          "name": "icons",
+          "type": "Record<string, IconDefinition>",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ]
+    },
+    "StatusBadge": {
+      "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | null"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean"
+        },
+        {
+          "name": "status",
+          "type": "\"activo\" | \"aprobado\" | \"borrador\" | \"cerrado\" | \"en_revision\" | \"finalizado\" | \"observado\" | \"pendiente\" | \"rechazado\" | (string & {})"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode"
+        },
+        {
+          "name": "tone",
+          "type": "Tone"
+        },
+        {
+          "name": "statuses",
+          "type": "Record<string, StatusDef>"
+        },
+        {
+          "name": "showIcon",
+          "type": "boolean"
+        }
+      ],
+      "html": "HTMLSpanElement"
+    },
+    "Stepper": {
+      "props": [
+        {
+          "name": "steps",
+          "type": "Step[]",
+          "required": true
+        }
+      ],
+      "html": "HTMLOListElement"
+    },
+    "ProgressRing": {
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "max",
+          "type": "number"
+        },
+        {
+          "name": "size",
+          "type": "number"
+        },
+        {
+          "name": "thickness",
+          "type": "number"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "StatCard": {
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "sub",
+          "type": "ReactNode"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode"
+        },
+        {
+          "name": "trend",
+          "type": "StatTrend"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "StatGrid": {
+      "props": [],
+      "html": "HTMLDivElement"
+    },
+    "Timeline": {
+      "props": [],
+      "html": "HTMLOListElement"
+    },
+    "TimelineItem": {
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "time",
+          "type": "ReactNode"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode"
+        },
+        {
+          "name": "tone",
+          "type": "TimelineTone"
+        }
+      ],
+      "html": "HTMLLIElement"
+    },
+    "DescriptionList": {
+      "props": [
+        {
+          "name": "items",
+          "type": "DescriptionListItem[]"
+        },
+        {
+          "name": "columns",
+          "type": "1 | 2 | 3"
+        }
+      ],
+      "html": "HTMLDListElement"
+    },
+    "DescriptionItem": {
+      "props": [
+        {
+          "name": "term",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "span",
+          "type": "boolean"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "DocRow": {
+      "props": [
+        {
+          "name": "name",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "DocList": {
+      "props": [],
+      "html": "HTMLDivElement"
+    },
+    "PageHeader": {
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "eyebrow",
+          "type": "ReactNode"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode"
+        }
+      ],
+      "html": "HTMLElement"
+    },
+    "LabeledDivider": {
+      "props": [],
+      "html": "HTMLDivElement"
+    },
+    "NoiseOverlay": {
+      "props": [
+        {
+          "name": "opacity",
+          "type": "number",
+          "description": "Intensidad del grano, de 0 a 1."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "description": "Lado del mosaico en px: menor = grano más fino."
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "description": "Grano en movimiento, como película. Se detiene con `prefers-reduced-motion`."
+        },
+        {
+          "name": "layer",
+          "type": "EffectLayer"
+        },
+        {
+          "name": "fixed",
+          "type": "boolean",
+          "description": "Cubre toda la ventana en lugar del contenedor."
+        },
+        {
+          "name": "blend",
+          "type": "MixBlendMode",
+          "description": "Modo de mezcla con lo que hay debajo."
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "WaveBackground": {
+      "props": [
+        {
+          "name": "colors",
+          "type": "WaveColors | WavePalette",
+          "description": "Paleta incluida o tres colores CSS: borde, medio y núcleo. Admite `var(--token)`."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "description": "Ondas por segundo aproximadas; 0 deja un fotograma fijo."
+        },
+        {
+          "name": "bands",
+          "type": "number",
+          "description": "Número de ondas entre el centro y el borde."
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "description": "Opacidad máxima, de 0 a 1."
+        },
+        {
+          "name": "edges",
+          "type": "WaveEdges",
+          "description": "Bordes desde los que se ven las ondas."
+        },
+        {
+          "name": "layer",
+          "type": "EffectLayer"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "Particles": {
+      "props": [
+        {
+          "name": "shape",
+          "type": "ParticleShape",
+          "required": true,
+          "description": "Figura que forman. Créala fuera del componente o con `useMemo`; al cambiarla, las partículas se transforman."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "description": "Número de partículas."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "description": "Lado de cada partícula en px."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "description": "Color CSS de las partículas."
+        },
+        {
+          "name": "accentColor",
+          "type": "string",
+          "description": "Color CSS de las que rodean al cursor."
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "description": "Radio en px del hueco que abren alrededor del cursor; 0 lo desactiva."
+        },
+        {
+          "name": "scatter",
+          "type": "number",
+          "description": "Dispersión en px respecto a la figura: da grosor a las curvas."
+        },
+        {
+          "name": "drift",
+          "type": "number",
+          "description": "Amplitud en px del movimiento en reposo."
+        },
+        {
+          "name": "padding",
+          "type": "number",
+          "description": "Margen interior en px entre la figura y el contenedor."
+        }
+      ]
+    },
+    "BorderBeam": {
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "description": "Largo del haz en px."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "Segundos que tarda en dar la vuelta."
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "description": "Segundos de adelanto: separa dos haces del mismo contenedor."
+        },
+        {
+          "name": "colorFrom",
+          "type": "string",
+          "description": "Colores CSS de la cabeza y la cola. Admite `var(--token)`."
+        },
+        {
+          "name": "colorTo",
+          "type": "string"
+        },
+        {
+          "name": "borderWidth",
+          "type": "number",
+          "description": "Grosor en px."
+        },
+        {
+          "name": "reverse",
+          "type": "boolean"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "Meteors": {
+      "props": [
+        {
+          "name": "count",
+          "type": "number"
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "description": "Inclinación en grados; 0 cae en vertical y los positivos, hacia la izquierda."
+        },
+        {
+          "name": "duration",
+          "type": "readonly [min: number, max: number]",
+          "description": "Segundos de cada caída: [mínimo, máximo]."
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "NeonCard": {
+      "props": [
+        {
+          "name": "colors",
+          "type": "readonly [string, string]",
+          "description": "Dos colores CSS del degradado."
+        },
+        {
+          "name": "borderSize",
+          "type": "number",
+          "description": "Grosor del borde en px."
+        },
+        {
+          "name": "glow",
+          "type": "number",
+          "description": "Intensidad del resplandor, de 0 a 1."
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "RetroGrid": {
+      "props": [
+        {
+          "name": "angle",
+          "type": "number",
+          "description": "Inclinación del plano en grados."
+        },
+        {
+          "name": "cellSize",
+          "type": "number",
+          "description": "Lado de cada celda en px."
+        },
+        {
+          "name": "opacity",
+          "type": "number",
+          "description": "Opacidad de las líneas, de 0 a 1."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "description": "Segundos por celda; 0 la deja fija."
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "Ripple": {
+      "props": [
+        {
+          "name": "color",
+          "type": "string",
+          "description": "Color CSS de la onda; por defecto, el del texto."
+        },
+        {
+          "name": "opacity",
+          "type": "number"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "Duración en ms."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        }
+      ],
+      "html": "HTMLSpanElement"
+    },
+    "GooeyMenu": {
+      "props": [
+        {
+          "name": "items",
+          "type": "GooeyMenuItem[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Nombre accesible del botón principal."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "description": "Ícono del botón principal; gira 45° al abrir."
+        },
+        {
+          "name": "direction",
+          "type": "GooeyMenuDirection"
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "description": "Separación entre centros en px."
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "Terminal": {
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode"
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "description": "Reproduce las líneas en orden al entrar en pantalla."
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "TerminalCommand": {
+      "props": [
+        {
+          "name": "children",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "prompt",
+          "type": "string"
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "description": "Milisegundos por carácter."
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "TerminalOutput": {
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"default\" | \"error\" | \"muted\" | \"success\" | \"warning\""
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "description": "Pausa en ms antes de la línea siguiente."
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "Tip": {
+      "props": [
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Texto o contenido de la ayuda. Sin contenido, solo se muestra el hijo."
+        },
+        {
+          "name": "children",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+          "required": true,
+          "description": "Elemento enfocable que la dispara."
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "description": "Milisegundos antes de aparecer."
+        },
+        {
+          "name": "followCursor",
+          "type": "boolean",
+          "description": "Sigue al cursor en horizontal (con `side` arriba o abajo) o en vertical."
+        },
+        {
+          "name": "tone",
+          "type": "\"dark\" | \"light\"",
+          "description": "`light` usa la superficie de los popovers."
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "from": "Radix UI"
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+          "from": "Radix UI"
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "from": "Radix UI"
+        },
+        {
+          "name": "arrowPadding",
+          "type": "number",
+          "from": "Radix UI"
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "from": "Radix UI"
+        },
+        {
+          "name": "collisionBoundary",
+          "type": "Boundary[] | Boundary",
+          "from": "Radix UI"
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number | Partial<Record<\"bottom\" | \"left\" | \"right\" | \"top\", number>>",
+          "from": "Radix UI"
+        },
+        {
+          "name": "sticky",
+          "type": "Sticky",
+          "from": "Radix UI"
+        },
+        {
+          "name": "hideWhenDetached",
+          "type": "boolean",
+          "from": "Radix UI"
+        },
+        {
+          "name": "updatePositionStrategy",
+          "type": "UpdatePositionStrategy",
+          "from": "Radix UI"
+        },
+        {
+          "name": "forceMount",
+          "type": "true",
+          "description": "Used to force mounting when more control is needed. Useful when\ncontrolling animation with React animation libraries.",
+          "from": "Radix UI"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "A more descriptive label for accessibility purpose",
+          "from": "Radix UI"
+        },
+        {
+          "name": "onEscapeKeyDown",
+          "type": "(event: KeyboardEvent) => void",
+          "description": "Event handler called when the escape key is down.\nCan be prevented.",
+          "from": "Radix UI"
+        },
+        {
+          "name": "onPointerDownOutside",
+          "type": "(event: PointerDownOutsideEvent) => void",
+          "description": "Event handler called when the a `pointerdown` event happens outside of the `Tooltip`.\nCan be prevented.",
+          "from": "Radix UI"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "Typeset": {
+      "props": [
+        {
+          "name": "size",
+          "type": "string",
+          "description": "Tamaño base del texto, p. ej. `\"17px\"`. Por defecto hereda el del contenedor."
+        },
+        {
+          "name": "leading",
+          "type": "number",
+          "description": "Interlineado."
+        },
+        {
+          "name": "flow",
+          "type": "string",
+          "description": "Espacio entre bloques, p. ej. `\"1.5em\"`."
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "AvatarUpload": {
+      "props": [
+        {
+          "name": "accept",
+          "type": "string",
+          "description": "Como en `<input accept>`: `\"image/*,.pdf\"`."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "description": "Tamaño máximo por archivo en bytes."
+        },
+        {
+          "name": "upload",
+          "type": "Uploader",
+          "description": "Sube cada archivo al añadirlo. Sin ella, los archivos quedan en `ready`."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "description": "Foto actual."
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "onFileChange",
+          "type": "(file: File | undefined) => void"
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
+    "FileUpload": {
+      "props": [
+        {
+          "name": "accept",
+          "type": "string",
+          "description": "Como en `<input accept>`: `\"image/*,.pdf\"`."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean"
+        },
+        {
+          "name": "maxFiles",
+          "type": "number"
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "description": "Tamaño máximo por archivo en bytes."
+        },
+        {
+          "name": "upload",
+          "type": "Uploader",
+          "description": "Sube cada archivo al añadirlo. Sin ella, los archivos quedan en `ready`."
+        },
+        {
+          "name": "onFilesChange",
+          "type": "(files: File[]) => void"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "layout",
+          "type": "\"grid\" | \"list\"",
+          "description": "`grid` muestra miniaturas grandes, pensado para imágenes."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "description": "Por defecto describe los límites configurados."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Nombre accesible del selector de archivos."
+        }
+      ],
+      "html": "HTMLDivElement"
+    },
     "FieldFrame": {
       "props": [
         {
@@ -10680,6 +11487,36 @@
           "type": "string"
         }
       ]
+    },
+    "AiResponse": {
+      "props": [
+        {
+          "name": "children",
+          "type": "string",
+          "description": "Texto en Markdown (GFM). Puede estar incompleto mientras llega."
+        },
+        {
+          "name": "streaming",
+          "type": "boolean",
+          "description": "Cierra el Markdown a medias y muestra el cursor. Dentro de `AiMessage` hereda su `streaming`."
+        },
+        {
+          "name": "sources",
+          "type": "AiSource[]",
+          "description": "Convierte `[1]`, `[2]`… en citas enlazadas a estas fuentes."
+        },
+        {
+          "name": "allowImages",
+          "type": "boolean",
+          "description": "Carga las imágenes del Markdown. Por defecto son enlaces: una imagen remota puede filtrar datos en su URL."
+        },
+        {
+          "name": "renderCode",
+          "type": "(code: string, language: string) => ReactNode",
+          "description": "Sustituye un bloque de código (diagramas, fórmulas…). Devuelve `undefined` para usar `AiCodeBlock`."
+        }
+      ],
+      "html": "HTMLDivElement"
     }
   }
 }

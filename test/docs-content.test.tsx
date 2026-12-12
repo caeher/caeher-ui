@@ -64,7 +64,7 @@ describe("contenido de la documentación de componentes", () => {
     expect(doc.api.length).toBeGreaterThan(0)
 
     for (const example of doc.examples) {
-      expect(example.code).toContain('from "@caeher/ui"')
+      expect(example.code).toContain(`from "${doc.importFrom ?? "@caeher/ui"}"`)
       const sourcePath = `../docs-app/src/content/components/${slug}/examples/${example.id}.tsx`
       const loadSource = exampleSources[sourcePath]
       expect(loadSource, sourcePath).toBeDefined()

@@ -13,8 +13,12 @@ export type ComponentCategory =
   | "Campos"
   | "IA"
   | "Caeher / Portafolio"
+  | "Caeher / Institucional"
+  | "Caeher / Patrones"
   | "Movimiento"
   | "Gráficas"
+  | "Efectos"
+  | "Complementos"
 
 export type RegistryEntry<C extends string = string> = {
   slug: string
@@ -88,8 +92,12 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
   "Campos",
   "IA",
   "Caeher / Portafolio",
+  "Caeher / Institucional",
+  "Caeher / Patrones",
   "Movimiento",
   "Gráficas",
+  "Efectos",
+  "Complementos",
 ]
 
 /**
@@ -169,8 +177,10 @@ export const COMPONENT_PAGES: ComponentEntry[] = [
   { slug: "color-field", title: "ColorField", description: "Selector de color con muestra y valor hexadecimal.", category: "Campos" },
   { slug: "otp-field", title: "OTPField", description: "Código de verificación por grupos de casillas.", category: "Campos" },
   { slug: "file-field", title: "FileField", description: "Selección de archivos, con zona de arrastrar y soltar.", category: "Campos" },
+  { slug: "file-upload", title: "FileUpload", description: "Zona de subida con validación, miniaturas, progreso y foto de perfil.", category: "Campos", status: "new" },
   { slug: "ai-conversation", title: "AiConversation", description: "Contenedor de chat con scroll automático y entrada fija.", category: "IA", status: "new" },
   { slug: "ai-message", title: "AiMessage", description: "Mensaje de usuario, asistente, sistema o error.", category: "IA", status: "new" },
+  { slug: "ai-response", title: "AiResponse", description: "Respuesta en Markdown con streaming, tablas, código y citas.", category: "IA", status: "new" },
   { slug: "ai-prompt-input", title: "AiPromptInput", description: "Caja de prompt con envío, parada, adjuntos y herramientas.", category: "IA", status: "new" },
   { slug: "ai-model-selector", title: "AiModelSelector", description: "Selector de modelo para el prompt.", category: "IA", status: "new" },
   { slug: "ai-context", title: "AiContext", description: "Uso de la ventana de contexto en tokens.", category: "IA", status: "new" },
@@ -194,11 +204,36 @@ export const COMPONENT_PAGES: ComponentEntry[] = [
   { slug: "skill-group", title: "SkillGroup", description: "Lista de habilidades bajo una etiqueta.", category: "Caeher / Portafolio" },
   { slug: "nav-bar", title: "NavBar", description: "Barra de navegación del portafolio.", category: "Caeher / Portafolio" },
   { slug: "code-window", title: "CodeWindow", description: "Ventana de editor decorativa con pestañas y resaltado.", category: "Caeher / Portafolio" },
+  { slug: "icon", title: "Icon", description: "Set base de 35 íconos de línea, ampliable con IconProvider.", category: "Caeher / Institucional", status: "new" },
+  { slug: "status-badge", title: "StatusBadge", description: "Estados de trámite: pendiente, en revisión, aprobado, rechazado…", category: "Caeher / Institucional", status: "new" },
+  { slug: "stepper", title: "Stepper", description: "Etapas de un trámite con el paso actual resaltado.", category: "Caeher / Institucional", status: "new" },
+  { slug: "progress-ring", title: "ProgressRing", description: "Anillo de progreso, p. ej. horas de servicio social.", category: "Caeher / Institucional", status: "new" },
+  { slug: "stat-card", title: "StatCard", description: "KPI con etiqueta, valor tabular, tendencia y nota; StatGrid los ordena.", category: "Caeher / Institucional", status: "new" },
+  { slug: "timeline", title: "Timeline", description: "Historial cronológico de un expediente o proyecto, con tonos de estado.", category: "Caeher / Institucional", status: "new" },
+  { slug: "description-list", title: "DescriptionList", description: "Ficha de datos clave–valor para expedientes, perfiles y organizaciones.", category: "Caeher / Institucional", status: "new" },
+  { slug: "doc-row", title: "DocRow", description: "Fila de documento adjunto con metadatos y acciones.", category: "Caeher / Institucional", status: "new" },
+  { slug: "page-header", title: "PageHeader", description: "Encabezado de pantalla y separador con etiqueta.", category: "Caeher / Institucional", status: "new" },
+  { slug: "typeset", title: "Typeset", description: "Estilo para HTML sin clases: artículos, contenido de un CMS y Markdown.", category: "Caeher / Patrones", status: "new" },
+  { slug: "terminal", title: "Terminal", description: "Ventana de terminal que escribe órdenes y muestra su salida en orden.", category: "Caeher / Patrones", status: "new" },
+  { slug: "tip", title: "Tip", description: "Tooltip en una línea, con opción de seguir al cursor.", category: "Caeher / Patrones", status: "new" },
+  { slug: "gooey-menu", title: "GooeyMenu", description: "Botón flotante cuyas acciones se separan como gotas.", category: "Caeher / Patrones", status: "new" },
   { slug: "reveal", title: "Reveal", description: "Animación de entrada al montar o al entrar en pantalla.", category: "Movimiento" },
   { slug: "stagger", title: "Stagger", description: "Entrada escalonada de una lista de hijos.", category: "Movimiento" },
   { slug: "presence", title: "Presence", description: "Anima la entrada y salida de un elemento.", category: "Movimiento" },
   { slug: "marquee", title: "Marquee", description: "Cinta de elementos en desplazamiento continuo.", category: "Movimiento" },
   { slug: "chart", title: "Chart", description: "Contenedor de gráficas recharts con tokens del tema.", category: "Gráficas" },
+  { slug: "noise-overlay", title: "NoiseOverlay", description: "Grano de película como capa o con la clase fx-noise sobre cualquier componente.", category: "Efectos", status: "new" },
+  { slug: "wave-background", title: "WaveBackground", description: "Ondas de color animadas para el fondo de tarjetas, heros y secciones.", category: "Efectos", status: "new" },
+  { slug: "particles", title: "Particles", description: "Partículas que forman texto, ecuaciones, moléculas o imágenes y rodean al cursor.", category: "Efectos", status: "new" },
+  { slug: "border-beam", title: "BorderBeam", description: "Haz de luz que recorre el borde de un contenedor.", category: "Efectos", status: "new" },
+  { slug: "meteors", title: "Meteors", description: "Lluvia de meteoros para el fondo de una sección.", category: "Efectos", status: "new" },
+  { slug: "retro-grid", title: "RetroGrid", description: "Rejilla en perspectiva que avanza hacia el espectador.", category: "Efectos", status: "new" },
+  { slug: "neon-card", title: "NeonCard", description: "Tarjeta con borde degradado en movimiento y resplandor.", category: "Efectos", status: "new" },
+  { slug: "ripple", title: "Ripple", description: "Onda al pulsar un botón o cualquier superficie.", category: "Efectos", status: "new" },
+  { slug: "confetti", title: "confetti", description: "Función que lanza confeti para celebrar un logro.", category: "Efectos", status: "new" },
+  { slug: "rich-text-editor", title: "RichTextEditor", description: "Editor de texto enriquecido sobre Tiptap con barra de formato.", category: "Complementos", status: "new" },
+  { slug: "quill-editor", title: "QuillEditor", description: "Editor de texto enriquecido sobre Quill con el tema Caeher.", category: "Complementos", status: "new" },
+  { slug: "event-calendar", title: "EventCalendar", description: "Calendario de eventos sobre FullCalendar: mes, semana y agenda con el tema Caeher.", category: "Complementos", status: "new" },
 ]
 
 /** Slugs antiguos que ahora apuntan a otra página. */

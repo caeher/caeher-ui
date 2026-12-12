@@ -19,9 +19,9 @@ import { NotFoundPage } from "./NotFoundPage"
 
 const SECTIONS = ["Anatomía", "Instalación", "Ejemplos", "API Reference"]
 
-function importSnippet(imports: string[]) {
-  if (imports.join(", ").length <= 48) return `import { ${imports.join(", ")} } from "@caeher/ui"`
-  return `import {\n${imports.map((e) => `  ${e},`).join("\n")}\n} from "@caeher/ui"`
+function importSnippet(imports: string[], from = "@caeher/ui") {
+  if (imports.join(", ").length <= 48) return `import { ${imports.join(", ")} } from "${from}"`
+  return `import {\n${imports.map((e) => `  ${e},`).join("\n")}\n} from "${from}"`
 }
 
 function fileName(path: string) {
@@ -29,16 +29,20 @@ function fileName(path: string) {
 }
 
 /** Bloque de instalación: paquete, estilos e import del componente. */
-function Installation({ imports }: { imports: string[] }) {
+function Installation({ imports, importFrom, peers }: { imports: string[]; importFrom?: string; peers?: string[] }) {
+  const install = ["npm i @caeher/ui", ...(peers ?? [])].join(" ")
   return (
     <ol className="grid gap-5 [counter-reset:step]">
       {[
-        { label: "Instala el paquete", content: <PackageManagerCommand command="npm i @caeher/ui" /> },
+        {
+          label: peers?.length ? "Instala el paquete y sus dependencias opcionales" : "Instala el paquete",
+          content: <PackageManagerCommand command={install} />,
+        },
         {
           label: "Importa los estilos una vez, en la raíz de tu app",
           content: <CodeBlock>{'import "@caeher/ui/styles.css"'}</CodeBlock>,
         },
-        { label: "Importa el componente", content: <CodeBlock>{importSnippet(imports)}</CodeBlock> },
+        { label: "Importa el componente", content: <CodeBlock>{importSnippet(imports, importFrom)}</CodeBlock> },
       ].map((step) => (
         <li key={step.label} className="grid gap-2 [counter-increment:step]">
           <p className="flex items-center gap-2 text-sm text-foreground before:flex before:size-5 before:items-center before:justify-center before:rounded-full before:border before:border-border-card before:font-mono before:text-[10px] before:text-text-dim before:content-[counter(step)]">
@@ -93,7 +97,7 @@ function ComponentDocBody({ page, doc }: { page: ComponentEntry; doc: LoadedComp
       </DocSection>
 
       <DocSection title="Instalación">
-        <Installation imports={doc.imports} />
+        <Installation imports={doc.imports} importFrom={doc.importFrom} peers={doc.peers} />
       </DocSection>
 
       <DocSection title="Ejemplos">

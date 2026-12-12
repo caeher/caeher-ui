@@ -68,6 +68,10 @@ export type ComponentDoc = {
   links?: DocLink[]
   /** Exportaciones de `@caeher/ui` para el bloque de instalación. */
   imports: string[]
+  /** Módulo del que se importan (por defecto `@caeher/ui`; los complementos usan un subpath). */
+  importFrom?: string
+  /** Dependencias opcionales que hay que instalar junto a `@caeher/ui` (peer dependencies). */
+  peers?: string[]
   /** Snippet con la composición de subcomponentes. */
   anatomy: string
   examples: ExampleDoc[]
