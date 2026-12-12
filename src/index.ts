@@ -62,6 +62,23 @@ export * from "./components/caeher/motion"
 export * from "./components/caeher/typography"
 export * from "./components/caeher/data-table"
 export * from "./components/caeher/date-picker"
+export * from "./components/caeher/icon"
+export * from "./components/caeher/status-badge"
+export * from "./components/caeher/stepper"
+export * from "./components/caeher/progress-ring"
+export * from "./components/caeher/stat-card"
+export * from "./components/caeher/timeline"
+export * from "./components/caeher/description-list"
+export * from "./components/caeher/doc-row"
+export * from "./components/caeher/page-header"
+export * from "./components/caeher/effects"
+export * from "./components/caeher/particles"
+export * from "./components/caeher/decorations"
+export * from "./components/caeher/gooey-menu"
+export * from "./components/caeher/terminal"
+export * from "./components/caeher/tip"
+export * from "./components/caeher/typeset"
+export * from "./components/caeher/file-upload"
 
 // Campos de formulario reutilizables (label + control + hint + error)
 export * from "./components/fields"
@@ -70,9 +87,21 @@ export * from "./components/fields"
 export * from "./components/ai/message"
 export * from "./components/ai/blocks"
 export * from "./components/ai/prompt-input"
+export * from "./components/ai/response"
 
 export { cn } from "./lib/utils"
 export { usePresence } from "./hooks/use-presence"
 export { useStreamText } from "./hooks/use-stream-text"
 export { useControllableState } from "./hooks/use-controllable-state"
 export { useIsMobile } from "./hooks/use-mobile"
+export { curveShape, drawShape, imageShape, implicitShape, pathShape, pointsShape, textShape } from "./lib/particle-shapes"
+export type {
+  CurveShapeOptions,
+  ImplicitShapeOptions,
+  ParticlePoints,
+  ParticleShape,
+  PathShapeOptions,
+  TextShapeOptions,
+} from "./lib/particle-shapes"
+export { confetti, type ConfettiOptions } from "./lib/confetti"
+export { useFileUpload, type UploadItem, type UploadStatus, type Uploader, type UseFileUploadOptions } from "./hooks/use-file-upload"
