@@ -3,6 +3,19 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y [Semantic Versioning](https://semver.org/lang/es/).
 
 
+### [0.4.1](https://github.com/caeher/caeher-ui/compare/v0.4.0...v0.4.1) (2026-12-12)
+
+
+### Correcciones
+
+* **button:** use primary-hover token on default variant ([42a480a](https://github.com/caeher/caeher-ui/commit/42a480a6a150eff814d6815c68f45989f8e426e1))
+* **portfolio:** use semantic tokens on ProjectCard hover ([186f194](https://github.com/caeher/caeher-ui/commit/186f1949117bfb4cd16fc5b792d95a9696c75ac5))
+
+
+### Tests
+
+* **docs:** stabilize accessibility heading wait in parallel runs ([8a1d56d](https://github.com/caeher/caeher-ui/commit/8a1d56d32fa8fcf20ed2015c010ee11b77337980))
+
 ## [0.4.0](https://github.com/caeher/caeher-ui/compare/v0.3.1...v0.4.0) (2026-12-12)
 
 
