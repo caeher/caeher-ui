@@ -50,7 +50,14 @@ export default function App() {
 - Portafolio: `Logo`, `Eyebrow`, `SectionHeading`, `ProjectCard`, `PrincipleCard`, `SkillGroup`, `NavBar`, `CodeWindow`.
 - Movimiento: `Presence`, `Reveal`, `Stagger`, `Marquee`.
 - `DataTable` (TanStack Table v8), `DatePicker`, tipografía.
+- Marketing: `MarketingSection`, `MarketingHeading`, `HeroSection`, `HeroAnnouncement`, `ProductFrame`, `FeatureGrid`, `BentoGrid`, `BentoCard`, `CtaPanel`, `MarketingStats`, `TestimonialHighlight`, `TestimonialGrid`, `LogoCloud`, `NewsletterForm`, `FaqList`, `TeamGrid`, `PricingTiers`, `MarketingFooter`, `AnnouncementBar`.
+- Aplicación: `ContentCard`, `StackedList`, `FormSection`, `ActionPanel`, `GridList`.
+- Comercio: `Price`, `RatingStars`, `QuantityStepper`, `ProductCard`, `ProductGrid`, `CategoryTile`, `CartLineItem`, `OrderSummary` y `formatMoney`.
 - IA (capa visual, sin SDK): `AiMessage`, `AiConversation`, `AiPromptInput`, `AiReasoning`, `AiTool`, `AiSources`, `AiCitation`, `AiCodeBlock`, `AiPlan`, `AiConfirmation`, `AiSuggestions`, `AiActions`, `AiBranch`, `AiAttachment`, `AiModelSelector`, `AiContext`, `AiLoader`. Hooks: `useStreamText`, `useControllableState`.
+
+## UI Blocks
+
+La documentación incluye [bloques](https://caeher.github.io/caeher-ui/blocks) listos para copiar y adaptar, ordenados por grupo: **marketing** (hero, prestaciones, bento, precios, cifras, opiniones, CTA, FAQ y boletín, equipo, pie), **aplicación** (listas, formularios por secciones, rejilla de proyectos), **comercio** (productos, categorías, carrito, vista rápida) y **pantallas** completas (login, dashboard, ajustes, pricing, hero, chat IA).
 
 ## Skill para agentes de IA
 
