@@ -1,6 +1,6 @@
 ---
 name: caeher-ui
-description: Construye interfaces React con la librería de componentes @caeher/ui (design system Caeher sobre shadcn/ui, Radix y Tailwind v4). Úsala cuando el proyecto dependa de @caeher/ui o el usuario pida pantallas, formularios, tablas, componentes de portafolio o interfaces de chat/IA con Caeher UI.
+description: Construye interfaces React con la librería de componentes @caeher/ui (design system Caeher sobre shadcn/ui, Radix y Tailwind v4). Úsala cuando el proyecto dependa de @caeher/ui o el usuario pida pantallas, formularios, tablas, páginas de marketing (landing, precios, FAQ), interfaces de tienda (productos, carrito), componentes de portafolio o interfaces de chat/IA con Caeher UI.
 ---
 
 # Caeher UI (`@caeher/ui`)
@@ -94,6 +94,37 @@ import { AiConversation, AiMessage, AiPromptInput } from "@caeher/ui"
 ```
 
 Conecta tu propio SDK de modelos; `useStreamText` simula/anima texto en streaming.
+
+### Página de marketing
+
+Las secciones públicas se arman con `MarketingSection` (contenedor `@container` con `tone`: default | muted | brand | inverted) y piezas listas: `HeroSection`, `FeatureGrid`, `BentoGrid`, `PricingTiers`, `TestimonialGrid`, `FaqList`, `CtaPanel`, `MarketingFooter`.
+
+```tsx
+import { Button, FeatureGrid, HeroAnnouncement, HeroSection, MarketingHeading, MarketingSection, PricingTiers, ProductFrame } from "@caeher/ui"
+
+<HeroSection
+  announcement={<HeroAnnouncement href="#novedades" label="Nuevo">Revisiones con IA</HeroAnnouncement>}
+  title="Del boceto al lanzamiento"
+  description="Diseño, código y feedback en un solo espacio."
+  actions={<Button size="lg">Crear espacio</Button>}
+  media={<ProductFrame title="studio.caeher.dev">{/* captura */}</ProductFrame>}
+/>
+<MarketingSection tone="muted">
+  <MarketingHeading eyebrow="Precios" title="Un plan para cada etapa" align="center" />
+  <PricingTiers tiers={tiers} />
+</MarketingSection>
+```
+
+Usa `as="h1"` solo en el título principal (`HeroSection` ya lo hace). `PricingTiers` gestiona el ciclo mensual/anual si no le pasas `billing`.
+
+### Aplicación y comercio
+
+- Paneles de app: `ContentCard` (cabecera, cuerpo y pie), `StackedList` (filas con avatar/ícono, `meta`, `actions`, `href`), `FormSection` (ajustes en dos columnas), `ActionPanel` (`tone="danger"` para acciones destructivas), `GridList`.
+- Tienda: `ProductGrid` + `ProductCard` (`product: Product`), `CategoryTile`, `Price` (`compareAt` para rebajas), `RatingStars`, `QuantityStepper`, `CartLineItem` dentro de un `<ul>` y `OrderSummary` (calcula el total; `discount: true` resta). `formatMoney(amount, currency, locale)` formatea importes.
+
+### UI Blocks
+
+Antes de maquetar una pantalla completa, revisa los bloques en https://caeher.github.io/caeher-ui/blocks (marketing, aplicación, comercio y pantallas como login, dashboard, ajustes o chat). Copia su código y adáptalo.
 
 ### Tema
 

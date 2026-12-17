@@ -29,6 +29,30 @@ Son componibles como en shadcn: `Card` → `CardHeader`, `CardTitle`, `CardDescr
 
 `Logo`, `Wordmark`, `Eyebrow`, `SectionHeading`, `ProjectCard`, `PrincipleCard`, `SkillGroup`, `NavBar`, `CodeWindow`.
 
+## Marketing (páginas públicas)
+
+- Estructura: `MarketingSection` (`tone`: default | muted | brand | inverted; `width`: narrow | default | wide; `spacing`: compact | default | loose), `MarketingHeading` (`eyebrow`, `title`, `description`, `actions`, `align`, `as`, `size`).
+- Portada: `HeroSection` (`layout`: split | centered; `announcement`, `media`, `footnote`), `HeroAnnouncement`, `ProductFrame` (marco tipo ventana para capturas).
+- Prestaciones: `FeatureGrid` (`items: FeatureItem[]`, `columns`: 2 | 3 | 4, `variant`: plain | card | inline), `BentoGrid` + `BentoCard` (`span`: 2 | 3 | 4 | 6, `rows`: 1 | 2, `media`).
+- Secciones: `CtaPanel` (`tone`: brand | subtle), `MarketingStats` (`variant`: divided | cards), `TestimonialHighlight`, `TestimonialGrid`, `LogoCloud`, `NewsletterForm` (`onSubscribe`), `FaqList` (`variant`: accordion | columns), `TeamGrid` (`variant`: cards | compact), `PricingTiers` (`tiers: PricingTier[]`, `billing`, `onBillingChange`, `currency`, `locale`), `MarketingFooter` (`columns: FooterColumn[]`), `AnnouncementBar` (`onDismiss`).
+
+## Aplicación
+
+`ContentCard` (`title`, `description`, `actions`, `footer`, `flush`), `StackedList` (`items: StackedListItem[]`, `divided`), `FormSection` (`title`, `description`), `ActionPanel` (`action`, `tone`: default | danger), `GridList` (`items: GridListItem[]` con `mark`).
+
+## Comercio
+
+`Price` (`amount`, `compareAt`, `currency`, `locale`, `size`), `RatingStars` (`value`, `max`, `count`), `QuantityStepper` (`value`, `onChange`, `min`, `max`, `label`), `ProductCard` (`product: Product`, `action`, `aspect`), `ProductGrid` (`columns`: 3 | 4), `CategoryTile` (`href`, `image`), `CartLineItem` (`product`, `quantity`, `onQuantityChange`, `onRemove`), `OrderSummary` (`lines: SummaryLine[]`, `action`, `note`) y la función `formatMoney`.
+
+## UI Blocks
+
+Composiciones completas en `https://caeher.github.io/caeher-ui/blocks/<grupo>`:
+
+- `marketing`: hero con producto, hero centrado, prestaciones, mosaico bento, planes, cifras, opiniones, llamadas a la acción, dudas y boletín, equipo, pie y franja de anuncio.
+- `aplicacion`: listas apiladas, formulario por secciones, rejilla de proyectos.
+- `comercio`: rejilla de productos, categorías, carrito con resumen, vista rápida de producto.
+- `pantallas`: login, dashboard, ajustes, pricing, hero y chat IA.
+
 ## Institucional (trámites, paneles y expedientes)
 
 `Icon` + `IconProvider` (set base de 35 íconos de línea, ampliable; `useIconNames`, `ICON_NAMES`), `StatusBadge` (catálogo `STATUS_CATALOG`), `Stepper`, `ProgressRing`, `StatCard`, `StatGrid`, `Timeline`, `TimelineItem`, `DescriptionList`, `DescriptionItem`, `DocRow`, `DocList`, `PageHeader`, `LabeledDivider`. `Badge` acepta además `variant` `success | warning | info | brand` y `size="sm"`.
