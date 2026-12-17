@@ -6,3 +6,8 @@ globalThis.IntersectionObserver ??= IO as unknown as typeof IntersectionObserver
 window.matchMedia ??= ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof window.matchMedia
 Element.prototype.scrollIntoView ??= () => {}
 Element.prototype.hasPointerCapture ??= () => false
+
+// jsdom expone estas APIs, pero sus implementaciones solo emiten errores.
+window.scrollTo = () => {}
+// Sin motor de canvas, los efectos decorativos usan su alternativa sin contexto.
+HTMLCanvasElement.prototype.getContext = () => null
