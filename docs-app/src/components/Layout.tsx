@@ -45,7 +45,7 @@ export function Layout() {
 
   return (
     // `SidebarProvider` da el contexto al `Sidebar` de la librería; anulamos su layout flex de app.
-    <SidebarProvider defaultOpen className="block min-h-svh" onClick={onClick}>
+    <SidebarProvider defaultOpen className="block min-h-svh overflow-x-clip" onClick={onClick}>
       <a
         href="#contenido"
         className="sr-only z-50 rounded-md bg-background px-3 py-2 text-sm focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:ring-2 focus:ring-ring"

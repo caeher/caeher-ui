@@ -10,7 +10,7 @@ import {
   SidebarMenuItem,
 } from "../../../src"
 import { cn } from "../../../src/lib/utils"
-import { NAV_GROUPS } from "../lib/registry"
+import { isBlocksPath, navGroupsFor } from "../lib/registry"
 import { StatusBadge } from "./StatusBadge"
 
 type DocsNavProps = {
@@ -29,8 +29,8 @@ export function DocsNav({ className, onNavigate }: DocsNavProps) {
   return (
     <Sidebar collapsible="none" className={cn("h-auto w-full bg-transparent", className)}>
       <SidebarContent className="gap-1 overflow-visible">
-        <nav aria-label="Documentación">
-          {NAV_GROUPS.map((group) => (
+        <nav aria-label={isBlocksPath(pathname) ? "UI Blocks" : "Documentación"}>
+          {navGroupsFor(pathname).map((group) => (
             <SidebarGroup key={group.title} className="px-0 py-1.5">
               <SidebarGroupLabel className="font-mono text-[10px] uppercase tracking-[0.7px] text-text-dim">
                 {group.title}

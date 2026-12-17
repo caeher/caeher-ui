@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, CircleAlert, Pencil } from "lucide-react"
 import { Link, useLocation } from "react-router"
-import { SEARCH_INDEX, type SearchResult } from "../lib/registry"
+import { navGroupsFor, type SearchResult } from "../lib/registry"
 import { editUrl, newIssueUrl } from "../lib/site-links"
 
 type PageFooterProps = {
@@ -39,9 +39,11 @@ function PagerCard({ page, direction }: { page: SearchResult; direction: "prev" 
 /** Pie de página: editar en GitHub, reportar un issue y tarjetas anterior/siguiente. */
 export function PageFooter({ title, sourcePath }: PageFooterProps) {
   const { pathname } = useLocation()
-  const index = SEARCH_INDEX.findIndex((p) => p.path === pathname)
-  const prev = index > 0 ? SEARCH_INDEX[index - 1] : undefined
-  const next = index >= 0 ? SEARCH_INDEX[index + 1] : undefined
+  // Anterior/siguiente sin cruzar entre documentación y UI Blocks.
+  const pages = navGroupsFor(pathname).flatMap((g) => g.items)
+  const index = pages.findIndex((p) => p.path === pathname)
+  const prev = index > 0 ? pages[index - 1] : undefined
+  const next = index >= 0 ? pages[index + 1] : undefined
 
   return (
     <footer className="grid gap-6 pt-8">

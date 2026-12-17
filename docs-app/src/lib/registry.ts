@@ -1,3 +1,6 @@
+// @ts-expect-error El cargador nativo de configuración de Vite exige la extensión.
+import { BLOCK_GROUPS, blockGroupPath } from "./blocks.ts"
+
 /**
  * Registro central de páginas de la documentación.
  * Alimenta el sidebar, el buscador, el índice de componentes y las rutas.
@@ -260,12 +263,12 @@ export function componentPath(slug: string) {
   return `/components/${slug}`
 }
 
-export type SearchResult = RegistryEntry & { path: string; kind: "doc" | "component" }
+export type SearchResult = RegistryEntry & { path: string; kind: "doc" | "component" | "block" }
 
 export type NavGroup = { title: string; items: SearchResult[] }
 
-/** Grupos del sidebar, en orden: primeros pasos y luego cada categoría de componentes. */
-export const NAV_GROUPS: NavGroup[] = [
+/** Grupos del sidebar de la documentación: primeros pasos y cada categoría de componentes. */
+export const DOCS_NAV_GROUPS: NavGroup[] = [
   {
     title: "Primeros pasos",
     items: DOC_PAGES.map((p) => ({ ...p, path: docPath(p.slug), kind: "doc" as const })),
@@ -279,6 +282,34 @@ export const NAV_GROUPS: NavGroup[] = [
     })),
   })),
 ].filter((g) => g.items.length > 0)
+
+/** Grupos del sidebar de los UI Blocks, separados de la documentación de componentes. */
+export const BLOCKS_NAV_GROUPS: NavGroup[] = [
+  {
+    title: "UI Blocks",
+    items: [
+      { slug: "blocks", title: "Todos los bloques", description: "Índice de bloques por grupo.", category: "Bloques", path: "/blocks", kind: "block" as const },
+      ...BLOCK_GROUPS.map((group: { slug: string; title: string; description: string }) => ({
+        ...group,
+        category: "Bloques",
+        path: blockGroupPath(group.slug),
+        kind: "block" as const,
+      })),
+    ],
+  },
+]
+
+/** Todos los grupos (buscador). */
+export const NAV_GROUPS: NavGroup[] = [...DOCS_NAV_GROUPS, ...BLOCKS_NAV_GROUPS]
+
+export function isBlocksPath(pathname: string) {
+  return pathname === "/blocks" || pathname.startsWith("/blocks/")
+}
+
+/** Grupos del sidebar según la sección en la que está la ruta. */
+export function navGroupsFor(pathname: string): NavGroup[] {
+  return isBlocksPath(pathname) ? BLOCKS_NAV_GROUPS : DOCS_NAV_GROUPS
+}
 
 /** Todas las páginas en el orden de lectura del sidebar (alimenta anterior/siguiente). */
 export const SEARCH_INDEX: SearchResult[] = NAV_GROUPS.flatMap((g) => g.items)
