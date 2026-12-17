@@ -8,7 +8,7 @@ import { getPageMetadata } from "../docs-app/src/lib/metadata"
 const darkTheme = readFileSync("src/styles/theme.css", "utf8")
 const docsTheme = readFileSync("docs-app/src/index.css", "utf8")
 const auditedRoutes = [
-  { path: "/", heading: "Componentes React listos para producción." },
+  { path: "/", heading: "Componentes con oficio, listos para producción." },
   { path: "/docs/introduction", heading: "Introducción" },
   { path: "/components", heading: "Componentes" },
   { path: "/components/button", heading: "Button" },
