@@ -80,6 +80,16 @@ export * from "./components/caeher/tip"
 export * from "./components/caeher/typeset"
 export * from "./components/caeher/file-upload"
 
+// Marketing: secciones para páginas públicas
+export * from "./components/marketing/section"
+export * from "./components/marketing/hero"
+export * from "./components/marketing/features"
+export * from "./components/marketing/sections"
+
+// Interfaz de aplicación y comercio
+export * from "./components/application"
+export * from "./components/ecommerce"
+
 // Campos de formulario reutilizables (label + control + hint + error)
 export * from "./components/fields"
 
