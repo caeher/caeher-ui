@@ -13,6 +13,7 @@ const auditedRoutes = [
   { path: "/components", heading: "Componentes" },
   { path: "/components/button", heading: "Button" },
   { path: "/blocks", heading: "Bloques" },
+  { path: "/blocks/comercio", heading: "Comercio" },
 ] as const
 const auditCases = (["dark", "light"] as const).flatMap((themeClass) =>
   auditedRoutes.map((route) => ({ ...route, themeClass }))
@@ -94,6 +95,7 @@ describe("accesibilidad y metadatos de documentación", () => {
       import("../docs-app/src/pages/ComponentPage"),
       import("../docs-app/src/pages/ComponentsIndexPage"),
       import("../docs-app/src/pages/BlocksPage"),
+      import("../docs-app/src/pages/BlockGroupPage"),
     ])
     document.documentElement.classList.add(themeClass)
     window.history.replaceState({}, "", path)

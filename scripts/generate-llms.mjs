@@ -110,11 +110,12 @@ async function main() {
   })
 
   try {
-    const [{ DOC_PAGES, COMPONENT_PAGES, COMPONENT_CATEGORIES }, { DOC_CONTENT }, { loadComponentDoc }, { htmlToMarkdown }] = await Promise.all([
+    const [{ DOC_PAGES, COMPONENT_PAGES, COMPONENT_CATEGORIES }, { DOC_CONTENT }, { loadComponentDoc }, { htmlToMarkdown }, { BLOCK_GROUPS, blockGroupPath, blocksOf }] = await Promise.all([
       server.ssrLoadModule("/src/lib/registry.ts"),
       server.ssrLoadModule("/src/content/docs.tsx"),
       server.ssrLoadModule("/src/content/components/load.ts"),
       server.ssrLoadModule("/src/lib/html-to-markdown.ts"),
+      server.ssrLoadModule("/src/lib/blocks.ts"),
     ])
 
     const docSections = []
@@ -150,18 +151,17 @@ async function main() {
       }
     }
 
-    const blockDetails = [
-      ["Login", "login", "Formulario de inicio de sesión adaptable."],
-      ["Dashboard", "dashboard", "Panel de control con navegación, métricas y actividad."],
-      ["Ajustes", "settings", "Pantalla de preferencias y configuración de cuenta."],
-      ["Pricing", "pricing", "Planes de precios con comparación de prestaciones."],
-      ["Hero", "hero", "Sección de presentación para una página de producto."],
-      ["Chat IA", "chat", "Interfaz de conversación con un asistente de IA."],
-    ]
+    const blockIndex = []
     const blockSections = []
-    for (const [title, slug, description] of blockDetails) {
-      const source = await readFile(resolve(root, `docs-app/src/content/blocks/${slug}.tsx`), "utf8")
-      blockSections.push([`### ${title}`, description, "", fencedCode(source, "tsx")].join("\n"))
+    for (const group of BLOCK_GROUPS) {
+      const url = absolutePage(base, blockGroupPath(group.slug))
+      const blocks = blocksOf(group.slug)
+      blockIndex.push(`- [${group.title}](${url}): ${blocks.map((block) => block.title).join(", ")}.`)
+      blockSections.push([`### ${group.title}`, `URL: ${url}`, "", group.description].join("\n"))
+      for (const block of blocks) {
+        const source = await readFile(resolve(root, `docs-app/src/content/blocks/${block.slug}.tsx`), "utf8")
+        blockSections.push([`#### ${block.title}`, block.description, "", fencedCode(source, "tsx")].join("\n"))
+      }
     }
 
     const llms = [
@@ -181,6 +181,7 @@ async function main() {
       "",
       "## Bloques",
       `- [Composiciones de interfaz](${absolutePage(base, "/blocks")})`,
+      ...blockIndex,
       "",
       "## Documentación completa",
       `- [llms-full.txt](${absolutePage(base, "/llms-full.txt")})`,

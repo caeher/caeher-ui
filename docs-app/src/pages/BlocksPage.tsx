@@ -1,49 +1,46 @@
-import loginCode from "../content/blocks/login.tsx?raw"
-import dashboardCode from "../content/blocks/dashboard.tsx?raw"
-import settingsCode from "../content/blocks/settings.tsx?raw"
-import pricingCode from "../content/blocks/pricing.tsx?raw"
-import heroCode from "../content/blocks/hero.tsx?raw"
-import chatCode from "../content/blocks/chat.tsx?raw"
-import LoginBlock from "../content/blocks/login"
-import DashboardBlock from "../content/blocks/dashboard"
-import SettingsBlock from "../content/blocks/settings"
-import PricingBlock from "../content/blocks/pricing"
-import HeroBlock from "../content/blocks/hero"
-import ChatBlock from "../content/blocks/chat"
-import { ComponentPreview } from "../components/ComponentPreview"
+import * as React from "react"
+import { Link } from "react-router"
 import { DocSection } from "../components/DocSection"
+import { LazyThumbnail } from "../components/LazyThumbnail"
 import { PageFooter } from "../components/PageFooter"
 import { PageHeader } from "../components/PageHeader"
-import { BlockPreview } from "../components/BlockPreview"
+import { BLOCK_GROUPS, BLOCKS, blockGroupPath, blocksOf } from "../lib/blocks"
+import { sectionId } from "../lib/sections"
 
-const BLOCKS = [
-  { title: "Login", Component: LoginBlock, code: loginCode },
-  { title: "Dashboard", Component: DashboardBlock, code: dashboardCode },
-  { title: "Ajustes", Component: SettingsBlock, code: settingsCode },
-  { title: "Pricing", Component: PricingBlock, code: pricingCode },
-  { title: "Hero", Component: HeroBlock, code: heroCode },
-  { title: "Chat IA", Component: ChatBlock, code: chatCode },
-]
+const modules = import.meta.glob<{ default: React.ComponentType }>("../content/blocks/*.tsx")
 
+/** Índice de bloques. Cada tarjeta conserva el ancla que tenía el bloque en la página única. */
 export function BlocksPage() {
   return (
     <article>
       <PageHeader
         eyebrow="Catálogo"
         title="Bloques"
-        description="Composiciones completas listas para adaptar: inicio de sesión, paneles, ajustes, precios, páginas de presentación y chat con IA."
+        description={`${BLOCKS.length} composiciones completas para copiar y adaptar, ordenadas en ${BLOCK_GROUPS.length} grupos.`}
         status="beta"
       />
-      {BLOCKS.map(({ title, Component, code }) => (
-        <DocSection key={title} title={title}>
-          <ComponentPreview code={code} align="start" background="plain" minHeight={440} resettable={false}>
-            <BlockPreview title={title}>
-              <Component />
-            </BlockPreview>
-          </ComponentPreview>
+      {BLOCK_GROUPS.map((group) => (
+        <DocSection key={group.slug} id={`grupo-${group.slug}`} title={group.title}>
+          <p className="max-w-2xl text-sm text-muted-foreground">{group.description}</p>
+          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {blocksOf(group.slug).map((block) => (
+              <li key={block.slug} id={sectionId(block.title)} className="scroll-mt-24">
+                <Link
+                  to={`${blockGroupPath(group.slug)}#${sectionId(block.title)}`}
+                  className="group/block grid h-full content-start gap-3 rounded-lg border border-border-card p-3 no-underline transition-colors duration-200 hover:border-input hover:bg-muted/40"
+                >
+                  <LazyThumbnail load={modules[`../content/blocks/${block.slug}.tsx`]} className="h-40 place-items-start" contentClassName="w-[286%] shrink-0 origin-top-left scale-[0.35]" />
+                  <span className="grid gap-1 px-1 pb-1">
+                    <span className="text-sm text-foreground">{block.title}</span>
+                    <span className="text-xs leading-relaxed text-muted-foreground">{block.description}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </DocSection>
       ))}
-      <PageFooter title="Bloques" sourcePath="docs-app/src/pages/BlocksPage.tsx" />
+      <PageFooter title="Bloques" sourcePath="docs-app/src/lib/blocks.ts" />
     </article>
   )
 }

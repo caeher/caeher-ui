@@ -1,4 +1,5 @@
 import changelog from "../../../CHANGELOG.md?raw"
+import { BLOCK_GROUPS, BLOCKS, blockGroupPath } from "./blocks"
 import { COMPONENT_PAGES, DOC_PAGES, componentPath, docPath, type PageStatus } from "./registry"
 import { sectionId } from "./sections"
 import type { ComponentDoc } from "../content/components/types"
@@ -31,8 +32,6 @@ const DOC_HEADINGS: Record<string, string[]> = {
   typography: ["Escala", "Familias tipográficas"],
   changelog: [],
 }
-
-const BLOCK_HEADINGS = ["Login", "Dashboard", "Ajustes", "Pricing", "Hero", "Chat IA"]
 
 function uniqueMarkdownHeadings(source: string) {
   const usedIds = new Map<string, number>()
@@ -83,12 +82,21 @@ function createPageItems(): CommandSearchItem[] {
       id: "page:/blocks",
       path: "/blocks",
       title: "Bloques",
-      description: "Composiciones listas para copiar: acceso, paneles, ajustes, precios, páginas de presentación y chat de IA.",
+      description: "Composiciones listas para copiar, ordenadas por grupo: marketing, aplicación, comercio y pantallas completas.",
       category: "Catálogo",
       status: "beta",
       group: "Bloques",
       kind: "page",
     },
+    ...BLOCK_GROUPS.map((group) => ({
+      id: `page:${blockGroupPath(group.slug)}`,
+      path: blockGroupPath(group.slug),
+      title: group.title,
+      description: group.description,
+      category: "Bloques",
+      group: "Bloques" as const,
+      kind: "page" as const,
+    })),
   ]
 }
 
@@ -128,18 +136,18 @@ function createHeadingItems(pages: CommandSearchItem[]): CommandSearchItem[] {
     })))
   }
 
-  const blocks = pageByPath.get("/blocks")!
-  items.push(...BLOCK_HEADINGS.map((title) => {
-    const id = sectionId(title)
+  items.push(...BLOCKS.map((block) => {
+    const entry = pageByPath.get(blockGroupPath(block.group))!
+    const path = `${entry.path}#${sectionId(block.title)}`
     return {
-      id: `heading:/blocks#${id}`,
-      path: `/blocks#${id}`,
-      title,
-      description: blocks.title,
-      category: blocks.category,
-      group: blocks.group,
+      id: `heading:${path}`,
+      path,
+      title: block.title,
+      description: block.description,
+      category: entry.category,
+      group: entry.group,
       kind: "heading" as const,
-      pageTitle: blocks.title,
+      pageTitle: entry.title,
     }
   }))
 
