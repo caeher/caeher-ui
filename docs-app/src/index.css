@@ -42,6 +42,11 @@ html.light {
   --tag-foreground: #4a4a43;
 }
 
+/* La pestaña activa de `Tabs` usa un texto claro fijo: en la variante `line` no se leería sobre fondo claro. */
+html.light [data-variant="line"] > [data-slot="tabs-trigger"][data-state="active"] {
+  color: var(--foreground);
+}
+
 /* Resaltado con Shiki (`lib/shiki.ts`): cada token trae sus colores para ambos temas. */
 .shiki-token {
   color: var(--shiki-dark);
