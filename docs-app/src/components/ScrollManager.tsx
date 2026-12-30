@@ -3,8 +3,11 @@ import { useLocation } from "react-router"
 
 /**
  * Al cambiar de ruta vuelve al inicio; si la URL trae `#ancla`, desplaza hasta
- * ese elemento (reintentando unos frames por si la página aún se está montando).
+ * ese elemento (reintentando un momento por si la página aún se está descargando).
  */
+/** Tiempo máximo (ms) para que aparezca el ancla: las páginas se cargan bajo demanda. */
+const ANCHOR_TIMEOUT = 3000
+
 export function ScrollManager() {
   const { pathname, hash } = useLocation()
 
@@ -15,12 +18,12 @@ export function ScrollManager() {
     }
     const id = decodeURIComponent(hash.slice(1))
     let frame = 0
-    let tries = 0
+    const deadline = performance.now() + ANCHOR_TIMEOUT
     const tryScroll = () => {
       const el = document.getElementById(id)
       if (el) {
         el.scrollIntoView({ block: "start" })
-      } else if (tries++ < 10) {
+      } else if (performance.now() < deadline) {
         frame = requestAnimationFrame(tryScroll)
       }
     }
