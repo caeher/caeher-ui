@@ -56,17 +56,21 @@ function ComponentThumbnail({ page }: { page: ComponentEntry }) {
 
 export function ComponentCard({ page }: { page: ComponentEntry }) {
   return (
-    <Link
-      to={componentPath(page.slug)}
-      className="grid content-start gap-3 rounded-lg border border-border-card p-3 no-underline transition-colors hover:bg-muted/40"
-    >
+    // El enlace cubre la tarjeta sin envolverla: las demos pueden contener sus propios `<a>`.
+    <div className="relative grid content-start gap-3 rounded-lg border border-border-card p-3 transition-colors focus-within:bg-muted/40 hover:bg-muted/40">
       <ComponentThumbnail page={page} />
-      <span className="grid gap-1 px-1 pb-1">
-        <span className="flex items-center gap-2 text-sm text-foreground">
-          {page.title} <StatusBadge status={page.status} />
-        </span>
-        <span className="text-xs leading-relaxed text-muted-foreground">{page.description}</span>
-      </span>
-    </Link>
+      <div className="grid gap-1 px-1 pb-1">
+        <div className="flex items-center gap-2 text-sm">
+          <Link
+            to={componentPath(page.slug)}
+            className="rounded-sm text-foreground no-underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+          >
+            {page.title}
+          </Link>
+          <StatusBadge status={page.status} />
+        </div>
+        <p className="text-xs leading-relaxed text-muted-foreground">{page.description}</p>
+      </div>
+    </div>
   )
 }

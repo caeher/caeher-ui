@@ -21,9 +21,10 @@ describe("catálogo de componentes", () => {
     expect(screen.getByRole("button", { name: "Copiar página como Markdown" })).toBeTruthy()
     expect(container.querySelector('[data-component-thumbnail="button"]')).toBeTruthy()
     expect(screen.getAllByText("Nuevo").length).toBeGreaterThan(0)
+    expect(screen.getByRole("link", { name: "Button" })).toBeTruthy()
     fireEvent.change(category, { target: { value: "IA" } })
     expect(screen.getByRole("link", { name: /AiPromptInput/ })).toBeTruthy()
-    expect(screen.queryByRole("link", { name: /^Button / })).toBeNull()
+    expect(screen.queryByRole("link", { name: "Button" })).toBeNull()
 
     fireEvent.change(search, { target: { value: "sugerencias" } })
     expect(screen.getByRole("link", { name: /AiSuggestions/ })).toBeTruthy()
