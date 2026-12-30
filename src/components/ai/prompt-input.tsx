@@ -192,7 +192,7 @@ function AiContext({ used, max, breakdown = [], inline = false, className }: AiC
   const detail = (
     <div className="flex flex-col gap-2">
       <div className={row}><b className="text-lg font-semibold text-foreground">{pct} %</b><span>{fmtK(used)} / {fmtK(max)} tokens</span></div>
-      <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 overflow-hidden rounded-full bg-secondary">
+      <div role="progressbar" aria-label="Contexto usado" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 overflow-hidden rounded-full bg-secondary">
         <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${pct}%`, background: warn ? "var(--ring)" : "var(--foreground)" }} />
       </div>
       {breakdown.map((b, i) => (
