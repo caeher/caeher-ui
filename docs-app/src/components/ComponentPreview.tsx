@@ -23,7 +23,8 @@ export type ComponentPreviewProps = {
 }
 
 const ALIGN: Record<PreviewAlign, { frame: string; content: string }> = {
-  center: { frame: "justify-center", content: "[&>*]:mx-auto" },
+  // Un botón suelto es `inline-flex` y los márgenes automáticos no lo centran.
+  center: { frame: "justify-center", content: "[&>*]:mx-auto [&>button:only-child]:flex" },
   start: { frame: "justify-start", content: "" },
   end: { frame: "justify-end", content: "[&>*]:ml-auto" },
 }

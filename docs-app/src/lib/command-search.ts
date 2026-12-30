@@ -44,12 +44,15 @@ function uniqueMarkdownHeadings(source: string) {
   })
 }
 
+/** Mismo orden que `pages/ComponentPage.tsx`: el primer ejemplo es la vista previa. */
 function componentHeadings(doc: ComponentDoc) {
+  const [preview, ...examples] = doc.examples.map((example) => ({ title: example.title, id: `ejemplo-${sectionId(example.title)}` }))
   return [
-    { title: "Anatomía", id: sectionId("Anatomía") },
+    { title: "Vista previa", id: sectionId("Vista previa") },
+    preview,
     { title: "Instalación", id: sectionId("Instalación") },
-    { title: "Ejemplos", id: sectionId("Ejemplos") },
-    ...doc.examples.map((example) => ({ title: example.title, id: `ejemplo-${sectionId(example.title)}` })),
+    { title: "Anatomía", id: sectionId("Anatomía") },
+    ...(examples.length ? [{ title: "Ejemplos", id: sectionId("Ejemplos") }, ...examples] : []),
     ...(doc.notes?.length ? [{ title: "Notas", id: sectionId("Notas") }] : []),
     { title: "API Reference", id: sectionId("API Reference") },
     ...doc.api.map((api) => ({ title: api.name, id: `api-${sectionId(api.name)}` })),
