@@ -40,6 +40,24 @@ html.light {
   --text-dim: #6e6e63;
   --tag: #ecebe4;
   --tag-foreground: #4a4a43;
+
+  --surface-editor: #f3f1ea;
+  --border-strong: #c2c0b4;
+  --subtle-foreground: #6e6e63;
+  --brand-foreground: #7d5a2c;
+  --brand-subtle: #f6efe2;
+  --brand-muted: #e6d7bd;
+  --success: #1d6f49;
+  --success-subtle: #e2f2e9;
+  --warning: #805300;
+  --warning-subtle: #fbf0d3;
+  --info: #2c5a96;
+  --info-subtle: #e6eef8;
+}
+
+/* `CodeWindow` colorea su código para fondo oscuro: conserva su superficie en ambos temas. */
+html.light [data-slot="code-window"] {
+  --surface-editor: #1d1d1a;
 }
 
 /* La pestaña activa de `Tabs` usa un texto claro fijo: en la variante `line` no se leería sobre fondo claro. */

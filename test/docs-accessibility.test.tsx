@@ -81,6 +81,10 @@ describe("accesibilidad y metadatos de documentación", () => {
       ["text-dim", "background"],
       ["tag-foreground", "tag"],
       ["primary-foreground", "primary"],
+      ["brand-foreground", "brand-subtle"],
+      ["success", "success-subtle"],
+      ["warning", "warning-subtle"],
+      ["info", "info-subtle"],
     ] as const
 
     for (const [foreground, background] of pairs) {
