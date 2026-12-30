@@ -1,11 +1,17 @@
 import * as React from "react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react"
-import { MemoryRouter, Route, Routes } from "react-router"
-import { BLOCK_GROUPS, BLOCKS } from "../docs-app/src/lib/blocks"
+import { MemoryRouter, Route, Routes, useLocation } from "react-router"
+import { BLOCK_GROUPS, blockFile, BLOCKS, retiredGroupTarget } from "../docs-app/src/lib/blocks"
 import { BlockGroupPage } from "../docs-app/src/pages/BlockGroupPage"
 import { BlocksPage } from "../docs-app/src/pages/BlocksPage"
+import { sectionId } from "../docs-app/src/lib/sections"
 import { ComponentsIndexPage } from "../docs-app/src/pages/ComponentsIndexPage"
+
+function Location() {
+  const { pathname, hash } = useLocation()
+  return <output data-testid="location">{pathname + hash}</output>
+}
 
 afterEach(() => {
   cleanup()
@@ -56,25 +62,25 @@ describe("bloques adaptables", () => {
     render(<MemoryRouter><BlocksPage /></MemoryRouter>)
     expect(screen.getByRole("button", { name: "Copiar página como Markdown" })).toBeTruthy()
     for (const group of BLOCK_GROUPS) expect(screen.getByRole("heading", { name: group.title, level: 2 })).toBeTruthy()
-    expect(document.getElementById("chat-ia")?.querySelector("a")?.getAttribute("href")).toBe("/blocks/pantallas#chat-ia")
+    expect(document.getElementById("chat-ia")?.querySelector("a")?.getAttribute("href")).toBe("/blocks/ia#chat-ia")
     expect(document.getElementById("hero-con-producto")?.querySelector("a")?.getAttribute("href")).toBe("/blocks/marketing#hero-con-producto")
   })
 
   it("registra un archivo por bloque, sin títulos repetidos", () => {
-    const files = Object.keys(import.meta.glob("../docs-app/src/content/blocks/*.tsx")).map((path) => path.split("/").pop()!.replace(/\.tsx$/, ""))
-    expect(BLOCKS.map((block) => block.slug).sort()).toEqual(files.sort())
+    const files = Object.keys(import.meta.glob("../docs-app/src/content/blocks/**/*.tsx")).map((path) => path.split("/content/blocks/")[1])
+    expect(BLOCKS.map(blockFile).sort()).toEqual(files.sort())
     expect(new Set(BLOCKS.map((block) => block.title)).size).toBe(BLOCKS.length)
     for (const block of BLOCKS) expect(BLOCK_GROUPS.some((group) => group.slug === block.group), block.slug).toBe(true)
   })
 
   it("la página de un grupo muestra sus bloques con control de viewport", async () => {
     render(
-      <MemoryRouter initialEntries={["/blocks/pantallas"]}>
+      <MemoryRouter initialEntries={["/blocks/autenticacion"]}>
         <Routes><Route path="/blocks/:group" element={<React.Suspense><BlockGroupPage /></React.Suspense>} /></Routes>
       </MemoryRouter>
     )
     expect(await screen.findByRole("heading", { name: "Login", level: 2 }, { timeout: 50000 })).toBeTruthy()
-    for (const title of ["Login", "Dashboard", "Ajustes", "Pricing", "Hero", "Chat IA"]) {
+    for (const title of ["Login", "Registro", "Verificación con código", "Recuperar contraseña"]) {
       expect(screen.getByRole("group", { name: `Tamaño de vista para ${title}` })).toBeTruthy()
     }
     const group = screen.getByRole("group", { name: "Tamaño de vista para Login" })
@@ -85,7 +91,7 @@ describe("bloques adaptables", () => {
     expect(document.querySelector('[data-viewport="mobile"]')?.getAttribute("style")).toContain("width: 390px")
   }, 60000)
 
-  it("renderiza los bloques de marketing, aplicación y comercio", async () => {
+  it("renderiza los bloques de comercio", async () => {
     render(
       <MemoryRouter initialEntries={["/blocks/comercio"]}>
         <Routes><Route path="/blocks/:group" element={<React.Suspense><BlockGroupPage /></React.Suspense>} /></Routes>
@@ -93,6 +99,19 @@ describe("bloques adaptables", () => {
     )
     expect(await screen.findByRole("heading", { name: "Carrito con resumen", level: 2 }, { timeout: 50000 })).toBeTruthy()
     expect(screen.getAllByRole("article").length).toBeGreaterThan(0)
-    expect(screen.getByRole("region", { name: "Resumen del pedido" })).toBeTruthy()
+    expect(screen.getAllByRole("region", { name: "Resumen del pedido" }).length).toBe(2)
   }, 60000)
+
+  it("lleva los enlaces del antiguo grupo «Pantallas» a su sitio actual", () => {
+    const current = new Set(BLOCKS.map((block) => `/blocks/${block.group}#${sectionId(block.title)}`))
+    for (const hash of ["#login", "#dashboard", "#ajustes", "#pricing", "#hero", "#chat-ia"]) expect(current, hash).toContain(retiredGroupTarget(hash))
+    expect(retiredGroupTarget("")).toBe("/blocks")
+    render(
+      <MemoryRouter initialEntries={["/blocks/pantallas#pricing"]}>
+        <Location />
+        <Routes><Route path="/blocks/:group" element={<BlockGroupPage />} /></Routes>
+      </MemoryRouter>
+    )
+    expect(screen.getByTestId("location").textContent).toBe("/blocks/marketing#comparativa-de-planes")
+  })
 })

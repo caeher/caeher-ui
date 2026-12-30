@@ -85,7 +85,7 @@ function createPageItems(): CommandSearchItem[] {
       id: "page:/blocks",
       path: "/blocks",
       title: "Bloques",
-      description: "Composiciones listas para copiar, ordenadas por grupo: marketing, aplicación, comercio y pantallas completas.",
+      description: "Composiciones listas para copiar, ordenadas por grupo: marketing, autenticación, paneles, aplicación, comercio e IA.",
       category: "Catálogo",
       status: "beta",
       group: "Bloques",

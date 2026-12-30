@@ -448,7 +448,7 @@ function BlocksTeaser() {
         <MarketingHeading
           eyebrow="UI Blocks"
           title={<span id="blocks-title">{BLOCKS.length} bloques para no empezar de cero</span>}
-          description="Páginas de marketing, piezas de aplicación, tienda y pantallas completas. Copia el código y adáptalo."
+          description="Marketing, autenticación, paneles, aplicación, comercio e IA. Copia el código y adáptalo."
         />
         <Button asChild variant="outline">
           <Link to="/blocks">

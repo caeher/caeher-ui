@@ -23,7 +23,7 @@ export const PUBLIC_PAGE_METADATA: PageMetadata[] = [
   {
     path: "/blocks",
     title: "Bloques | Caeher UI",
-    description: "Composiciones React completas para adaptar: marketing, interfaz de aplicación, comercio, paneles, ajustes y chat con IA.",
+    description: "Composiciones React completas para adaptar: marketing, autenticación, paneles, interfaz de aplicación, comercio y asistentes de IA.",
   },
   ...BLOCK_GROUPS.map((group: { slug: string; title: string; description: string }) => ({
     path: blockGroupPath(group.slug),

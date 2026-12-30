@@ -59,10 +59,10 @@ describe("búsqueda de la documentación", () => {
       expect.objectContaining({ path: "/blocks", group: "Bloques" })
     )
     expect(searchCommandItems("chat ia")).toContainEqual(
-      expect.objectContaining({ path: "/blocks/pantallas#chat-ia", pageTitle: "Pantallas", group: "Bloques" })
+      expect.objectContaining({ path: "/blocks/ia#chat-ia", pageTitle: "IA", group: "Bloques" })
     )
-    expect(searchCommandItems("pricing")).toContainEqual(
-      expect.objectContaining({ path: "/blocks/pantallas#pricing", title: "Pricing" })
+    expect(searchCommandItems("comparativa")).toContainEqual(
+      expect.objectContaining({ path: "/blocks/marketing#comparativa-de-planes", title: "Comparativa de planes" })
     )
     expect(searchCommandItems("carrito")).toContainEqual(
       expect.objectContaining({ path: "/blocks/comercio#carrito-con-resumen", pageTitle: "Comercio", group: "Bloques" })

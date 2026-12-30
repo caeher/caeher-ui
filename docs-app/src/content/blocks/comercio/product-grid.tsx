@@ -13,11 +13,13 @@ const products: Product[] = [
 
 export default function ShopProductGridBlock() {
   return (
-    <div className="@container grid gap-8 rounded-xl border border-border-card bg-background p-5 @2xl:p-8">
-      <MarketingHeading eyebrow="Tienda" title="Lo más pedido este mes" />
-      <ProductGrid columns={3}>
-        {products.map((product) => <ProductCard key={product.id} product={product} action={<Button variant="outline" size="sm" className="w-full">Añadir al carrito<span className="sr-only">: {product.name}</span></Button>} />)}
-      </ProductGrid>
+    <div className="@container rounded-xl border border-border-card bg-background">
+      <div className="grid gap-8 p-5 @2xl:p-8">
+        <MarketingHeading eyebrow="Tienda" title="Lo más pedido este mes" />
+        <ProductGrid columns={3}>
+          {products.map((product) => <ProductCard key={product.id} product={product} action={<Button variant="outline" size="sm" className="w-full">Añadir al carrito<span className="sr-only">: {product.name}</span></Button>} />)}
+        </ProductGrid>
+      </div>
     </div>
   )
 }

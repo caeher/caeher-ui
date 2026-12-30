@@ -43,6 +43,8 @@ export function Layout() {
   useSearchShortcut(setSearchOpen)
 
   const isDocs = sectionFor(pathname) !== undefined
+  // Los bloques necesitan ancho para mostrar su versión de escritorio: su página trae el índice en línea.
+  const hasToc = isDocs && !pathname.startsWith("/blocks/")
   const closeMenu = React.useCallback(() => setMenuOpen(false), [])
 
   return (
@@ -68,7 +70,7 @@ export function Layout() {
         <main id="contenido" tabIndex={-1} className="min-w-0 flex-1 pb-20 outline-none">
           <Outlet />
         </main>
-        {isDocs && (
+        {hasToc && (
           <aside className={`sticky hidden w-52 shrink-0 xl:block ${HEADER_OFFSET}`}>
             <ScrollArea className="h-full">
               <TableOfContents className="py-10 pr-2" />

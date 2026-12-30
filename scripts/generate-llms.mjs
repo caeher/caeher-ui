@@ -110,7 +110,7 @@ async function main() {
   })
 
   try {
-    const [{ DOC_PAGES, COMPONENT_PAGES, COMPONENT_CATEGORIES }, { DOC_CONTENT }, { loadComponentDoc }, { htmlToMarkdown }, { BLOCK_GROUPS, blockGroupPath, blocksOf }] = await Promise.all([
+    const [{ DOC_PAGES, COMPONENT_PAGES, COMPONENT_CATEGORIES }, { DOC_CONTENT }, { loadComponentDoc }, { htmlToMarkdown }, { BLOCK_GROUPS, blockFile, blockGroupPath, blocksOf }] = await Promise.all([
       server.ssrLoadModule("/src/lib/registry.ts"),
       server.ssrLoadModule("/src/content/docs.tsx"),
       server.ssrLoadModule("/src/content/components/load.ts"),
@@ -159,7 +159,7 @@ async function main() {
       blockIndex.push(`- [${group.title}](${url}): ${blocks.map((block) => block.title).join(", ")}.`)
       blockSections.push([`### ${group.title}`, `URL: ${url}`, "", group.description].join("\n"))
       for (const block of blocks) {
-        const source = await readFile(resolve(root, `docs-app/src/content/blocks/${block.slug}.tsx`), "utf8")
+        const source = await readFile(resolve(root, `docs-app/src/content/blocks/${blockFile(block)}`), "utf8")
         blockSections.push([`#### ${block.title}`, block.description, "", fencedCode(source, "tsx")].join("\n"))
       }
     }

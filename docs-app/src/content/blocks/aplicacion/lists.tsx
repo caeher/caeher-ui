@@ -15,13 +15,15 @@ const files = [
 
 export default function AppUiListsBlock() {
   return (
-    <div className="@container grid gap-4 @4xl:grid-cols-2">
-      <ContentCard title="Miembros" description="Personas con acceso al proyecto." actions={<Button size="sm">Invitar</Button>}>
-        <StackedList items={people} />
-      </ContentCard>
-      <ContentCard title="Archivos recientes" actions={<Button size="sm" variant="outline">Ver todos</Button>} footer={<span className="font-mono text-[11px] text-text-dim">3 de 128 archivos</span>}>
-        <StackedList items={files.map((file) => ({ ...file, actions: <Button size="icon-sm" variant="ghost" aria-label={`Opciones de ${file.title}`}><MoreHorizontalIcon /></Button> }))} />
-      </ContentCard>
+    <div className="@container">
+      <div className="grid gap-4 @4xl:grid-cols-2">
+        <ContentCard title="Miembros" description="Personas con acceso al proyecto." actions={<Button size="sm">Invitar</Button>}>
+          <StackedList items={people} />
+        </ContentCard>
+        <ContentCard title="Archivos recientes" actions={<Button size="sm" variant="outline">Ver todos</Button>} footer={<span className="font-mono text-[11px] text-text-dim">3 de 128 archivos</span>}>
+          <StackedList items={files.map((file) => ({ ...file, actions: <Button size="icon-sm" variant="ghost" aria-label={`Opciones de ${file.title}`}><MoreHorizontalIcon /></Button> }))} />
+        </ContentCard>
+      </div>
     </div>
   )
 }
