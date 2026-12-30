@@ -1,10 +1,12 @@
 import * as React from "react"
 import { Outlet, useLocation, useNavigate } from "react-router"
 import { ScrollArea, Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SidebarProvider } from "../../../src"
-import { BASENAME, NAV_LINKS } from "../lib/site-links"
+import { sectionFor } from "../lib/registry"
+import { BASENAME } from "../lib/site-links"
 import { DocsNav } from "./DocsNav"
 import { ScrollManager } from "./ScrollManager"
 import { SearchDialog, useSearchShortcut } from "./SearchDialog"
+import { SectionLinks } from "./SectionLinks"
 import { SiteHeader } from "./SiteHeader"
 import { TableOfContents } from "./TableOfContents"
 
@@ -40,7 +42,7 @@ export function Layout() {
   const [searchOpen, setSearchOpen] = React.useState(false)
   useSearchShortcut(setSearchOpen)
 
-  const isDocs = pathname.startsWith("/docs") || pathname.startsWith("/components") || pathname.startsWith("/blocks")
+  const isDocs = sectionFor(pathname) !== undefined
   const closeMenu = React.useCallback(() => setMenuOpen(false), [])
 
   return (
@@ -57,7 +59,7 @@ export function Layout() {
 
       <div className="mx-auto flex w-full max-w-[1440px] items-start gap-8 px-4 sm:px-6 xl:gap-10">
         {isDocs && (
-          <aside className={`sticky hidden w-56 shrink-0 md:block ${HEADER_OFFSET}`}>
+          <aside className={`sticky hidden w-60 shrink-0 md:block ${HEADER_OFFSET}`}>
             <ScrollArea className="h-full">
               <DocsNav className="py-6 pr-3" />
             </ScrollArea>
@@ -76,24 +78,21 @@ export function Layout() {
       </div>
 
       <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-        <SheetContent side="left" className="w-[85vw] max-w-xs gap-0 p-0">
+        <SheetContent
+          side="left"
+          className="w-[85vw] max-w-xs gap-0 p-0"
+          // Sin esto el foco cae en el filtro y en móvil se abre el teclado sobre el menú.
+          onOpenAutoFocus={(event) => {
+            event.preventDefault()
+            ;(event.currentTarget as HTMLElement).focus()
+          }}
+        >
           <SheetHeader className="border-b border-border">
             <SheetTitle>Caeher UI</SheetTitle>
             <SheetDescription className="sr-only">Navegación de la documentación</SheetDescription>
           </SheetHeader>
           <ScrollArea className="min-h-0 flex-1">
-            <nav aria-label="Principal (móvil)" className="grid gap-1 border-b border-border p-3 text-sm">
-              {NAV_LINKS.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  onClick={closeMenu}
-                  className="rounded-md px-2 py-1.5 text-muted-foreground no-underline hover:bg-muted/40 hover:text-foreground"
-                >
-                  {l.label}
-                </a>
-              ))}
-            </nav>
+            <SectionLinks variant="list" label="Secciones (móvil)" className="border-b border-border" onNavigate={closeMenu} />
             <DocsNav className="px-3 py-4" onNavigate={closeMenu} />
           </ScrollArea>
         </SheetContent>

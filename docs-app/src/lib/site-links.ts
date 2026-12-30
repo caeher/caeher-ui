@@ -16,14 +16,6 @@ export const SITE_LINKS = {
   issues: pkg.bugs.url,
 } as const
 
-/** Enlaces del header (los iconos de GitHub y npm van aparte). */
-export const NAV_LINKS = [
-  { label: "Docs", href: withBase("/docs/introduction") },
-  { label: "Componentes", href: withBase("/components") },
-  { label: "Bloques", href: withBase("/blocks") },
-  { label: "Changelog", href: withBase("/docs/changelog") },
-]
-
 /** URL para editar un archivo del repo en GitHub. */
 export function editUrl(filePath: string): string {
   return `${repoUrl}/edit/main/${filePath}`

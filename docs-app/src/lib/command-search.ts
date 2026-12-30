@@ -4,7 +4,7 @@ import { COMPONENT_PAGES, DOC_PAGES, componentPath, docPath, type PageStatus } f
 import { sectionId } from "./sections"
 import type { ComponentDoc } from "../content/components/types"
 
-export type CommandGroup = "Primeros pasos" | "Componentes" | "Bloques"
+export type CommandGroup = "Guías" | "Componentes" | "Bloques"
 
 export type CommandSearchItem = {
   id: string
@@ -24,7 +24,7 @@ const componentDocs = import.meta.glob<ComponentDoc>("../content/components/*/in
 })
 
 const DOC_HEADINGS: Record<string, string[]> = {
-  introduction: ["Qué es", "Principios", "Cuándo usarla", "Siguientes pasos"],
+  introduction: ["Qué es", "Principios", "Cuándo usarla", "Cómo está organizada", "Siguientes pasos"],
   installation: ["Requisitos", "Instalar el paquete", "Uso rápido (sin Tailwind)", "Con Tailwind v4", "Guía para Vite", "Guía para Next.js"],
   forms: ["Campos listos para usar", "Props compartidas", "Catálogo de campos", "Controles personalizados"],
   theming: ["Instalar el tema", "Variables CSS", "Sobrescribir"],
@@ -65,7 +65,7 @@ function createPageItems(): CommandSearchItem[] {
       description: page.description,
       category: page.category,
       status: page.status,
-      group: "Primeros pasos" as const,
+      group: "Guías" as const,
       kind: "page" as const,
     })),
     ...COMPONENT_PAGES.map((page) => ({

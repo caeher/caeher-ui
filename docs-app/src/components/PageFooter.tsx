@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, CircleAlert, Pencil } from "lucide-react"
 import { Link, useLocation } from "react-router"
-import { navGroupsFor, type SearchResult } from "../lib/registry"
+import { sectionFor, type SearchResult } from "../lib/registry"
 import { editUrl, newIssueUrl } from "../lib/site-links"
 
 type PageFooterProps = {
@@ -39,8 +39,8 @@ function PagerCard({ page, direction }: { page: SearchResult; direction: "prev" 
 /** Pie de página: editar en GitHub, reportar un issue y tarjetas anterior/siguiente. */
 export function PageFooter({ title, sourcePath }: PageFooterProps) {
   const { pathname } = useLocation()
-  // Anterior/siguiente sin cruzar entre documentación y UI Blocks.
-  const pages = navGroupsFor(pathname).flatMap((g) => g.items)
+  // Anterior/siguiente sin salir de la sección (guías, componentes o bloques).
+  const pages = sectionFor(pathname)?.groups.flatMap((g) => g.items) ?? []
   const index = pages.findIndex((p) => p.path === pathname)
   const prev = index > 0 ? pages[index - 1] : undefined
   const next = index >= 0 ? pages[index + 1] : undefined

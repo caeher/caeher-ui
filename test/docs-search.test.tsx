@@ -53,7 +53,7 @@ describe("búsqueda de la documentación", () => {
       })
     )
     expect(searchCommandItems("features")).toContainEqual(
-      expect.objectContaining({ path: "/docs/changelog#features", group: "Primeros pasos" })
+      expect.objectContaining({ path: "/docs/changelog#features", group: "Guías" })
     )
     expect(searchCommandItems("bloques")).toContainEqual(
       expect.objectContaining({ path: "/blocks", group: "Bloques" })
@@ -102,7 +102,7 @@ describe("búsqueda de la documentación", () => {
     expect(describedBy && dialog.contains(document.getElementById(describedBy))).toBe(true)
     expect(screen.getByRole("listbox")).toBeTruthy()
     expect(screen.getByRole("combobox", { name: "Buscar en la documentación" })).toBeTruthy()
-    await screen.findByRole("group", { name: "Primeros pasos" })
+    await screen.findByRole("group", { name: "Guías" })
     expect(screen.getByRole("group", { name: "Componentes" })).toBeTruthy()
     expect(screen.getByRole("group", { name: "Bloques" })).toBeTruthy()
     expect(screen.getByRole("group", { name: "Acciones rápidas" })).toBeTruthy()

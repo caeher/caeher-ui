@@ -39,7 +39,7 @@ export function useSearchShortcut(setOpen: React.Dispatch<React.SetStateAction<b
   }, [setOpen])
 }
 
-const GROUP_ORDER: CommandGroupName[] = ["Primeros pasos", "Componentes", "Bloques"]
+const GROUP_ORDER: CommandGroupName[] = ["Guías", "Componentes", "Bloques"]
 
 function normalize(text: string) {
   return text.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "")

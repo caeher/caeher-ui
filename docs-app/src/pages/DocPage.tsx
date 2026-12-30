@@ -2,7 +2,7 @@ import { useParams } from "react-router"
 import { PageFooter } from "../components/PageFooter"
 import { PageHeader } from "../components/PageHeader"
 import { DOC_CONTENT } from "../content/docs"
-import { findDocPage } from "../lib/registry"
+import { docPath, findDocPage } from "../lib/registry"
 import { NotFoundPage } from "./NotFoundPage"
 
 export function DocPage() {
@@ -12,7 +12,7 @@ export function DocPage() {
   if (!page || !Content) return <NotFoundPage />
   return (
     <article>
-      <PageHeader eyebrow={page.category} title={page.title} description={page.description} status={page.status} />
+      <PageHeader trail={[{ label: "Guías", to: docPath("introduction") }, { label: page.category }]} title={page.title} description={page.description} status={page.status} />
       <Content />
       <PageFooter
         title={page.title}

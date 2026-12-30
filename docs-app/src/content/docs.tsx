@@ -10,6 +10,7 @@ import { DocSection } from "../components/DocSection"
 import { Markdown } from "../components/Markdown"
 import { PackageManagerCommand } from "../components/PackageManagerCommand"
 import { CopyButton } from "../components/CopyButton"
+import { DOCS_SECTIONS } from "../lib/registry"
 import { SITE_LINKS } from "../lib/site-links"
 
 const installSnippet = `npm i @caeher/ui`
@@ -124,6 +125,24 @@ function Introduction() {
           campos de formulario con accesibilidad integrada o patrones de interfaz que quieras reutilizar y componer. Consulta
           el catálogo para revisar cada componente y su API antes de incorporarlo.
         </p>
+      </DocSection>
+      <DocSection title="Cómo está organizada">
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          La documentación tiene tres secciones, siempre a mano en la cabecera. Cada una muestra solo su propia navegación.
+        </p>
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {DOCS_SECTIONS.map((section) => (
+            <li key={section.id}>
+              <Link
+                to={section.path}
+                className="grid h-full content-start gap-1 rounded-lg border border-border-card p-4 no-underline transition-colors hover:bg-muted/40"
+              >
+                <span className="text-sm text-foreground">{section.title}</span>
+                <span className="text-xs leading-relaxed text-muted-foreground">{section.description}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </DocSection>
       <DocSection title="Siguientes pasos">
         <div className="flex flex-wrap gap-3">

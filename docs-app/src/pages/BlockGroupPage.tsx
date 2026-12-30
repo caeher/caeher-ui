@@ -65,7 +65,7 @@ export function BlockGroupPage() {
   if (!group) return <NotFoundPage />
   return (
     <article key={group.slug}>
-      <PageHeader eyebrow="Bloques" title={group.title} description={group.description} />
+      <PageHeader trail={[{ label: "Bloques", to: "/blocks" }]} title={group.title} description={group.description} />
       <GroupBlocks group={group.slug} />
       <PageFooter title={group.title} sourcePath="docs-app/src/content/blocks" />
     </article>

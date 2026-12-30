@@ -3,7 +3,7 @@ import { Input } from "../../../src"
 import { ComponentCard } from "../components/ComponentCard"
 import { PageFooter } from "../components/PageFooter"
 import { PageHeader } from "../components/PageHeader"
-import { COMPONENT_CATEGORIES, COMPONENT_PAGES, componentPath, searchPages } from "../lib/registry"
+import { CATEGORY_DESCRIPTIONS, COMPONENT_CATEGORIES, COMPONENT_PAGES, componentPath, searchPages } from "../lib/registry"
 import { sectionId } from "../lib/sections"
 
 export function ComponentsIndexPage() {
@@ -18,7 +18,7 @@ export function ComponentsIndexPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Catálogo" title="Componentes" description="Todos los componentes de @caeher/ui con ejemplos en vivo.">
+      <PageHeader eyebrow="Catálogo" title="Componentes" description="Todos los componentes de @caeher/ui, agrupados por lo que resuelven y con ejemplos en vivo.">
         <div className="mt-2 flex flex-wrap gap-2" data-copy-page-ignore>
           <Input
             type="search"
@@ -50,9 +50,12 @@ export function ComponentsIndexPage() {
         if (!items.length) return null
         return (
           <section key={category} aria-labelledby={sectionId(category)} className="grid gap-4 border-b border-border py-8">
-            <h2 id={sectionId(category)} data-toc className="scroll-mt-20 font-mono text-xs uppercase tracking-wider text-text-dim">
-              {category}
-            </h2>
+            <div className="grid gap-1">
+              <h2 id={sectionId(category)} data-toc className="scroll-mt-20 text-lg font-normal tracking-[-0.02em] text-foreground">
+                {category}
+              </h2>
+              <p className="max-w-2xl text-sm text-muted-foreground">{CATEGORY_DESCRIPTIONS[category]}</p>
+            </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((p) => (
                 <ComponentCard key={p.slug} page={p} />

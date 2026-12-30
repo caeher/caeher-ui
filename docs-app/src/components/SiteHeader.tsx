@@ -3,10 +3,12 @@ import { Menu, Monitor, Moon, Search, Sun } from "lucide-react"
 import { Link } from "react-router"
 import { Badge, Button, Kbd, KbdGroup, Logo, NavBar, Tooltip, TooltipContent, TooltipTrigger } from "../../../src"
 import pkg from "../../../package.json"
-import { NAV_LINKS, SITE_LINKS } from "../lib/site-links"
+import { docPath } from "../lib/registry"
+import { SITE_LINKS } from "../lib/site-links"
 import { useTheme } from "../lib/theme"
 import { GitHubIcon, NpmIcon } from "./BrandIcons"
 import { isApplePlatform } from "./SearchDialog"
+import { SectionLinks } from "./SectionLinks"
 
 type SiteHeaderProps = {
   onOpenMenu: () => void
@@ -38,19 +40,22 @@ export function SiteHeader({ onOpenMenu, onOpenSearch }: SiteHeaderProps) {
   return (
     <NavBar
       className="sticky top-0 z-40 min-h-16 flex-nowrap gap-x-4 border-border px-4 sm:px-6"
-      linksClassName="hidden gap-6 md:flex [&_a]:text-muted-foreground [&_a:hover]:text-foreground"
-      links={NAV_LINKS}
+      // Los enlaces del `NavBar` no admiten estado activo: la navegación por secciones va junto a la marca.
+      linksClassName="hidden"
       brand={
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2 self-stretch">
           <Button variant="ghost" size="icon-sm" className="md:hidden" onClick={onOpenMenu} aria-label="Abrir menú">
             <Menu />
           </Button>
           <Link to="/" aria-label="Caeher UI, inicio" className="rounded-sm no-underline">
             <Logo variant="lockup" size={22} />
           </Link>
-          <Badge variant="mono" className="hidden sm:inline-flex" title="Versión publicada de @caeher/ui">
-            v{pkg.version}
+          <Badge variant="mono" asChild className="hidden sm:inline-flex">
+            <Link to={docPath("changelog")} aria-label={`Versión ${pkg.version}, ver changelog`} className="no-underline hover:text-foreground">
+              v{pkg.version}
+            </Link>
           </Badge>
+          <SectionLinks variant="bar" label="Secciones" className="ml-3 hidden md:flex" />
         </div>
       }
       actions={
