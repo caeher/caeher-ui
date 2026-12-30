@@ -57,7 +57,7 @@ export default function App() {
 
 ## UI Blocks
 
-La documentación incluye [bloques](https://caeher.github.io/caeher-ui/blocks) listos para copiar y adaptar, ordenados por grupo: **marketing** (hero, prestaciones, bento, precios, cifras, opiniones, CTA, FAQ y boletín, equipo, pie), **aplicación** (listas, formularios por secciones, rejilla de proyectos), **comercio** (productos, categorías, carrito, vista rápida) y **pantallas** completas (login, dashboard, ajustes, pricing, hero, chat IA).
+La documentación incluye [bloques](https://caeher.github.io/caeher-ui/blocks) listos para copiar y adaptar, ordenados por grupo: **marketing** (hero, prestaciones, bento, cifras, opiniones, equipo, precios y comparativa, FAQ y boletín, blog, contacto, CTA, pie), **autenticación** (login, registro, verificación, recuperar contraseña), **paneles** (dashboard, analítica, tabla de clientes, tablero de tareas), **aplicación** (listas, proyectos, ficha de detalle, avisos, ajustes, formularios, asistente de alta, estados vacíos), **comercio** (productos, categorías, vista rápida, carrito, pago, seguimiento) e **IA** (inicio del asistente, chat, agente con herramientas).
 
 ## Skill para agentes de IA
 
