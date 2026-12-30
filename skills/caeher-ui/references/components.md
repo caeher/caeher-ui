@@ -48,10 +48,12 @@ Son componibles como en shadcn: `Card` → `CardHeader`, `CardTitle`, `CardDescr
 
 Composiciones completas en `https://caeher.github.io/caeher-ui/blocks/<grupo>`:
 
-- `marketing`: hero con producto, hero centrado, prestaciones, mosaico bento, planes, cifras, opiniones, llamadas a la acción, dudas y boletín, equipo, pie y franja de anuncio.
-- `aplicacion`: listas apiladas, formulario por secciones, rejilla de proyectos.
-- `comercio`: rejilla de productos, categorías, carrito con resumen, vista rápida de producto.
-- `pantallas`: login, dashboard, ajustes, pricing, hero y chat IA.
+- `marketing`: hero con producto, centrado y con navegación, prestaciones, mosaico bento, cifras, opiniones, equipo, planes, comparativa de planes, dudas y boletín, artículos recientes, contacto, llamadas a la acción, pie y franja de anuncio.
+- `autenticacion`: login, registro, verificación con código y recuperar contraseña.
+- `paneles`: dashboard, analítica web, tabla de clientes y tablero de tareas.
+- `aplicacion`: listas apiladas, rejilla de proyectos, ficha de detalle, centro de avisos, ajustes, formulario por secciones, asistente de alta y estados vacíos.
+- `comercio`: rejilla de productos, categorías, vista rápida, carrito con resumen, pago y seguimiento del pedido.
+- `ia`: inicio del asistente, chat y agente con herramientas.
 
 ## Institucional (trámites, paneles y expedientes)
 

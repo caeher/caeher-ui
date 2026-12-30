@@ -124,7 +124,7 @@ Usa `as="h1"` solo en el título principal (`HeroSection` ya lo hace). `PricingT
 
 ### UI Blocks
 
-Antes de maquetar una pantalla completa, revisa los bloques en https://caeher.github.io/caeher-ui/blocks (marketing, aplicación, comercio y pantallas como login, dashboard, ajustes o chat). Copia su código y adáptalo.
+Antes de maquetar una pantalla completa, revisa los bloques en https://caeher.github.io/caeher-ui/blocks (marketing, autenticación, paneles, aplicación, comercio e IA). Copia su código y adáptalo.
 
 ### Tema
 
