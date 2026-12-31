@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y [Semantic Versioning](https://semver.org/lang/es/).
 
 
+### [0.5.1](https://github.com/caeher/caeher-ui/compare/v0.5.0...v0.5.1) (2026-12-31)
+
+
+### Correcciones
+
+* declarar el binario caeher-ui sin prefijo ./ ([5455d0f](https://github.com/caeher/caeher-ui/commit/5455d0f7ec33daea6f7f76b421c04249f4274cf9))
+
 ## [0.5.0](https://github.com/caeher/caeher-ui/compare/v0.3.1...v0.5.0) (2026-12-30)
 
 
