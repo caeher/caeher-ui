@@ -3,8 +3,8 @@ import { useLocation } from "react-router"
 import pkg from "../../../package.json"
 import { getPageMetadata } from "../lib/metadata"
 
-const SITE_ORIGIN = new URL(pkg.homepage).origin
-const SITE_BASE = new URL(import.meta.env.BASE_URL.replace(/^\/+/, ""), `${SITE_ORIGIN}/`)
+// La define vite.config.docs.ts; en los tests no existe y se usa `homepage`.
+const SITE_BASE: string = import.meta.env.VITE_SITE_URL ?? pkg.homepage
 
 function setMeta(attribute: "name" | "property", key: string, content: string) {
   let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`)

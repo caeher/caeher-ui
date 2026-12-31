@@ -5,12 +5,15 @@ import tailwindcss from "@tailwindcss/vite"
 import { dirname, resolve } from "node:path"
 // @ts-expect-error Vite's native config loader requires the TypeScript extension.
 import { PUBLIC_PAGE_METADATA } from "./docs-app/src/lib/metadata.ts"
+// @ts-expect-error Script de Node sin declaraciones de tipos.
+import { resolveSiteUrl } from "./scripts/site-url.mjs"
 
 const root = resolve(import.meta.dirname, "docs-app")
 const outDir = resolve(import.meta.dirname, "docs-dist")
 const packageMetadata = JSON.parse(readFileSync(resolve(import.meta.dirname, "package.json"), "utf8")) as {
   homepage: string
 }
+const siteUrl: string = resolveSiteUrl(packageMetadata.homepage)
 
 /**
  * GitHub Pages no soporta reescrituras SPA: sirve `404.html` para rutas que no
@@ -55,9 +58,7 @@ function docsArtifacts(): Plugin {
     name: "docs-static-seo-artifacts",
     apply: "build",
     closeBundle() {
-      const [owner] = (process.env.GITHUB_REPOSITORY ?? "").split("/")
-      const origin = owner ? `https://${owner}.github.io/` : `${new URL(packageMetadata.homepage).origin}/`
-      const siteRoot = new URL(pagesBase().slice(1), origin)
+      const siteRoot = new URL(siteUrl)
       const imageUrl = new URL("og-image.png", siteRoot).href
       const indexHtml = readFileSync(resolve(outDir, "index.html"), "utf8")
       const entries = PUBLIC_PAGE_METADATA.map(({ path, title, description }) => {
@@ -96,19 +97,12 @@ function docsArtifacts(): Plugin {
   }
 }
 
-function pagesBase(): string {
-  const repo = process.env.GITHUB_REPOSITORY
-  if (repo) {
-    const name = repo.split("/")[1]
-    if (name) return `/${name}/`
-  }
-  return "/caeher-ui/"
-}
-
 export default defineConfig({
   root,
   plugins: [react(), tailwindcss(), spaFallback(), docsArtifacts()],
-  base: pagesBase(),
+  // `/` con dominio personalizado, `/<repo>/` en github.io.
+  base: new URL(siteUrl).pathname,
+  define: { "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl) },
   resolve: {
     // Los ejemplos importan desde `@caeher/ui`, igual que un proyecto real; aquí apunta al código fuente.
     alias: [

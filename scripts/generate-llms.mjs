@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { MemoryRouter } from "react-router"
 import { JSDOM } from "jsdom"
 import { createServer } from "vite"
+import { resolveSiteUrl } from "./site-url.mjs"
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)))
 const output = resolve(root, "docs-dist")
@@ -25,15 +26,6 @@ function inlineCode(value) {
   const fence = "`".repeat(longest + 1)
   const padding = value.startsWith("`") || value.endsWith("`") ? " " : ""
   return `${fence}${padding}${value}${padding}${fence}`
-}
-
-function siteBase(packageJson) {
-  const repository = process.env.GITHUB_REPOSITORY
-  if (repository) {
-    const [owner, name] = repository.split("/")
-    if (owner && name) return `https://${owner}.github.io/${name}/`
-  }
-  return packageJson.homepage.endsWith("/") ? packageJson.homepage : `${packageJson.homepage}/`
 }
 
 function absolutePage(base, path) {
@@ -100,8 +92,8 @@ function componentMarkdown(page, doc, base) {
 
 async function main() {
   const packageJson = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"))
-  const base = siteBase(packageJson)
-    const basePath = new URL(base).pathname.replace(/\/$/, "")
+  const base = resolveSiteUrl(packageJson.homepage)
+  const basePath = new URL(base).pathname.replace(/\/$/, "")
   const server = await createServer({
     configFile: resolve(root, "vite.config.docs.ts"),
     server: { middlewareMode: true },
