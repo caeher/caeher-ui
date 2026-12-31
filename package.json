@@ -31,7 +31,7 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "caeher-ui": "./bin/caeher-ui.mjs"
+    "caeher-ui": "bin/caeher-ui.mjs"
   },
   "exports": {
     ".": {

@@ -17,7 +17,7 @@ describe("CLI caeher-ui skill", () => {
   afterEach(() => rm(cwd, { recursive: true, force: true }))
 
   it("declara el binario y publica bin y skills", () => {
-    expect(pkg.bin).toEqual({ "caeher-ui": "./bin/caeher-ui.mjs" })
+    expect(pkg.bin).toEqual({ "caeher-ui": "bin/caeher-ui.mjs" })
     expect(pkg.files).toEqual(expect.arrayContaining(["dist", "bin", "skills"]))
   })
 
